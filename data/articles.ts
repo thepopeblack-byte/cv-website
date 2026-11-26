@@ -75,6 +75,7 @@ export type BlogPost = {
   category?: string;
   source?: string;
   author: string;
+  authors?: string[];
   excerpt: string;
   body: BlogPostBody;
   tags: string[];

@@ -87,7 +87,7 @@ export async function generateMetadata({
       url: `${siteUrl}/blog/${post.slug}`,
       type: "article",
       publishedTime: post.date,
-      authors: [post.author],
+      authors: post.authors ?? [post.author],
       tags: post.tags,
       images: [
         {
@@ -145,11 +145,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    author: {
+    author: (post.authors ?? [post.author]).map((name) => ({
       "@type": "Person",
-      name: post.author,
-      url: siteUrl,
-    },
+      name,
+      ...(name === "Kayode Popoola" ? { url: siteUrl } : {}),
+    })),
     publisher: {
       "@type": isHackenRepost ? "Organization" : "Person",
       name: isHackenRepost ? "Hacken" : "Kayode Popoola",

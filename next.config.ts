@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "cdn.sanity.io",
       },
+      {
+        protocol: "https",
+        hostname: "storage.ghost.io",
+        pathname:
+          "/c/d1/14/d114cb3d-6b95-4710-8c36-fdcbff0ed991/content/images/2026/11/AI-Penetration-Testing.png",
+      },
     ],
   },
   turbopack: {

@@ -1,6 +1,34 @@
 import type { BlogPost } from "@/data/articles";
 import aiSafetyArticle from "@/data/ai-safety-article.json";
 
+const hackenAiAgentSecurity: BlogPost = {
+  _id: "local.ai-agent-security",
+  title: "AI Agent Security: 5 Attack Types Explained",
+  slug: "ai-agent-security",
+  date: "2026-11-25T00:00:00.000Z",
+  publishedAt: "2026-11-25T00:00:00.000Z",
+  _createdAt: "2026-11-25T00:00:00.000Z",
+  type: "Featured",
+  contentType: "external",
+  visibility: "public",
+  category: "AI Security",
+  source: "Hacken",
+  author: "Dmytro Zap and Kayode Popoola",
+  authors: ["Dmytro Zap", "Kayode Popoola"],
+  excerpt:
+    "A practical look at five ways attackers can manipulate AI agents, from data exposure and tool misuse to unauthorized payments and poisoned memory, with controls that limit the damage.",
+  body:
+    "Co-authored with Dmytro Zap for Hacken, this guide explains why an AI agent's access to data, tools, payments and memory creates risks beyond those of a chatbot. It examines five attack outcomes and practical safeguards, including scoped permissions, independent policy checks and human approval for sensitive actions. Read the complete article on Hacken.",
+  tags: ["AI Security", "AI Agents", "Prompt Injection", "Digital Asset Risk"],
+  coverImage: {
+    url: "https://storage.ghost.io/c/d1/14/d114cb3d-6b95-4710-8c36-fdcbff0ed991/content/images/2026/11/AI-Penetration-Testing.png",
+    alt: "Hacken cover artwork for the AI agent security article.",
+  },
+  externalUrl: "https://hacken.io/discover/ai-agent-security/",
+  readingTime: "18 min read",
+  featured: true,
+};
+
 const hackerNoonBybitCoverage: BlogPost = {
   _id: "local.the-bybit-hack-tracing-is-only-half-the-battle",
   title: "The Bybit $1.46 Billion Hack Shows Why Tracing Stolen Crypto Is Only Half the Battle",
@@ -88,6 +116,7 @@ const blockleadersFeature: BlogPost = {
 
 // Locally authored editorial entries are merged with published Sanity posts.
 export const editorialBlogPosts = [
+  hackenAiAgentSecurity,
   aiSafetyArticle as BlogPost,
   hackerNoonBybitCoverage,
   blockleadersCommercialFeature,
