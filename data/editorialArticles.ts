@@ -23,6 +23,11 @@ const hackenAiAgentSecurity: BlogPost = {
   coverImage: {
     url: "https://storage.ghost.io/c/d1/14/d114cb3d-6b95-4710-8c36-fdcbff0ed991/content/images/2026/11/AI-Penetration-Testing.png",
     alt: "Hacken cover artwork for the AI agent security article.",
+    assetData: {
+      metadata: {
+        dimensions: { width: 1920, height: 900, aspectRatio: 32 / 15 },
+      },
+    },
   },
   externalUrl: "https://hacken.io/discover/ai-agent-security/",
   readingTime: "18 min read",

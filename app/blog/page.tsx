@@ -15,7 +15,7 @@ import {
 } from "@/data/articles";
 import { siteDescription, siteUrl } from "@/data/site";
 import { getBlogPosts } from "@/lib/sanity";
-import { getSanityImageUrl } from "@/sanity/lib/image";
+import { getSanityImageDimensions, getSanityImageUrl } from "@/sanity/lib/image";
 import styles from "./page.module.css";
 
 export const revalidate = 60;
@@ -62,6 +62,9 @@ function StoryCard({
     height: lead ? 720 : 540,
     quality: 90,
   });
+  const sourceAspectRatio = post.coverImage?.url
+    ? getSanityImageDimensions(post.coverImage)?.aspectRatio
+    : undefined;
   const titleId = `story-${post.slug}`;
 
   return (
@@ -74,7 +77,10 @@ function StoryCard({
         aria-labelledby={titleId}
       >
         {imageUrl ? (
-          <div className={styles.imageFrame}>
+          <div
+            className={styles.imageFrame}
+            style={sourceAspectRatio ? { aspectRatio: sourceAspectRatio } : undefined}
+          >
             <Image
               src={imageUrl}
               alt={post.coverImage?.alt || `Article cover for ${post.title}`}

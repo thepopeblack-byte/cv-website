@@ -16,7 +16,7 @@ import {
 } from "@/data/articles";
 import { siteName, siteUrl } from "@/data/site";
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/sanity";
-import { getSanityImageUrl } from "@/sanity/lib/image";
+import { getSanityImageDimensions, getSanityImageUrl } from "@/sanity/lib/image";
 
 export const revalidate = 60;
 
@@ -70,6 +70,9 @@ export async function generateMetadata({
     height: 630,
     quality: 90,
   });
+  const sourceDimensions = post.coverImage?.url
+    ? getSanityImageDimensions(post.coverImage)
+    : undefined;
   const canonical =
     post.source?.toLowerCase() === "hacken" && post.externalUrl
       ? post.externalUrl
@@ -92,8 +95,8 @@ export async function generateMetadata({
       images: [
         {
           url: socialImage ?? `${siteUrl}/opengraph-image`,
-          width: 1200,
-          height: 630,
+          width: sourceDimensions?.width ?? 1200,
+          height: sourceDimensions?.height ?? 630,
           alt: post.coverImage?.alt || post.title,
         },
       ],
@@ -120,6 +123,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     height: 900,
     quality: 90,
   });
+  const sourceAspectRatio = post.coverImage?.url
+    ? getSanityImageDimensions(post.coverImage)?.aspectRatio
+    : undefined;
   const articleBody = withoutDuplicateCoverImage(
     post.body,
     post.coverImage?.assetData?._id ??
@@ -199,7 +205,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
               {coverImageUrl ? (
                 <figure className="article-cover-figure">
-                  <div className="article-cover-frame">
+                  <div
+                    className="article-cover-frame"
+                    style={sourceAspectRatio ? { aspectRatio: sourceAspectRatio } : undefined}
+                  >
                     <Image
                       src={coverImageUrl}
                       alt={
