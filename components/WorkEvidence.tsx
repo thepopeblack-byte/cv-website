@@ -27,6 +27,7 @@ const sources = {
   cosmosReport:
     "https://forum.cosmos.network/t/building-the-now-of-cosmos-hub-in-africa/15421",
   hacken: "https://hacken.io/discover/tracing-bybit-billion/",
+  hackenAiSecurity: "https://hacken.io/discover/ai-agent-security/",
   whispernode:
     "https://whispernodeweekly.beehiiv.com/p/this-week-in-cosmos-with-whispernode-1981",
   blockleaders: "https://blockleaders.io/popeblacks-web3-journey/",
@@ -51,11 +52,17 @@ const relationshipOnlyLogos: LogoItem[] = [
   },
 ];
 
-const relationships = [
+const relationships: Array<{
+  name: string;
+  id: string;
+  label: string;
+  contribution: string;
+  proofs?: Array<{ href: string; label: string }>;
+}> = [
   {
     name: "WhisperNode", id: "whispernode", label: "Ecosystem communications engagement",
     contribution: "Managed social and community activity, partner outreach and customer support across networks WhisperNode validated. Co-published WhisperNode Weekly.",
-    proof: { href: sources.whispernode, label: "Co-credited issue" },
+    proofs: [{ href: sources.whispernode, label: "Co-credited issue" }],
   },
   {
     name: "Bybit", id: "bybit", label: "Former affiliate marketing, not employment",
@@ -87,13 +94,16 @@ const relationships = [
   },
   {
     name: "Hacken", id: "hacken", label: "Bylined publisher",
-    contribution: "Published my analysis of the Bybit theft and the limits of on-chain attribution. This is separate from my earlier Bybit affiliate marketing.",
-    proof: { href: sources.hacken, label: "Read original analysis" },
+    contribution: "I authored an analysis of the Bybit theft and co-authored an AI agent security guide with Dmytro Zap. These publications are separate from my earlier Bybit affiliate marketing.",
+    proofs: [
+      { href: sources.hacken, label: "Bybit analysis" },
+      { href: sources.hackenAiSecurity, label: "AI agent security guide" },
+    ],
   },
   {
     name: "Blockleaders", id: "blockleaders", label: "Independent coverage",
     contribution: "Jillian Godsil profiled my path from ecosystem work to commercial leadership and blockchain intelligence; it is her reporting, not my byline.",
-    proof: { href: sources.blockleaders, label: "Read original profile" },
+    proofs: [{ href: sources.blockleaders, label: "Read original profile" }],
   },
 ];
 
@@ -246,9 +256,10 @@ export function WorkEvidence() {
               challenge="Investigations require careful tracing and attribution without treating every on-chain connection as proof of identity or wrongdoing."
               role="Blockchain Intelligence Analyst at CipherOwl."
               actions="I research addresses linked to OTC services, marketplaces, escrow services, forums and ATMs; combine transaction analysis with OSINT indicators; and document verifiable links to entities or services with source evidence, taxonomy and confidence limits."
-              outcome="This contributes auditable intelligence datasets for investigations, transaction monitoring, compliance and financial-crime analysis while protecting client confidentiality. My Hacken byline demonstrates public analytical writing, not a CipherOwl client outcome."
+              outcome="This contributes auditable intelligence datasets for investigations, transaction monitoring, compliance and financial-crime analysis while protecting client confidentiality. My Hacken publications demonstrate public analytical writing, not CipherOwl client outcomes."
             >
-              <EvidenceLink href={sources.hacken}>Read my bylined Hacken analysis</EvidenceLink>
+              <EvidenceLink href={sources.hacken}>Bybit analysis on Hacken</EvidenceLink>
+              <EvidenceLink href={sources.hackenAiSecurity}>Co-authored AI security guide on Hacken</EvidenceLink>
               <Link href="/blog" className={styles.source}>Writing & speaking <ArrowUpRight size={14} aria-hidden="true" /></Link>
             </CaseSection>
           </div>
@@ -269,7 +280,9 @@ export function WorkEvidence() {
                   <strong>{relationship.name}</strong>
                   <span>{relationship.label}</span>
                   <p>{relationship.contribution}</p>
-                  {"proof" in relationship && relationship.proof ? <EvidenceLink href={relationship.proof.href}>{relationship.proof.label}</EvidenceLink> : null}
+                  {relationship.proofs?.map((proof) => (
+                    <EvidenceLink key={proof.href} href={proof.href}>{proof.label}</EvidenceLink>
+                  ))}
                 </article>
               );
             })}

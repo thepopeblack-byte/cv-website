@@ -7,4 +7,5 @@
 .proof article { border-top: 1px solid var(--line); padding-top: 1.3rem; }
 .proof h3 { margin: 0.8rem 0; font: 400 1.45rem/1.25 "Sora", sans-serif; }
 .proof article > p:not(.meta-stack) { color: var(--muted); line-height: 1.65; min-height: 5.2rem; }
+.proofLinks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
 @media (max-width: 767px) { .narrative, .proof { grid-template-columns: 1fr; gap: 1.3rem; } .proof article > p:not(.meta-stack) { min-height: 0; } }
