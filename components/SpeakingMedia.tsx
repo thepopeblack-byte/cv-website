@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, Play, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -75,38 +75,48 @@ export function SpeakingMedia() {
         ][index] ?? item.title,
       content: (
         <article className="media-card media-feature-card">
-          <div className={`image-panel media-image-panel relative${item.imageFit === "contain" ? " media-image-panel--contain" : ""}`}>
+          <div className="image-panel media-image-panel relative">
             <Image
               src={item.image}
               alt={item.imageAlt ?? item.title}
               fill
-              className={item.imageFit === "contain" ? "object-contain" : "object-cover"}
+              className="media-poster-image"
+              style={
+                item.imageObjectPosition
+                  ? { objectPosition: item.imageObjectPosition }
+                  : undefined
+              }
               sizes="(min-width: 1180px) 34vw, 100vw"
             />
-            {item.imageFit === "contain" ? null : (
-              <div className="media-image-shade" aria-hidden="true" />
-            )}
+            {item.videoEmbedUrl ? (
+              <button
+                type="button"
+                className={
+                  item.posterActionSide === "right"
+                    ? "media-poster-action media-poster-action--right"
+                    : "media-poster-action"
+                }
+                aria-label={`Play video: ${item.title}`}
+                onClick={(event) => {
+                  mediaTriggerRef.current = event.currentTarget;
+                  setActiveMedia({
+                    title: item.title,
+                    videoEmbedUrl: item.videoEmbedUrl,
+                  });
+                }}
+              >
+                <span className="media-poster-label" aria-hidden="true">
+                  <Play size={15} fill="currentColor" />
+                  Play video
+                </span>
+              </button>
+            ) : null}
           </div>
           <div className="media-feature-copy">
             <div className="meta-stack">{item.category}</div>
             <h3>{item.title}</h3>
             <p>{item.description}</p>
             <div className="media-feature-actions">
-              {item.videoEmbedUrl ? (
-                <button
-                  type="button"
-                  className="text-link"
-                  onClick={(event) => {
-                    mediaTriggerRef.current = event.currentTarget;
-                    setActiveMedia({
-                      title: item.title,
-                      videoEmbedUrl: item.videoEmbedUrl,
-                    });
-                  }}
-                >
-                  Play
-                </button>
-              ) : null}
               {item.videoWatchUrl ? (
                 <Link
                   href={item.videoWatchUrl}

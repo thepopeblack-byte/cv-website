@@ -37,7 +37,7 @@ try {
       assert.equal(await buttons.nth(index).getAttribute("aria-pressed"), "true");
       const panel = page.locator("#speaking .controlled-scene-panel.is-active");
       await panel.getByRole("heading").waitFor();
-      const play = panel.getByRole("button", { name: "Play", exact: true });
+      const play = panel.getByRole("button", { name: /Play video:/ });
       if (await play.count()) {
         await play.click();
         const modal = page.getByRole("dialog");
@@ -53,7 +53,7 @@ try {
   });
   await check("Video traps keyboard focus and retains scroll", async () => {
     await page.locator("#speaking .controlled-scene-tabs button").first().click();
-    const play = page.locator("#speaking .controlled-scene-panel.is-active").getByRole("button", { name: "Play", exact: true });
+    const play = page.locator("#speaking .controlled-scene-panel.is-active").getByRole("button", { name: /Play video:/ });
     await play.scrollIntoViewIfNeeded();
     const before = await page.evaluate(() => scrollY);
     await play.click();
@@ -94,13 +94,17 @@ try {
     await page.waitForTimeout(300);
     const current = page.locator("#speaking .controlled-scene-panel.is-active");
     assert.match(await current.innerText(), /Web3 Lagos/);
+    const poster = current.locator(".media-image-panel");
+    const posterBounds = await poster.boundingBox();
+    assert.ok(Math.abs(posterBounds.width / posterBounds.height - 16 / 9) < 0.02, "Video poster is not 16:9");
+    assert.equal(await poster.locator("img").evaluate((image) => getComputedStyle(image).objectFit), "cover");
     const track = page.locator("#speaking .controlled-scene-panel-track");
     if (width <= 768) {
       const bounds = await current.boundingBox(); const viewport = await track.boundingBox();
       assert.ok(Math.abs(bounds.x - viewport.x) < 35, "Selected mobile panel is off screen");
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
-    await current.getByRole("button", { name: "Play", exact: true }).click();
+    await current.getByRole("button", { name: /Play video:/ }).click();
     const dialog = page.getByRole("dialog");
     await dialog.waitFor();
     const overlay = await dialog.boundingBox();

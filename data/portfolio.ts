@@ -15,6 +15,7 @@ export type PortfolioItem = {
   imageAlt?: string;
   imageFit?: "cover" | "contain";
   imageObjectPosition?: string;
+  posterActionSide?: "left" | "right";
   href?: string;
   ctaLabel?: string;
   videoEmbedUrl?: string;
@@ -166,6 +167,7 @@ export const speakingMediaItems: PortfolioItem[] = [
     imageAlt:
       "Web3 Lagos Conference 2.0 speaker poster naming Pope Black as Secret Network Africa Lead and Secret Agent Coordinator.",
     imageFit: "contain",
+    imageObjectPosition: "center 90%",
     href: "https://event.web3bridge.com/",
     ctaLabel: "Event",
     videoEmbedUrl: "https://www.youtube.com/embed/nC9zMBwnukU?start=3379",
@@ -202,6 +204,7 @@ export const speakingMediaItems: PortfolioItem[] = [
     imageAlt:
       "SiBAN Digital Assets Summit 2023 panel graphic naming Kayode Popoola as moderator.",
     imageFit: "contain",
+    posterActionSide: "right",
     videoEmbedUrl: "https://www.youtube.com/embed/o-2dpcgb8oA?start=11340",
     videoWatchUrl: "https://www.youtube.com/watch?v=o-2dpcgb8oA&t=11340s",
     links: [

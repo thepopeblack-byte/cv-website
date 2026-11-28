@@ -884,11 +884,9 @@ html[data-theme="light"] .theme-icon-moon {
 }
 
 .media-image-panel {
-  min-height: 12.5rem;
-}
-
-.media-image-panel--contain {
-  background: #102c41;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--background-soft);
 }
 
 .experience-sidebar {
@@ -2871,10 +2869,6 @@ html[data-theme="light"] .logo-marquee-item:hover .logo-tone-light {
     scrollbar-width: none;
   }
 
-  .media-image-panel {
-    min-height: 13.5rem;
-  }
-
   .media-card-stack > div,
   .media-card {
     min-width: 0;
@@ -3334,10 +3328,6 @@ html[data-theme="light"] .logo-marquee-item:hover .logo-tone-light {
     grid-template-columns: 1fr;
   }
 
-  .media-image-panel {
-    min-height: 13rem;
-  }
-
   .site-footer-inner {
     grid-template-columns: minmax(0, 1fr) auto;
   }
@@ -3653,8 +3643,7 @@ html[data-theme="light"] .controlled-scene-panel {
   min-height: clamp(16rem, 37vh, 23rem);
 }
 
-.portfolio-feature-shade,
-.media-image-shade {
+.portfolio-feature-shade {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, transparent 35%, rgba(7, 8, 10, 0.82));
@@ -3723,7 +3712,57 @@ html[data-theme="light"] .controlled-scene-panel {
 }
 
 .media-feature-card .media-image-panel {
-  min-height: clamp(16rem, 38vh, 22rem);
+  min-height: 0;
+}
+
+.media-poster-image {
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.media-poster-action {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  border: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(7, 8, 10, 0.48));
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.media-poster-action--right {
+  justify-content: flex-end;
+}
+
+.media-poster-label {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  background: rgba(11, 13, 16, 0.88);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.media-poster-action:hover .media-poster-label,
+.media-poster-action:focus-visible .media-poster-label {
+  background: var(--accent-filled);
+}
+
+.media-poster-action:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -4px;
+  border-radius: inherit;
+}
+
+.media-image-panel:hover .media-poster-image,
+.media-image-panel:focus-within .media-poster-image {
+  transform: scale(1.02);
 }
 
 .media-feature-actions {
@@ -4150,8 +4189,7 @@ html[data-theme="light"] .controlled-scene-panel {
     grid-template-columns: 1fr;
   }
 
-  .portfolio-feature-image,
-  .media-feature-card .media-image-panel {
+  .portfolio-feature-image {
     min-height: 14rem;
   }
 
@@ -4510,7 +4548,7 @@ html[data-theme="light"] textarea {
 
 .home-speaking-image {
   position: relative;
-  min-height: 16rem;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 1.1rem;
   background: var(--background-soft);
@@ -4712,6 +4750,14 @@ html[data-theme="light"] textarea {
     flex-basis: calc(82% - 1rem);
   }
 
+  #speaking .controlled-scene-panel-track {
+    padding-right: 0;
+  }
+
+  #speaking .controlled-scene-panel-track > .media-scene-panel {
+    flex-basis: 100%;
+  }
+
   .home-metric,
   .home-expertise-group,
   .home-role-preview {
@@ -4759,6 +4805,7 @@ html[data-theme="light"] textarea {
 
 @media (prefers-reduced-motion: reduce) {
   .controlled-scene-panel-track > .controlled-scene-panel,
+  .media-poster-image,
   .home-preview,
   .route-intro {
     animation: none !important;
