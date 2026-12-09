@@ -28,6 +28,10 @@ const sources = {
     "https://forum.cosmos.network/t/building-the-now-of-cosmos-hub-in-africa/15421",
   hacken: "https://hacken.io/discover/tracing-bybit-billion/",
   hackenAiSecurity: "https://hacken.io/discover/ai-agent-security/",
+  cryptoTrainingRecap:
+    "https://www.linkedin.com/posts/thepopeblack_blockchainforensics-financialcrime-lawenforcement-ugcPost-7535779968266448896-TDOR/",
+  cryptoTrainingCourseLead:
+    "https://www.linkedin.com/posts/markrysanek_cryptofraud-financialcrime-cybercrime-ugcPost-7535579658076090370-rrsA/",
   whispernode:
     "https://whispernodeweekly.beehiiv.com/p/this-week-in-cosmos-with-whispernode-1981",
   blockleaders: "https://blockleaders.io/popeblacks-web3-journey/",
@@ -258,9 +262,22 @@ export function WorkEvidence() {
               actions="I research addresses linked to OTC services, marketplaces, escrow services, forums and ATMs; combine transaction analysis with OSINT indicators; and document verifiable links to entities or services with source evidence, taxonomy and confidence limits."
               outcome="This contributes auditable intelligence datasets for investigations, transaction monitoring, compliance and financial-crime analysis while protecting client confidentiality. My Hacken publications demonstrate public analytical writing, not CipherOwl client outcomes."
             >
+              <Link href="#crypto-investigations-training" className={styles.source}>View the law enforcement training case</Link>
               <EvidenceLink href={sources.hacken}>Bybit analysis on Hacken</EvidenceLink>
               <EvidenceLink href={sources.hackenAiSecurity}>Co-authored AI security guide on Hacken</EvidenceLink>
               <Link href="/blog" className={styles.source}>Writing & speaking <ArrowUpRight size={14} aria-hidden="true" /></Link>
+            </CaseSection>
+            <CaseSection
+              id="crypto-investigations-training"
+              relationship="Guest instruction · Law enforcement training"
+              title="Cryptocurrency investigations training for Nigerian law enforcement"
+              challenge="Give investigators from the EFCC, the Nigeria Police Force's National Cybercrime Centre and the Joint Case Team on Cybercrimes practical experience investigating cryptocurrency fraud."
+              role="I joined as a guest instructor on the Crypto-Enabled Fraud Investigations Course, organised by the Royal Canadian Mounted Police (RCMP) and led by Mark Rysanek."
+              actions="I designed a simulated case and led a full-day session. CipherOwl provided participating officers with access to its blockchain investigation tool."
+              outcome="Officers traced simulated fund flows, identified the wallets involved and reviewed transaction records. We then discussed how to document those findings for use as evidence."
+            >
+              <EvidenceLink href={sources.cryptoTrainingCourseLead}>Mark Rysanek&apos;s course recap</EvidenceLink>
+              <EvidenceLink href={sources.cryptoTrainingRecap}>My session recap</EvidenceLink>
             </CaseSection>
           </div>
         </Container>
