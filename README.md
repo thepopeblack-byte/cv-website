@@ -2,7 +2,7 @@
 
 ## Local
 
-Use Node.js `22.23.4` (the `.nvmrc` version, matching production), or patched Node.js `24.22.1` or later within major 24. Older patches are outside the supported project engine range. With a Node version manager, install and select the version in `.nvmrc` before running these commands.
+Use Node.js `22.24.0` (the `.nvmrc` version, matching the Dockerfile), or patched Node.js `24.24.0` or later within major 24. Older patches are outside the supported project engine range. With a Node version manager, install and select the version in `.nvmrc` before running these commands.
 
 ```bash
 npm install
@@ -26,7 +26,7 @@ docker compose up --build
 
 The production container serves the Next.js standalone build on port `3000`.
 
-All Docker stages inherit the same Node.js `22.23.4` Alpine base, pinned by image digest. Future security updates require reviewing and updating both the base image version/digest and the local version guidance. Changing this file does not update a running container: build, publish and deploy through the approved workflow, then verify `node --version` inside the running application container.
+All Docker stages inherit the same Node.js `22.24.0` Alpine base, pinned by image digest. Future security updates require reviewing and updating both the base image version/digest and the local version guidance. Changing this file does not update a running container: build, publish and deploy through the approved workflow, then verify `node --version` inside the running application container.
 
 For SecretVM, use the same Dockerfile and publish port `3000` with `NODE_ENV=production`, `PORT=3000`, and `HOSTNAME=0.0.0.0`.
 
