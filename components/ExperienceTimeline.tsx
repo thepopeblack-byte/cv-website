@@ -63,6 +63,16 @@ export function ExperienceTimeline() {
                     <Link href="/impact#fina" className="text-link">View the Fina subcase <ArrowUpRight size={14} aria-hidden="true" /></Link>
                   </aside>
                 ) : null}
+                {entry.company === "CipherOwl Inc." ? (
+                  <aside className={styles.project} aria-label="Guest instruction">
+                    <p className="meta-stack">Guest instructor · Abuja</p>
+                    <h4>RCMP Crypto-Enabled Fraud Investigations Course</h4>
+                    <p>I led Nigerian law enforcement officers through a simulated investigation using CipherOwl’s tools. The officers chose which transactions to follow and examined the evidence behind each attribution.</p>
+                    <Link href="/impact#crypto-investigations-training" className="text-link">
+                      View the training case <ArrowUpRight size={14} aria-hidden="true" />
+                    </Link>
+                  </aside>
+                ) : null}
               </div>
             </article>
           ))}

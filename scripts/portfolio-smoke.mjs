@@ -1,8 +1,11 @@
 import { chromium } from "@playwright/test";
 
 const base = process.env.PORTFOLIO_PREVIEW_URL || "http://localhost:3010";
+const courtroom = "/blog/from-blockchain-to-the-courtroom";
+const trainingCase = "/impact#crypto-investigations-training";
 const routes = [
   "/", "/profile", "/impact", "/expertise", "/experience", "/blog",
+  courtroom,
   "/blog/tracing-bybit-billion", "/blog/popeblacks-web3-journey",
   "/blog/your-ai-agent-knows-too-much",
   "/blog/how-to-start-a-career-in-ai-safety-in-30-days",
@@ -26,6 +29,25 @@ for (const width of widths) {
         ? await page.locator("main h1").first().textContent()
         : null;
       if (!heading?.trim()) failures.push(`${width}px ${route}: missing h1`);
+      if (route === "/") {
+        const stories = await page.locator("#writing .writing-preview-link").evaluateAll(
+          (links) => links.map((link) => link.getAttribute("href")),
+        );
+        if (stories.length !== 2 || new Set(stories).size !== 2 || stories[0] !== courtroom) {
+          failures.push(`${width}px: expected the courtroom article first and one other story`);
+        }
+      }
+      if (route === "/profile" || route === "/impact" || route === "/blog") {
+        const section = route === "/impact" ? "#crypto-investigations-training" : "main";
+        if (!await page.locator(`${section} a[href="${courtroom}"]`).count()) {
+          failures.push(`${width}px ${route}: missing courtroom article link`);
+        }
+      }
+      if (route === "/expertise" || route === "/experience") {
+        if (!await page.locator(`main a[href="${trainingCase}"]`).count()) {
+          failures.push(`${width}px ${route}: missing RCMP training case link`);
+        }
+      }
     }
   }
   console.log(`Checked ${routes.length} routes at ${width}px`);

@@ -14,7 +14,7 @@ const capabilityEvidence = [
   { href: "/impact#secret-africa", label: "See ecosystem work" },
   { href: "/impact#fina", label: "See product adoption context" },
   { href: "/impact#cipherowl", label: "See intelligence method" },
-  { href: "/impact#cipherowl", label: "See analysis workflow" },
+  { href: "/impact#crypto-investigations-training", label: "See how officers traced funds in the RCMP exercise" },
 ];
 
 export function Skills() {

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Container } from "@/components/Container";
+import { courtroomArticleSlug } from "@/data/articles";
 import { logoItems, type LogoItem } from "@/data/logos";
 import styles from "./WorkEvidence.module.css";
 
@@ -28,6 +29,8 @@ const sources = {
     "https://forum.cosmos.network/t/building-the-now-of-cosmos-hub-in-africa/15421",
   hacken: "https://hacken.io/discover/tracing-bybit-billion/",
   hackenAiSecurity: "https://hacken.io/discover/ai-agent-security/",
+  efccProgramme:
+    "https://www.efcc.gov.ng/news/canada-boosts-efcc-police-jctc-capacity-to-fight-cross-border-cyber-fraud",
   cryptoTrainingRecap:
     "https://www.linkedin.com/posts/thepopeblack_blockchainforensics-financialcrime-lawenforcement-ugcPost-7535779968266448896-TDOR/",
   cryptoTrainingCourseLead:
@@ -167,6 +170,7 @@ export function WorkEvidence() {
             <Link href="#secret-foundation">Secret Network</Link>
             <Link href="#cosmos-hub-africa">Cosmos Hub Africa</Link>
             <Link href="#cipherowl">Intelligence</Link>
+            <Link href="#crypto-investigations-training">RCMP training</Link>
             <Link href="#relationships">Relationships</Link>
           </nav>
         </Container>
@@ -269,13 +273,17 @@ export function WorkEvidence() {
             </CaseSection>
             <CaseSection
               id="crypto-investigations-training"
-              relationship="Guest instruction · Law enforcement training"
-              title="Cryptocurrency investigations training for Nigerian law enforcement"
-              challenge="Give investigators from the EFCC, the Nigeria Police Force's National Cybercrime Centre and the Joint Case Team on Cybercrimes practical experience investigating cryptocurrency fraud."
-              role="I joined as a guest instructor on the Crypto-Enabled Fraud Investigations Course, organised by the Royal Canadian Mounted Police (RCMP) and led by Mark Rysanek."
-              actions="I designed a simulated case and led a full-day session. CipherOwl provided participating officers with access to its blockchain investigation tool."
-              outcome="Officers traced simulated fund flows, identified the wallets involved and reviewed transaction records. We then discussed how to document those findings for use as evidence."
+              relationship="Guest instructor · Abuja, Nigeria"
+              title="RCMP training in cryptocurrency investigations"
+              challenge="How can investigators explain where funds went without assuming that the person who supplied a wallet address controlled it?"
+              role="The Royal Canadian Mounted Police (RCMP) invited me to teach a full-day session on the Crypto-Enabled Fraud Investigations Course led by Mark Rysanek."
+              actions="I designed a simulated fraud case for officers from the EFCC, the Nigeria Police Force’s National Cybercrime Centre and the Joint Case Team on Cybercrimes. CipherOwl provided access to its investigation tool."
+              outcome="Officers traced the transfers and identified the wallets involved. We discussed how to present the transaction records in court and what evidence would be needed to establish wallet control."
             >
+              <Link href={`/blog/${courtroomArticleSlug}`} className={styles.source}>
+                From Blockchain to the Courtroom <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
+              <EvidenceLink href={sources.efccProgramme}>EFCC programme report</EvidenceLink>
               <EvidenceLink href={sources.cryptoTrainingCourseLead}>Mark Rysanek&apos;s course recap</EvidenceLink>
               <EvidenceLink href={sources.cryptoTrainingRecap}>My session recap</EvidenceLink>
             </CaseSection>

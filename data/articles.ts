@@ -1,5 +1,7 @@
 import type { PortableTextBlock } from "@portabletext/react";
 
+export const courtroomArticleSlug = "from-blockchain-to-the-courtroom";
+
 export type BlogPostType = "Original" | "Featured";
 export type BlogPostVisibility = "public" | "hidden" | "archived";
 export type BlogContentType = "original" | "external";

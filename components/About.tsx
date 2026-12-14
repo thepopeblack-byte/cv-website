@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 import { Container } from "@/components/Container";
+import { courtroomArticleSlug } from "@/data/articles";
 import styles from "./About.module.css";
 
 const proof = [
@@ -41,7 +42,14 @@ export function About() {
             <p>I began in digital-commerce sales and community-led technology work. At Secret Network I moved from an ambassadorial and regional ecosystem role into Business Development Associate and Manager positions, then Head of Sales &amp; Business Development. Jillian Godsil&apos;s independent Blockleaders profile traces that progression.</p>
             <p>From 2024 onward I sourced leads, introduced prospective partners and developed opportunities with colleagues. Today I lead global commercial work for privacy-focused blockchain and confidential-computing infrastructure: connecting founders, enterprises and technical teams, negotiating pathways and helping partnerships reach implementation. The engineers build the technology; I help bring it to market. My experience in African markets is a proof point of execution, not a limit on my international remit.</p>
             <p>Fina was a project I supported while working with Secret, not an unrelated employer or a Foundation revenue line. I worked on its community, product and social marketing and adoption. I also led the separately funded Cosmos Hub Nigeria programme.</p>
-            <p>My parallel role at CipherOwl has given my interest in digital-asset risk an operational direction. I work with transaction flows, open-source sources, entity relationships and evidence capture for blockchain intelligence and financial-crime analysis. I am building this investigative career while continuing senior commercial work; my published Hacken writing shows public analysis, not a confidential client case.</p>
+            <p>At CipherOwl, I combine transaction analysis with open-source research to establish links between wallet addresses and real-world services. A question I keep coming back to is what the evidence actually tells us about who controls a wallet.</p>
+            <p>
+              I put that question to Nigerian law enforcement officers in Abuja as a guest instructor on a Royal Canadian Mounted Police (RCMP) course. In{" "}
+              <Link href={`/blog/${courtroomArticleSlug}`} className="text-link">
+                From Blockchain to the Courtroom
+              </Link>
+              , I share how I designed a simulated investigation and asked officers to explain what they could prove in court.
+            </p>
           </div>
         </div>
         <div className={styles.proof} aria-label="Career evidence">

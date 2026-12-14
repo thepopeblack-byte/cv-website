@@ -4,7 +4,13 @@ import Link from "next/link";
 import { Container } from "@/components/Container";
 import { MobileSwipeRegion } from "@/components/MobileSwipeRegion";
 import { SectionReveal } from "@/components/SectionReveal";
-import { getBlogPublicationLabel, getFeaturedBlogPost, isKayodeByline, type BlogPost } from "@/data/articles";
+import {
+  courtroomArticleSlug,
+  getBlogPublicationLabel,
+  getFeaturedBlogPost,
+  isKayodeByline,
+  type BlogPost,
+} from "@/data/articles";
 import { getBlogPosts } from "@/lib/sanity";
 
 function formatDate(date: string) {
@@ -18,12 +24,16 @@ function formatDate(date: string) {
 export async function LatestWriting() {
   const posts = await getBlogPosts();
   const authoredPosts = posts.filter(isKayodeByline);
+  const hackenPost = authoredPosts.find((post) => post.source?.toLowerCase() === "hacken");
   const leadPost =
-    authoredPosts.find((post) => post.source?.toLowerCase() === "hacken") ??
+    authoredPosts.find((post) => post.slug === courtroomArticleSlug) ??
+    hackenPost ??
     getFeaturedBlogPost(authoredPosts);
+  const remaining = authoredPosts.filter((post) => post.slug !== leadPost?.slug);
   const secondPost =
-    authoredPosts.find((post) => post.slug === "your-ai-agent-knows-too-much" && post.slug !== leadPost?.slug) ??
-    authoredPosts.find((post) => post.contentType === "original" && post.slug !== leadPost?.slug) ??
+    (hackenPost?.slug !== leadPost?.slug ? hackenPost : undefined) ??
+    remaining.find((post) => post.slug === "your-ai-agent-knows-too-much") ??
+    remaining.find((post) => post.contentType === "original") ??
     posts.find((post) => post.slug !== leadPost?.slug);
   const featuredPosts = [leadPost, secondPost].filter(
     (post): post is BlogPost => Boolean(post),
@@ -71,7 +81,7 @@ export async function LatestWriting() {
                     aria-label={`Read ${post.title}`}
                   >
                     <div className="article-eyebrow">
-                      <span>{getBlogPublicationLabel(post)}</span>
+                      <span>{post.slug === courtroomArticleSlug ? "RCMP training · Abuja" : getBlogPublicationLabel(post)}</span>
                       <span>
                         {post.contentType === "external" ? "Added " : ""}
                         {formatDate(post.date)}
