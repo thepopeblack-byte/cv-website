@@ -37,10 +37,18 @@ const heroActions: HeroAction[] = [
 ];
 
 const proofLinks = [
-  { label: "Secret Network report", href: "https://framerusercontent.com/assets/njSofqEShz6VOC0sURkbP6bSNI.pdf" },
-  { label: "Encryption Day speaking", href: profile.youtube },
-  { label: "Hacken byline", href: "https://hacken.io/discover/tracing-bybit-billion/" },
-  { label: "Independent profile", href: "https://blockleaders.io/popeblacks-web3-journey/" },
+  {
+    label: "RCMP training in Abuja",
+    href: "https://www.linkedin.com/posts/markrysanek_cryptofraud-financialcrime-cybercrime-ugcPost-7535579658076090370-rrsA/",
+  },
+  {
+    label: "Secret Network partnerships",
+    href: "https://blockleaders.io/kayode-popoola-commercial-achievements-and-international-partnerships/",
+  },
+  {
+    label: "Bybit analysis on Hacken",
+    href: "https://hacken.io/discover/tracing-bybit-billion/",
+  },
 ];
 
 export function Hero() {
@@ -87,22 +95,26 @@ export function Hero() {
                 Kayode Popoola
               </h1>
               <div className="hero-pillar-stack mt-5">
-                <p>Commercial growth. Blockchain intelligence.</p>
+                <p>Blockchain intelligence. Commercial leadership.</p>
               </div>
-              <div className="hero-evidence-links mt-7" aria-label="Independent evidence">
+              <nav className="hero-evidence-links mt-7" aria-label="Public evidence">
                 <span className="meta-stack">Public evidence</span>
                 {proofLinks.map((link) => (
                   <Link key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="text-link">
                     {link.label}<ArrowUpRight size={13} aria-hidden="true" />
                   </Link>
                 ))}
-              </div>
+              </nav>
               <div className="mt-6 max-w-4xl space-y-5 text-[1.08rem] leading-9 text-[var(--muted-strong)]">
                 <p>
-                  At Secret Network Foundation, I lead partnerships, revenue and market adoption for privacy-focused blockchain and AI infrastructure. I turn technical capability into commercial relationships with founders, product teams and enterprises.
+                  As a Blockchain Intelligence Analyst at CipherOwl, I trace
+                  cryptocurrency transactions and use open-source evidence to
+                  assess who controls a wallet.
                 </p>
                 <p>
-                  At CipherOwl, I investigate and attribute blockchain addresses linked to cryptocurrency services and higher-risk activity. I combine transaction analysis with OSINT to produce evidence-backed intelligence for investigations, compliance and financial-crime analysis.
+                  As Head of Sales &amp; Business Development at Secret Network
+                  Foundation, I lead global sales and partnerships for blockchain
+                  and AI infrastructure that keeps sensitive data private.
                 </p>
               </div>
 

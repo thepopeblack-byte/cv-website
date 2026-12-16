@@ -7,11 +7,25 @@ import { SectionReveal } from "@/components/SectionReveal";
 import {
   courtroomArticleSlug,
   getBlogPublicationLabel,
-  getFeaturedBlogPost,
   isKayodeByline,
-  type BlogPost,
 } from "@/data/articles";
 import { getBlogPosts } from "@/lib/sanity";
+
+// Keep the homepage curated even when new posts or external coverage arrive.
+const writingPicks = [
+  {
+    slug: courtroomArticleSlug,
+    label: "RCMP training · Abuja",
+    summary: "If I send you a wallet address, does that prove I control it? I put that question to Nigerian investigators in a simulated fraud case.",
+  },
+  {
+    slug: "tracing-bybit-billion",
+    label: "Hacken · Financial crime",
+    summary: "For Hacken, I examined how investigators traced funds stolen from Bybit and why a wallet that received those funds might not belong to the thieves.",
+  },
+  { slug: "ai-agent-security" },
+  { slug: "your-ai-agent-knows-too-much" },
+];
 
 function formatDate(date: string) {
   return new Intl.DateTimeFormat("en", {
@@ -23,21 +37,10 @@ function formatDate(date: string) {
 
 export async function LatestWriting() {
   const posts = await getBlogPosts();
-  const authoredPosts = posts.filter(isKayodeByline);
-  const hackenPost = authoredPosts.find((post) => post.source?.toLowerCase() === "hacken");
-  const leadPost =
-    authoredPosts.find((post) => post.slug === courtroomArticleSlug) ??
-    hackenPost ??
-    getFeaturedBlogPost(authoredPosts);
-  const remaining = authoredPosts.filter((post) => post.slug !== leadPost?.slug);
-  const secondPost =
-    (hackenPost?.slug !== leadPost?.slug ? hackenPost : undefined) ??
-    remaining.find((post) => post.slug === "your-ai-agent-knows-too-much") ??
-    remaining.find((post) => post.contentType === "original") ??
-    posts.find((post) => post.slug !== leadPost?.slug);
-  const featuredPosts = [leadPost, secondPost].filter(
-    (post): post is BlogPost => Boolean(post),
-  );
+  const featuredPosts = writingPicks.flatMap((pick) => {
+    const post = posts.find((item) => item.slug === pick.slug && isKayodeByline(item));
+    return post ? [{ post, pick }] : [];
+  }).slice(0, 2);
 
   if (!featuredPosts.length) {
     return null;
@@ -55,10 +58,10 @@ export async function LatestWriting() {
           <div className="meta-stack">Writing</div>
           <div className="mt-4 grid gap-8 lg:grid-cols-[0.34fr_0.66fr] lg:items-start">
             <div>
-              <h2 className="section-title">Latest Writing & Features</h2>
+              <h2 className="section-title">Selected writing</h2>
               <p className="section-copy">
-                Selected analysis on digital trust, financial crime and
-                technology adoption. Explore the full archive on the blog.
+                Field notes and published analysis on financial crime,
+                digital evidence and AI security.
               </p>
               <Link
                 href="/blog"
@@ -73,7 +76,7 @@ export async function LatestWriting() {
               className="writing-preview-list"
               label="Featured writing"
             >
-              {featuredPosts.map((post) => (
+              {featuredPosts.map(({ post, pick }) => (
                 <article key={post.slug} className="writing-preview-item">
                   <Link
                     href={`/blog/${post.slug}`}
@@ -81,15 +84,14 @@ export async function LatestWriting() {
                     aria-label={`Read ${post.title}`}
                   >
                     <div className="article-eyebrow">
-                      <span>{post.slug === courtroomArticleSlug ? "RCMP training · Abuja" : getBlogPublicationLabel(post)}</span>
+                      <span>{pick.label ?? getBlogPublicationLabel(post)}</span>
                       <span>
-                        {post.contentType === "external" ? "Added " : ""}
                         {formatDate(post.date)}
                       </span>
                       <span>{post.readingTime}</span>
                     </div>
                     <h3>{post.title}</h3>
-                    <p>{post.excerpt}</p>
+                    <p>{pick.summary ?? post.excerpt}</p>
                     <span className="article-read-indicator text-link">
                       Read article
                       <ArrowUpRight size={13} aria-hidden="true" />

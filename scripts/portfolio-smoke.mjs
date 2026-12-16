@@ -33,8 +33,18 @@ for (const width of widths) {
         const stories = await page.locator("#writing .writing-preview-link").evaluateAll(
           (links) => links.map((link) => link.getAttribute("href")),
         );
-        if (stories.length !== 2 || new Set(stories).size !== 2 || stories[0] !== courtroom) {
-          failures.push(`${width}px: expected the courtroom article first and one other story`);
+        if (stories.length !== 2 || stories[0] !== courtroom || stories[1] !== "/blog/tracing-bybit-billion") {
+          failures.push(`${width}px: expected the courtroom and Bybit stories, got ${stories.join(", ")}`);
+        }
+        const evidence = page.getByRole("navigation", { name: "Public evidence" });
+        const sources = await evidence.locator('a[target="_blank"][rel~="noopener"][rel~="noreferrer"]').evaluateAll(
+          (links) => links.map((link) => link.href),
+        );
+        if (sources.length !== 3 ||
+            !sources.includes("https://www.linkedin.com/posts/markrysanek_cryptofraud-financialcrime-cybercrime-ugcPost-7535579658076090370-rrsA/") ||
+            !sources.includes("https://blockleaders.io/kayode-popoola-commercial-achievements-and-international-partnerships/") ||
+            !sources.includes("https://hacken.io/discover/tracing-bybit-billion/")) {
+          failures.push(`${width}px: expected the RCMP, Secret Network and Hacken evidence links`);
         }
       }
       if (route === "/profile" || route === "/impact" || route === "/blog") {
