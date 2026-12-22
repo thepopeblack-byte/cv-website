@@ -1,1 +1,2 @@
 *.pdf -text -diff
+public/research/evidenceguard/EvidenceGuard_Decisions.csv -text whitespace=cr-at-eol

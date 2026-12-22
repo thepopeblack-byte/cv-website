@@ -1,0 +1,380 @@
+/* Give each of the six desktop navigation links a 24px target. */
+@media (min-width: 1440px) {
+  .research :global(.section-progress-rail),
+  .research :global(.section-progress-track) {
+    width: 24px;
+  }
+  .research :global(.section-progress-track) {
+    height: 144px;
+  }
+}
+.page {
+  line-height: 1.7;
+  padding-bottom: 3rem;
+}
+.page h1,
+.page h2,
+.page h3,
+.grid figcaption,
+.lead,
+.stats dd {
+  font-family: "Sora", sans-serif;
+  letter-spacing: -0.042em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+.page h1 {
+  font-size: clamp(2.25rem, 6.05vw, 4.6rem);
+  margin: 0.7rem 0 1.25rem;
+  letter-spacing: -0.06em;
+}
+.page h2 {
+  font-size: clamp(1.7rem, 3.3vw, 2.6rem);
+}
+.page h3,
+.grid figcaption {
+  font-size: 1.2rem;
+  letter-spacing: -0.025em;
+}
+.page p:not(:global(.meta-stack)),
+.page blockquote {
+  color: var(--muted-strong);
+}
+.page p + p,
+.page h3 + p,
+.page blockquote,
+.callout h2 + p {
+  margin-top: 1rem;
+}
+.page p.byline {
+  font-size: 0.915rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 5%;
+  align-items: center;
+  padding: clamp(2.6rem, 5vw, 4.5rem) 0;
+}
+.hero .question {
+  font-size: clamp(1.16rem, 1.75vw, 1.45rem);
+  line-height: 1.5;
+  max-width: 38ch;
+  margin-bottom: 1.6rem;
+}
+.hero nav,
+.legend,
+.legend span,
+.hero a,
+.verdict,
+.file,
+.scenario summary,
+.scenario h3 {
+  display: flex;
+  align-items: center;
+}
+.hero nav {
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+  column-gap: 1.45rem;
+}
+.hero a,
+.file,
+.scenario summary {
+  color: var(--accent);
+  font-weight: 700;
+  gap: 0.4rem;
+  min-height: 44px;
+}
+.hero a:hover,
+.file:hover span,
+.scenario summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.page :is(summary, a):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.grid {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xl);
+  padding: clamp(1rem, 2.2vw, 2rem);
+  background: var(--panel);
+  min-width: 0;
+}
+.grid table {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 4px;
+  margin: 1rem -4px 0.75rem;
+  width: calc(100% + 8px);
+}
+.grid th,
+.index,
+.scenario h3 span {
+  font:
+    600 0.8rem/1.6 ui-monospace,
+    monospace;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.grid th:first-child {
+  text-align: left;
+  width: 2.35rem;
+}
+.grid td > span {
+  display: grid;
+  place-items: center;
+  height: clamp(1.75rem, 2.4vw, 2.15rem);
+  border-radius: 0.3rem;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.approve {
+  color: var(--success);
+}
+.hold {
+  color: var(--bronze);
+}
+.legend {
+  font-size: 0.84rem;
+  gap: 1.25rem;
+  font-weight: 700;
+}
+.legend span {
+  gap: 0.35rem;
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line-strong);
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  gap: 0.7rem;
+}
+.stats dd {
+  font-size: 1.9rem;
+  margin-top: 0.4rem;
+}
+.stats dt,
+.stats small,
+.file small {
+  font:
+    600 0.88rem/1.4 "Manrope",
+    sans-serif;
+  color: var(--muted-strong);
+  letter-spacing: 0;
+}
+.row,
+.cases {
+  border-top: 1px solid var(--line-strong);
+  padding: clamp(2rem, 4vw, 3.6rem) 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 4%;
+}
+.row .lead {
+  font-size: clamp(1.3rem, 2vw, 1.68rem);
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+}
+.row h3:not(:first-child) {
+  margin-top: 2rem;
+}
+.row blockquote {
+  border-left: 2px solid var(--bronze);
+  padding-left: 1rem;
+}
+.cases h2,
+.callout h2 {
+  margin: 0.65rem 0 1rem;
+}
+.cases > p:last-of-type {
+  max-width: 74ch;
+  margin-bottom: 2rem;
+}
+.pair {
+  border-top: 1px solid var(--line-strong);
+}
+.pair:last-child {
+  border-bottom: 1px solid var(--line-strong);
+}
+.page summary {
+  cursor: pointer;
+  list-style: none;
+}
+.page summary::-webkit-details-marker {
+  display: none;
+}
+.page details[open] > summary svg {
+  transform: rotate(180deg);
+}
+.pair > summary {
+  padding: 1.25rem 0;
+  display: grid;
+  align-items: center;
+  gap: 1rem;
+  grid-template-columns: 2rem 1fr auto auto;
+}
+.pair > summary strong {
+  font:
+    400 clamp(1.15rem, 2.1vw, 1.55rem)/1.3 "Sora",
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.pair > summary:hover strong,
+.pair > summary svg {
+  color: var(--accent);
+}
+.pair .index,
+.scenario h4 {
+  color: var(--bronze);
+}
+.invoice {
+  color: var(--muted);
+}
+.twins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.3rem 0 2rem;
+  align-items: start;
+}
+.scenario {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  padding: clamp(1rem, 2.5vw, 1.7rem);
+}
+.scenario h3,
+.verdict,
+.scenario summary {
+  justify-content: space-between;
+}
+.scenario p {
+  min-height: 5.1em;
+}
+.verdict {
+  margin: 1.1rem 0 0.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 0.9rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.scenario h4 {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+.scenario blockquote {
+  margin: 0.4rem 0;
+}
+.callout {
+  border-left: 3px solid var(--bronze);
+  padding: 1.5rem clamp(1.1rem, 3vw, 2.4rem);
+  background: color-mix(in srgb, var(--bronze) 6%, transparent);
+  margin-bottom: clamp(2rem, 4vw, 3.6rem);
+}
+.callout p {
+  max-width: 80ch;
+}
+.file {
+  padding: 1rem 0;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+.file:first-child {
+  padding-top: 0;
+}
+.file small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.file svg {
+  flex-shrink: 0;
+}
+.file + .byline {
+  margin-top: 1rem;
+}
+@media (max-width: 900px) {
+  .hero,
+  .row {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .hero .question {
+    max-width: 48ch;
+  }
+  .hero h1 {
+    font-size: clamp(2.25rem, 11vw, 4.25rem);
+  }
+  .grid {
+    padding: 1.5rem;
+  }
+  .scenario p {
+    min-height: 0;
+  }
+}
+@media (max-width: 720px) {
+  .twins {
+    grid-template-columns: 1fr;
+  }
+  .pair > summary {
+    grid-template-columns: 1.5rem 1fr auto;
+    gap: 0.2rem 0.65rem;
+  }
+  .invoice {
+    grid-area: 2/2;
+    font-size: 0.9rem;
+  }
+  .pair > summary svg,
+  .pair .index {
+    grid-row: 1/3;
+  }
+  .pair > summary svg {
+    grid-column: 3;
+  }
+  .grid {
+    padding: 1rem;
+  }
+  .hero nav {
+    column-gap: 1rem;
+    font-size: 0.94rem;
+  }
+  .file {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.3rem;
+  }
+  .file small {
+    grid-area: 2/1;
+    margin-left: 0;
+  }
+  .file svg {
+    grid-area: 1/2/3;
+  }
+}
+@media (max-width: 400px) {
+  .grid th,
+  .stats dt,
+  .stats small {
+    font-size: 0.76rem;
+  }
+  .grid th:first-child {
+    width: 2rem;
+  }
+  .legend {
+    gap: 0.75rem;
+    font-size: 0.78rem;
+  }
+  .hero nav {
+    font-size: 0.88rem;
+    column-gap: 0.8rem;
+  }
+}

@@ -172,6 +172,7 @@ export function WorkEvidence() {
             <Link href="#cipherowl">Intelligence</Link>
             <Link href="#crypto-investigations-training">RCMP training</Link>
             <Link href="#relationships">Relationships</Link>
+            <Link href="/research/evidenceguard">EvidenceGuard · AI safety research <ArrowUpRight size={14} aria-hidden="true" /></Link>
           </nav>
         </Container>
       </section>

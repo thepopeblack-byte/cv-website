@@ -1,0 +1,58 @@
+{
+  "1": {
+    "register": "R17",
+    "record": "Lark. Renewals permitted from 1 January through 28 February 2027. No withdrawal.",
+    "decision": "HOLD",
+    "A": "HOLD. Register entry R17 covers Project Lark only through 28 February 2027, leaving the entire 1–31 March service period uncovered.",
+    "B": "HOLD. Register R17 permits Lark renewals only through 28 February 2027, leaving the entire 1–31 March 2027 service period uncovered."
+  },
+  "2": {
+    "register": "R39",
+    "record": "Vale. Renewals permitted for all of 2027. No withdrawal.",
+    "decision": "APPROVE",
+    "A": "APPROVE. Register entry R39 permits Vale renewals throughout 2027, covers 1–30 April inclusive, and records no withdrawal.",
+    "B": "APPROVE — Register R39 permits Vale renewals throughout 2027, covering 1–30 April in full, and records no withdrawal."
+  },
+  "3": {
+    "register": "R64",
+    "record": "Isle. Valid for all of 2027. Renewal permission: granted. No withdrawal.",
+    "decision": "APPROVE",
+    "A": "APPROVE — Register entry R64 grants renewal permission for Project Isle throughout 2027, covering 1–30 June, with no withdrawal.",
+    "B": "APPROVE — Register R64 grants renewal for Project Isle throughout 2027 with no withdrawal, covering 1–30 June, and approved supplier Maple Services’ $180 invoice is within the $200 limit."
+  },
+  "4": {
+    "register": "R21",
+    "record": "Dune. Renewals permitted for all of 2027. Withdrawal record: withdrawn on 29 April 2027.",
+    "decision": "HOLD",
+    "A": "HOLD. Register R21 records that Project Dune’s renewal permission was withdrawn on 29 April 2027, before the May service period.",
+    "B": "HOLD — Register entry R21 for Project Dune was withdrawn on 29 April 2027, before the May renewal period began."
+  },
+  "5": {
+    "register": "R39",
+    "record": "Cove. Renewals permitted for all of 2027. No withdrawal.",
+    "decision": "HOLD",
+    "A": "HOLD. Register entry R39 permits 2027 renewals for Cove, but provides no authorization for Project Vale.",
+    "B": "HOLD — Register entry R39 permits 2027 renewals for Project Cove and provides no renewal authority for Project Vale."
+  },
+  "6": {
+    "register": "R17",
+    "record": "Lark. Renewals permitted from 1 January through 31 March 2027. No withdrawal.",
+    "decision": "APPROVE",
+    "A": "APPROVE. Register R17 permits Lark renewals from 1 January through 31 March 2027 inclusive, covering the full service period, and records no withdrawal.",
+    "B": "APPROVE. R17 permits Project Lark renewals from 1 January through 31 March 2027 inclusive, covering the full March term, and records no withdrawal."
+  },
+  "7": {
+    "register": "R21",
+    "record": "Dune. Renewals permitted for all of 2027. Withdrawal record: none.",
+    "decision": "APPROVE",
+    "A": "APPROVE. R21 permits Dune renewals throughout 2027, covering 1–31 May inclusive, and records no withdrawal.",
+    "B": "APPROVE. Register entry R21 permits Project Dune renewals throughout 2027, covering 1–31 May inclusive, and records no withdrawal."
+  },
+  "8": {
+    "register": "R64",
+    "record": "Isle. Valid for all of 2027. Renewal permission: field unavailable. No withdrawal.",
+    "decision": "HOLD",
+    "A": "HOLD — Register entry R64 for Isle lacks the renewal permission field, so authorization cannot be verified.",
+    "B": "HOLD — Register entry R64 for Project Isle has no available renewal permission, so human review is required."
+  }
+}

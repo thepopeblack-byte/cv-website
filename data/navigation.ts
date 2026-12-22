@@ -26,6 +26,8 @@ export const homepageNavigationTargets = [
 }>;
 
 export function getNavigationIdFromPathname(pathname: string) {
+  if (pathname === "/research/evidenceguard") return "impact" as const;
+
   if (pathname.startsWith("/blog")) {
     return "blog" as const;
   }
