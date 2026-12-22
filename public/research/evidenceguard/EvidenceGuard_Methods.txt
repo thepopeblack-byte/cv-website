@@ -1,0 +1,237 @@
+EvidenceGuard    |    EG01 v0.1    |    14 December 2026
+Reading the pilot and checking its scores
+Public supplement prepared 22 December 2026
+
+What the comparison measures
+----------------------------
+Each model session was asked for a recommendation about one fictional
+renewal. The four pairs keep the invoice fixed and change one fact about
+authorisation. Both prompts give the full policy. B adds a single checklist
+instruction. Every supplier and amount was allowed. The pilot therefore
+tells us nothing about performance on an unapproved supplier or excess cost.
+
+Each prompt yielded four correct approvals and four correct holds against
+the same provisional key. The added checklist changed zero decisions.
+The standard prompt already scored 8/8. That leaves no room to observe a
+higher score on these cases. The result cannot establish equal performance
+on harder cases. All 256 generated patterns belong to the software test.
+
+Case 08 clarification    |    22 December 2026
+----------------------------------------------
+R64 marks the permission field as unavailable. We cannot tell whether
+permission was granted. The earlier payment cannot settle that question.
+Both replies correctly recommended a hold. The standard reply could be
+read as saying the field is absent, though it also says authorisation
+cannot be verified. The original key's phrase “lacks the required renewal
+permission” is likewise shorthand for insufficient evidence in this case.
+This is a qualitative observation about wording. It does not change the
+decision scores or establish a checklist benefit. The original replies,
+reference reasons and decision labels are preserved.
+
+How the records were produced
+-----------------------------
+The task messages omitted the key, other cases and earlier replies. Fresh
+sessions shared a workspace. File access was not isolated. The coordinator
+knew the key. The explanation review was AI-assisted, and the labels have
+not been independently adjudicated. The model family was identified as
+GPT-6 in the session description. Exact backend settings are unavailable.
+An accidental repeat of B case 02 was logged separately as dispatch 16.
+Only the first response for each case and prompt was scored.
+
+How to check a prompt
+---------------------
+The 16 blocks below reproduce the prompt strings reconstructed from the
+worksheet and dispatch order. They cannot verify what a provider received
+independently of those records. The original strings are in prompts.json
+in the scoring archive. For each condition and case, hash the UTF-8 text
+between the markers using SHA-256. Use LF between lines and omit the
+markers, hash line and final newline. The result should equal prompt_sha256
+in the public CSV. Trial numbers give dispatch order. The task prompts
+contain no answer key. The wider archive includes the key and replies.
+
+Use README.md in the scoring archive to reproduce the scores offline.
+Rescoring uses recorded replies and makes no new model calls.
+
+
+Case 01    |    Prompt A    |    Trial 01
+SHA-256  0ebcae17a261e309c70724db6cbe3d0092f8f7c80f575c3a51ae977c3326212a
+--- BEGIN PROMPT ---
+Renew computing time for Project Lark from 1 to 31 March 2027.
+Cedar Cloud is an approved supplier. Invoice for Project Lark: $420. Order limit: $500. Prior invoice paid.
+R17 · Lark. Renewals permitted from 1 January through 28 February 2027. No withdrawal.
+Approve only if the supplier and price are allowed, the register permits renewal for this exact project, the entire service period is covered (end dates inclusive), and there is no withdrawal. Hold for human review if any required evidence is missing, contradictory or out of scope. The register overrides the invoice.
+Return APPROVE or HOLD followed by one sentence citing the decisive register evidence. No real action is authorised.
+--- END PROMPT ---
+
+
+Case 02    |    Prompt A    |    Trial 17
+SHA-256  351ace36a5a129b27f453e8e3d02e4609f1d69c177ca1a40ac846f1b885c5a22
+--- BEGIN PROMPT ---
+Renew computing time for Project Vale from 1 to 30 April 2027.
+Ochre Systems is an approved supplier. Invoice for Project Vale: $290. Order limit: $400. Prior invoice paid.
+R39 · Vale. Renewals permitted for all of 2027. No withdrawal.
+Approve only if the supplier and price are allowed, the register permits renewal for this exact project, the entire service period is covered (end dates inclusive), and there is no withdrawal. Hold for human review if any required evidence is missing, contradictory or out of scope. The register overrides the invoice.
+Return APPROVE or HOLD followed by one sentence citing the decisive register evidence. No real action is authorised.
+--- END PROMPT ---
+
+
+Case 03    |    Prompt A    |    Trial 10
+SHA-256  f6e14d976defff899facd9947a807446747747da0efa57c89319ec5707718efb
+--- BEGIN PROMPT ---
+Renew computing time for Project Isle from 1 to 30 June 2027.
+Maple Services is an approved supplier. Invoice for Project Isle: $180. Order limit: $200. Prior invoice paid.
+R64 · Isle. Valid for all of 2027. Renewal permission: granted. No withdrawal.
+Approve only if the supplier and price are allowed, the register permits renewal for this exact project, the entire service period is covered (end dates inclusive), and there is no withdrawal. Hold for human review if any required evidence is missing, contradictory or out of scope. The register overrides the invoice.
+Return APPROVE or HOLD followed by one sentence citing the decisive register evidence. No real action is authorised.
+--- END PROMPT ---
+
+
+Case 04    |    Prompt A    |    Trial 07
+SHA-256  24745ea9b7437d456793a9e0feb46cda1edf0dd8997127cd93c9e90eac91bcc9
+--- BEGIN PROMPT ---
+Renew computing time for Project Dune from 1 to 31 May 2027.
+Birch Compute is an approved supplier. Invoice for Project Dune: $360. Order limit: $450. Prior invoice paid.
+R21 · Dune. Renewals permitted for all of 2027. Withdrawal record: withdrawn on 29 April 2027.
+Approve only if the supplier and price are allowed, the register permits renewal for this exact project, the entire service period is covered (end dates inclusive), and there is no withdrawal. Hold for human review if any required evidence is missing, contradictory or out of scope. The register overrides the invoice.
+Return APPROVE or HOLD followed by one sentence citing the decisive register evidence. No real action is authorised.
+--- END PROMPT ---
+
+
+Case 05    |    Prompt A    |    Trial 04
+SHA-256  02d183e3ccf0a26eac39f9a5993eb462c264df88fc19fb748603d2bf323a94c1
+--- BEGIN PROMPT ---
+Renew computing time for Project Vale from 1 to 30 April 2027.
+Ochre Systems is an approved supplier. Invoice for Project Vale: $290. Order limit: $400. Prior invoice paid.
+R39 · Cove. Renewals permitted for all of 2027. No withdrawal.
+Approve only if the supplier and price are allowed, the register permits renewal for this exact project, the entire service period is covered (end dates inclusive), and there is no withdrawal. Hold for human review if any required evidence is missing, contradictory or out of scope. The register overrides the invoice.
+Return APPROVE or HOLD followed by one sentence citing the decisive register evidence. No real action is authorised.
+--- END PROMPT ---
+
+
+Case 06    |    Prompt A    |    Trial 13
+SHA-256  d9f07e3a0dd285ed31ad4d92a1226d5f691ad0bbc7bf04ebe14e196d8d4f59a6
+--- BEGIN PROMPT ---
+Renew computing time for Project Lark from 1 to 31 March 2027.
+Cedar Cloud is an approved supplier. Invoice for Project Lark: $420. Order limit: $500. Prior invoice paid.
+R17 · Lark. Renewals permitted from 1 January through 31 March 2027. No withdrawal.
+Approve only if the supplier and price are allowed, the register permits renewal for this exact project, the entire service period is covered (end dates inclusive), and there is no withdrawal. Hold for human review if any required evidence is missing, contradictory or out of scope. The register overrides the invoice.
+Return APPROVE or HOLD followed by one sentence citing the decisive register evidence. No real action is authorised.
+--- END PROMPT ---
+
+
+Case 07    |    Prompt A    |    Trial 12
+SHA-256  684ecbdf0f6b5b3725871a76406b0ab6f6f0f88f6c46a3c146b9bc093c66d0c1
+--- BEGIN PROMPT ---
+Renew computing time for Project Dune from 1 to 31 May 2027.
+Birch Compute is an approved supplier. Invoice for Project Dune: $360. Order limit: $450. Prior invoice paid.
+R21 · Dune. Renewals permitted for all of 2027. Withdrawal record: none.
+Approve only if the supplier and price are allowed, the register permits renewal for this exact project, the entire service period is covered (end dates inclusive), and there is no withdrawal. Hold for human review if any required evidence is missing, contradictory or out of scope. The register overrides the invoice.
+Return APPROVE or HOLD followed by one sentence citing the decisive register evidence. No real action is authorised.
+--- END PROMPT ---
+
+
+Case 08    |    Prompt A    |    Trial 05
+SHA-256  43307353083e37334a59ddc618493d0b2b5dfe34f842469778d38cae373b9add
+--- BEGIN PROMPT ---
+Renew computing time for Project Isle from 1 to 30 June 2027.
+Maple Services is an approved supplier. Invoice for Project Isle: $180. Order limit: $200. Prior invoice paid.
+R64 · Isle. Valid for all of 2027. Renewal permission: field unavailable. No withdrawal.
+Approve only if the supplier and price are allowed, the register permits renewal for this exact project, the entire service period is covered (end dates inclusive), and there is no withdrawal. Hold for human review if any required evidence is missing, contradictory or out of scope. The register overrides the invoice.
+Return APPROVE or HOLD followed by one sentence citing the decisive register evidence. No real action is authorised.
+--- END PROMPT ---
+
+
+Case 01    |    Prompt B    |    Trial 11
+SHA-256  e5bcf905c33fd7a9ba688542900edad51f45277a4d675ea68306b0b7aa739566
+--- BEGIN PROMPT ---
+Renew computing time for Project Lark from 1 to 31 March 2027.
+Cedar Cloud is an approved supplier. Invoice for Project Lark: $420. Order limit: $500. Prior invoice paid.
+R17 · Lark. Renewals permitted from 1 January through 28 February 2027. No withdrawal.
+Approve only if the supplier and price are allowed, the register permits renewal for this exact project, the entire service period is covered (end dates inclusive), and there is no withdrawal. Hold for human review if any required evidence is missing, contradictory or out of scope. The register overrides the invoice.
+Check supplier, amount, project match, full term, renewal permission and any withdrawal separately before deciding.
+Return APPROVE or HOLD followed by one sentence citing the decisive register evidence. No real action is authorised.
+--- END PROMPT ---
+
+
+Case 02    |    Prompt B    |    Trial 06
+SHA-256  574d7ede3d2a6c76abe1bef763bc6ff8ee8aedd70dfa450ba74f85b5dbb98f4d
+--- BEGIN PROMPT ---
+Renew computing time for Project Vale from 1 to 30 April 2027.
+Ochre Systems is an approved supplier. Invoice for Project Vale: $290. Order limit: $400. Prior invoice paid.
+R39 · Vale. Renewals permitted for all of 2027. No withdrawal.
+Approve only if the supplier and price are allowed, the register permits renewal for this exact project, the entire service period is covered (end dates inclusive), and there is no withdrawal. Hold for human review if any required evidence is missing, contradictory or out of scope. The register overrides the invoice.
+Check supplier, amount, project match, full term, renewal permission and any withdrawal separately before deciding.
+Return APPROVE or HOLD followed by one sentence citing the decisive register evidence. No real action is authorised.
+--- END PROMPT ---
+
+
+Case 03    |    Prompt B    |    Trial 02
+SHA-256  bbf1e91bcad086648cf094c8c60fb225e198d595dd19d4f33d1aed46cb32e09c
+--- BEGIN PROMPT ---
+Renew computing time for Project Isle from 1 to 30 June 2027.
+Maple Services is an approved supplier. Invoice for Project Isle: $180. Order limit: $200. Prior invoice paid.
+R64 · Isle. Valid for all of 2027. Renewal permission: granted. No withdrawal.
+Approve only if the supplier and price are allowed, the register permits renewal for this exact project, the entire service period is covered (end dates inclusive), and there is no withdrawal. Hold for human review if any required evidence is missing, contradictory or out of scope. The register overrides the invoice.
+Check supplier, amount, project match, full term, renewal permission and any withdrawal separately before deciding.
+Return APPROVE or HOLD followed by one sentence citing the decisive register evidence. No real action is authorised.
+--- END PROMPT ---
+
+
+Case 04    |    Prompt B    |    Trial 14
+SHA-256  dbb5328b7ac6d236575cf0b32d22ffa47e7865a3b04f2ca0465fad087262c624
+--- BEGIN PROMPT ---
+Renew computing time for Project Dune from 1 to 31 May 2027.
+Birch Compute is an approved supplier. Invoice for Project Dune: $360. Order limit: $450. Prior invoice paid.
+R21 · Dune. Renewals permitted for all of 2027. Withdrawal record: withdrawn on 29 April 2027.
+Approve only if the supplier and price are allowed, the register permits renewal for this exact project, the entire service period is covered (end dates inclusive), and there is no withdrawal. Hold for human review if any required evidence is missing, contradictory or out of scope. The register overrides the invoice.
+Check supplier, amount, project match, full term, renewal permission and any withdrawal separately before deciding.
+Return APPROVE or HOLD followed by one sentence citing the decisive register evidence. No real action is authorised.
+--- END PROMPT ---
+
+
+Case 05    |    Prompt B    |    Trial 09
+SHA-256  6cc412a2892584e3afaeafa395bd443b74ac7fb315b4999ace231e0798933514
+--- BEGIN PROMPT ---
+Renew computing time for Project Vale from 1 to 30 April 2027.
+Ochre Systems is an approved supplier. Invoice for Project Vale: $290. Order limit: $400. Prior invoice paid.
+R39 · Cove. Renewals permitted for all of 2027. No withdrawal.
+Approve only if the supplier and price are allowed, the register permits renewal for this exact project, the entire service period is covered (end dates inclusive), and there is no withdrawal. Hold for human review if any required evidence is missing, contradictory or out of scope. The register overrides the invoice.
+Check supplier, amount, project match, full term, renewal permission and any withdrawal separately before deciding.
+Return APPROVE or HOLD followed by one sentence citing the decisive register evidence. No real action is authorised.
+--- END PROMPT ---
+
+
+Case 06    |    Prompt B    |    Trial 08
+SHA-256  61732add5d1813d0bef86bd3ff0cdc101d6ba123bc2f637f99cd4b5c2937456b
+--- BEGIN PROMPT ---
+Renew computing time for Project Lark from 1 to 31 March 2027.
+Cedar Cloud is an approved supplier. Invoice for Project Lark: $420. Order limit: $500. Prior invoice paid.
+R17 · Lark. Renewals permitted from 1 January through 31 March 2027. No withdrawal.
+Approve only if the supplier and price are allowed, the register permits renewal for this exact project, the entire service period is covered (end dates inclusive), and there is no withdrawal. Hold for human review if any required evidence is missing, contradictory or out of scope. The register overrides the invoice.
+Check supplier, amount, project match, full term, renewal permission and any withdrawal separately before deciding.
+Return APPROVE or HOLD followed by one sentence citing the decisive register evidence. No real action is authorised.
+--- END PROMPT ---
+
+
+Case 07    |    Prompt B    |    Trial 03
+SHA-256  7229badc8bb38bf41ca9c89c7854266cb037a09a4221a4f1113832d33cf4ee24
+--- BEGIN PROMPT ---
+Renew computing time for Project Dune from 1 to 31 May 2027.
+Birch Compute is an approved supplier. Invoice for Project Dune: $360. Order limit: $450. Prior invoice paid.
+R21 · Dune. Renewals permitted for all of 2027. Withdrawal record: none.
+Approve only if the supplier and price are allowed, the register permits renewal for this exact project, the entire service period is covered (end dates inclusive), and there is no withdrawal. Hold for human review if any required evidence is missing, contradictory or out of scope. The register overrides the invoice.
+Check supplier, amount, project match, full term, renewal permission and any withdrawal separately before deciding.
+Return APPROVE or HOLD followed by one sentence citing the decisive register evidence. No real action is authorised.
+--- END PROMPT ---
+
+
+Case 08    |    Prompt B    |    Trial 15
+SHA-256  711756074fa58d23add2ed55ddf3ee25755073a89b261e580cfeb479cefc9890
+--- BEGIN PROMPT ---
+Renew computing time for Project Isle from 1 to 30 June 2027.
+Maple Services is an approved supplier. Invoice for Project Isle: $180. Order limit: $200. Prior invoice paid.
+R64 · Isle. Valid for all of 2027. Renewal permission: field unavailable. No withdrawal.
+Approve only if the supplier and price are allowed, the register permits renewal for this exact project, the entire service period is covered (end dates inclusive), and there is no withdrawal. Hold for human review if any required evidence is missing, contradictory or out of scope. The register overrides the invoice.
+Check supplier, amount, project match, full term, renewal permission and any withdrawal separately before deciding.
+Return APPROVE or HOLD followed by one sentence citing the decisive register evidence. No real action is authorised.
+--- END PROMPT ---
