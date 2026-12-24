@@ -31,7 +31,6 @@ export function InvestigationBody({ body }: { body: Exclude<BlogPostBody, string
         <a href="#story">Read the story</a>
         <a href="#graph">Explore the graph</a>
         <a href="#notes">Request intelligence</a>
-        <a href="#reporting">Reporting notes</a>
       </nav>
       <PortableText value={body} components={components} />
     </div>
