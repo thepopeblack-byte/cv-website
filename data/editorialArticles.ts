@@ -1,5 +1,6 @@
 import type { BlogPost } from "@/data/articles";
 import aiSafetyArticle from "@/data/ai-safety-article.json";
+import forumArticle from "@/data/from-forum-to-blockchain.json";
 
 const hackenAiAgentSecurity: BlogPost = {
   _id: "local.ai-agent-security",
@@ -121,6 +122,7 @@ const blockleadersFeature: BlogPost = {
 
 // Locally authored editorial entries are merged with published Sanity posts.
 export const editorialBlogPosts = [
+  forumArticle as BlogPost,
   hackenAiAgentSecurity,
   aiSafetyArticle as BlogPost,
   hackerNoonBybitCoverage,

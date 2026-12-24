@@ -1,0 +1,1592 @@
+{
+  "_id": "local.from-forum-to-blockchain",
+  "title": "From Forum to Blockchain — Inside the Payment Networks of Suspected Drug Vendors",
+  "slug": "from-forum-to-blockchain",
+  "date": "2026-12-24T19:06:21.646Z",
+  "publishedAt": "2026-12-24T19:06:21.646Z",
+  "_createdAt": "2026-12-24T19:06:21.646Z",
+  "type": "Original",
+  "contentType": "original",
+  "visibility": "public",
+  "category": "Blockchain Intelligence",
+  "author": "Kayode Popoola",
+  "excerpt": "I followed payment requests from an illicit forum to a graph showing $10.3 million in gross transfers. The clue that connected two shops was in my inbox.",
+  "tags": [
+    "Blockchain Intelligence",
+    "Financial Crime",
+    "Cryptocurrency Investigations",
+    "OSINT"
+  ],
+  "readingTime": "9 min read",
+  "featured": false,
+  "format": "investigation",
+  "coverImage": {
+    "url": "/images/blog/from-forum-to-blockchain/cover.png",
+    "alt": "From Forum to Blockchain by Kayode Popoola. A red location pin connects a chat bubble, wallets and a bank. With support from CipherOwl. $10.3M in gross transfers.",
+    "caption": "Cover illustration. The annotated screenshots and transaction records follow.",
+    "assetData": {
+      "metadata": {
+        "dimensions": {
+          "width": 1920,
+          "height": 1080,
+          "aspectRatio": 1.7777777777777777
+        }
+      }
+    }
+  },
+  "socialImage": {
+    "url": "/images/blog/from-forum-to-blockchain/share.png",
+    "alt": "From Forum to Blockchain by Kayode Popoola. A red location pin connects a chat bubble, wallets and a bank. With support from CipherOwl. $10.3M in gross transfers.",
+    "assetData": {
+      "metadata": {
+        "dimensions": {
+          "width": 1920,
+          "height": 1008
+        }
+      }
+    }
+  },
+  "body": [
+    {
+      "_type": "block",
+      "_key": "4",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "2",
+          "href": "https://cipherowl.com/",
+          "sponsored": true
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "1",
+          "text": "With support from ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "3",
+          "text": "CipherOwl",
+          "marks": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "story",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "5",
+          "text": "The treasure hunt",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "7",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "6",
+          "text": "I asked for a sample. Law enforcement picked it up.",
+          "marks": [
+            "strong"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "9",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "8",
+          "text": "I told a suspected drug vendor I wanted to do business with him over the long term. First, I said, we needed to test his product.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "b",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "a",
+          "text": "He agreed and left a package for us to collect. In the Telegram chats, people called this kind of handover a “treasure hunt”. The buyer and seller never had to meet.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "d",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "c",
+          "text": "I worked with a law enforcement officer on the recovery. Officers collected the suspected drug sample and retained it as an exhibit.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "treasure",
+      "label": "The word “treasure”",
+      "url": "/images/blog/from-forum-to-blockchain/treasure.png",
+      "alt": "One operator asks, “Do you need it done by treasure or by mail?” Another asks, “Do you need a treasure or delivery?” My replies read “treasure” and “Treasure hunt”.",
+      "caption": "These two excerpts from separate chats illustrate the wording. Neither documents the recovery.",
+      "dimensions": {
+        "width": 1920,
+        "height": 900
+      }
+    },
+    {
+      "_type": "block",
+      "_key": "forum",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "e",
+          "text": "Back to the forum",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "g",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "f",
+          "text": "I’d gone to an illicit forum to investigate how people advertising drugs moved their money. I could see what they offered for sale. I wanted to know where they expected a buyer to pay.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "i",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "h",
+          "text": "I posed as a prospective buyer and took those conversations to Telegram. A few shops used bots. Most of the time I spoke directly with shop owners and the people who handled orders for them.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "k",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "j",
+          "text": "I saved the conversation every time someone sent me an address. One connection I found that way would never appear as an arrow on the graph.",
+          "marks": [
+            "strong"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "match",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "l",
+          "text": "“Will this happen today?”",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "n",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "m",
+          "text": "At 9:32 p.m. I’d promised to send proof of payment. Twenty-nine minutes later, the seller was chasing me.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "p",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "o",
+          "text": "The quote was $1,470. The seller gave me a choice of Bitcoin or Tether and sent an address for each. On 14 July, another message arrived.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "r",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "q",
+          "text": "“Should I hold a reservation for this item for you?”",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "t",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "s",
+          "text": "In a separate chat, a shop with a different name, profile picture and phone number quoted me $401. I asked where to pay. The shop sent a Tether address on the TRON network.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "v",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "u",
+          "text": "I put it beside the Tether address from the $1,470 conversation.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "x",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "w",
+          "text": "All 34 characters matched.",
+          "marks": [
+            "strong"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "same-address",
+      "label": "Two shops, one address",
+      "url": "/images/blog/from-forum-to-blockchain/same-address.png",
+      "alt": "Two cropped Telegram replies show payment instructions for USDT on TRON. Both redacted addresses correspond to J. One shop quoted $1,470 and the other quoted $401.",
+      "caption": "I compared the full addresses in both chats before redacting them. The prices come from separate messages in those chats. The lines mark a match in the text.",
+      "dimensions": {
+        "width": 1920,
+        "height": 1011
+      }
+    },
+    {
+      "_type": "block",
+      "_key": "z",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "y",
+          "text": "I’ve called that address J. On the CipherOwl graph, there was no line between the shops. There was nowhere to draw one. Both shops had pointed me to exactly the same place.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "11",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "10",
+          "text": "One person could have run both shops. They could also have used a common payment service. The messages alone couldn’t tell me who controlled J.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "shops",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "12",
+          "text": "“Why are you communicating in English?”",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "14",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "13",
+          "text": "One operator turned the questions on me. I replied, “for security reasons” and then, “this is how we operate”.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "16",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "15",
+          "text": "“Okay, I understand. I’ll let you know when I have an answer.”",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "18",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "17",
+          "text": "Fourteen minutes later, the same account sent two more addresses in a single message. One appears as Q in the graph.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "question",
+      "label": "The question",
+      "url": "/images/blog/from-forum-to-blockchain/question.png",
+      "alt": "A shop operator asks why I am writing in English. In a later message, the same account supplies two addresses.",
+      "caption": "Excerpts from one Telegram chat, shown in English. The lower block conceals two separate addresses.",
+      "dimensions": {
+        "width": 1920,
+        "height": 982
+      }
+    },
+    {
+      "_type": "block",
+      "_key": "1a",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "19",
+          "text": "I kept referring to “our finance guy”. When I wanted an address with a transaction history, I told sellers he was wary of sending money to a new wallet.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "1c",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "1b",
+          "text": "That choice matters for the $10.3 million figure. Asking for older addresses made me more likely to see past activity than a buyer who simply accepted the first address on offer.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "1e",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "1d",
+          "text": "In one chat, I asked, “Do you still want us to make the deal?”",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "1g",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "1f",
+          "text": "“Yes, but it annoys me that my wallets don’t suit you.”",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "direct-messages",
+      "label": "The direct messages",
+      "url": "/images/blog/from-forum-to-blockchain/direct-messages.png",
+      "alt": "One shop gave me several addresses. Two others gave me the same one. Two hands hold two phones. $10.3 million in gross activity across the wider investigation. With support from CipherOwl.",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "_type": "block",
+      "_key": "terms",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "1h",
+          "text": "“The boss gave a 7% discount on this order.”",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "1j",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "1i",
+          "text": "A shop representative quoted $7,812 for a proposed order that included marijuana and hashish. Would the shipping date work for me? I said it would and asked for the wallet. A bot supplied the address.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "discount",
+      "label": "The discount",
+      "url": "/images/blog/from-forum-to-blockchain/discount.png",
+      "alt": "A representative reports a 7% discount and quotes $7,812. A later message in the same chat shows a bot supplying a USDT address.",
+      "caption": "The shop representative discussed the price and shipping date. A bot supplied the payment details.",
+      "dimensions": {
+        "width": 1920,
+        "height": 796
+      }
+    },
+    {
+      "_type": "block",
+      "_key": "1l",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "1k",
+          "text": "At another shop, I pressed for a better price. The operator said someone had to travel from another city and they’d already knocked almost $50 off.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "1n",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "1m",
+          "text": "“Wait a minute, I’ll give you my wallet now.”",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "1p",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "1o",
+          "text": "A minute later I had an address, G, for the $836 quote. Weeks later, in the same chat, I got a $950 quote and a different address, H.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "wallet-reply",
+      "label": "One shop, two addresses",
+      "url": "/images/blog/from-forum-to-blockchain/wallet-reply.png",
+      "alt": "Two redacted excerpts from one Telegram account. The shop supplied address G with an $836 quote and address H with a later $950 quote.",
+      "caption": "My screen recording shows both quotes and payment addresses in the same Telegram chat.",
+      "dimensions": {
+        "width": 1920,
+        "height": 806
+      }
+    },
+    {
+      "_type": "block",
+      "_key": "1r",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "1q",
+          "text": "On the graph, an arrow labelled $105 ran from G to H. The arrow told me money had moved between those addresses. My screen recording showed that the same shop had given me both.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "gross",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "1s",
+          "text": "How I arrived at $10.3 million",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "1u",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "1t",
+          "text": "The shops had quoted me $1,470 and $401. When I looked up their shared address in CipherOwl, the number beside it was about $359,000.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "1w",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "1v",
+          "text": "What did that number have to do with those two prices?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "1y",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "1x",
+          "text": "The figure covered everything the index had recorded going into and out of J. Some transfers could have happened before either shop used it. I couldn’t divide the total between them, or even establish that either quote had led to a sale.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "20",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "1z",
+          "text": "I matched the addresses from my conversations and checkout screens to their transaction histories. I counted J once, even though I had two payment requests for it.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "22",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "21",
+          "text": "Across the wider graph, the index recorded 30,582 transfers. The addresses received $5,172,933.23 and sent $5,134,330.27. Together that came to $10,307,263.50 in gross transfers.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "totals",
+      "label": "Gross transfers",
+      "url": "/images/blog/from-forum-to-blockchain/totals.png",
+      "alt": "Gross transfers of $10,307,263.50 include $5,172,933.23 received and $5,134,330.27 sent. The same funds can count twice.",
+      "caption": "The indexed history across the full graph counts funds each time an address receives or sends them.",
+      "dimensions": {
+        "width": 1920,
+        "height": 736
+      }
+    },
+    {
+      "_type": "block",
+      "_key": "sales",
+      "style": "h3",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "23",
+          "text": "How much came from drug sales?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "25",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "24",
+          "text": "I couldn’t put a figure on that. If someone sends $100 to a shop and the shop forwards the entire amount, that one payment generates $200 of gross activity at the shop’s address.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "27",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "26",
+          "text": "Even the meaning of a deposit could vary. One checkout advertised amphetamine for 29.77 USDT and said a partial payment would stay on the buyer’s balance as credit. Money could arrive while the order remained incomplete.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "scale",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "28",
+          "text": "Nearly six dollars in every ten",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "2a",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "29",
+          "text": "If I’d started with the biggest dollar figures on the graph, J would have been seventh on my list.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "2c",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "2b",
+          "text": "The top four addresses alone accounted for about $6.06 million, nearly 59% of the gross activity across the graph.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "concentration",
+      "label": "Four addresses accounted for nearly 59% of gross activity",
+      "url": "/images/blog/from-forum-to-blockchain/concentration.png",
+      "alt": "The four largest rounded labels are O at $2.14 million, S at $1.45 million, W01 at $1.43 million and W02 at $1.04 million. Together they represent about 58.8% of gross activity.",
+      "caption": "I added the four rounded labels and divided by the exact gross total. Each letter or code represents an address.",
+      "dimensions": {
+        "width": 1920,
+        "height": 945
+      }
+    },
+    {
+      "_type": "block",
+      "_key": "2e",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "2d",
+          "text": "I looked for arrows connecting those four addresses to one another. In this export, there were none.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "2g",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "2f",
+          "text": "Only two transfer arrows touched any of the four. One carried a $50 label from N to O. The other showed $915 from R to S. The millions beside the addresses included their wider histories. The arrows showed only the transfers visible between addresses in this graph.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "exchanges",
+      "style": "h3",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "2h",
+          "text": "Two exchanges kept appearing",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "2j",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "2i",
+          "text": "Two centralised exchanges appeared in the payment histories of more suspected vendors than any others I reviewed. I was comparing how many different vendors appeared alongside each exchange, regardless of the amounts they moved.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "2l",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "2k",
+          "text": "I’m withholding both names. Those links don’t establish who controlled the accounts or whether either exchange knew about the listings.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "graph",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "2m",
+          "text": "Which lines represent money?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "2o",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "2n",
+          "text": "The CipherOwl graph has 120 lines. Only 21 show transfers between addresses. The rest connect addresses to categories. Find J in the lower half. Follow the arrow to K and the next one to L. Could I show that the same funds had travelled all that way?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "original-graph",
+      "label": "Full graph",
+      "url": "/images/blog/from-forum-to-blockchain/original-graph.png",
+      "alt": "The CipherOwl graph with anonymised addresses. J sits between I and K in the lower half. G and C appear near the bottom.",
+      "caption": "The original CipherOwl export. I replaced addresses with aliases and kept the layout, category links and rounded values.",
+      "dimensions": {
+        "width": 2604,
+        "height": 5053
+      },
+      "details": [
+        {
+          "_type": "image",
+          "_key": "shared-detail",
+          "label": "Shared address J",
+          "url": "/images/blog/from-forum-to-blockchain/shared-detail.png",
+          "alt": "A detail of the original CipherOwl export shows the $359K label under J and the arrows between I and J.",
+          "caption": "A close-up of J in the original graph. Its label combines all the incoming and outgoing activity indexed for that address.",
+          "dimensions": {
+            "width": 1920,
+            "height": 787
+          }
+        },
+        {
+          "_type": "image",
+          "_key": "gh-detail",
+          "label": "G to H · $105",
+          "url": "/images/blog/from-forum-to-blockchain/gh-detail.png",
+          "alt": "A detail of the redacted graph showing an arrow from G to H labelled $105.",
+          "caption": "Detail of the CipherOwl export. I highlighted the arrow from G to H and hid other transfer values for clarity. The purpose of this transfer is unknown.",
+          "dimensions": {
+            "width": 1920,
+            "height": 790
+          }
+        },
+        {
+          "_type": "image",
+          "_key": "graph-detail",
+          "label": "$2 close-up",
+          "url": "/images/blog/from-forum-to-blockchain/graph-detail.png",
+          "alt": "Enlarged section of the original export with the $2 label between the points A and B.",
+          "caption": "A closer look at the original export. The $2 label is on the line from A to B.",
+          "dimensions": {
+            "width": 1920,
+            "height": 760
+          }
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "2r",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "2p",
+          "text": "Find J",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "2q",
+          "text": "   In the lower half, look for the row labelled I, J, K and L. The shops that quoted $1,470 and $401 both supplied J.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "2u",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "2s",
+          "text": "99 category links",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "2t",
+          "text": "   These lines connect addresses to labels such as “Drugs” and “Darknet Market”. Each label describes a classification.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "2x",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "2v",
+          "text": "21 transfer links",
+          "marks": [
+            "strong"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "2w",
+          "text": "   Arrows between addresses show money moving. Near the bottom, follow the $105 arrow from G to H. One Telegram account gave me both addresses.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "links",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "2y",
+          "text": "Did the same money reach L?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "30",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "2z",
+          "text": "The graph shows about $6,090 moving from I to J and $5,430 going back. From J, an arrow labelled $2,600 points to K. The next arrow, from K to L, carries the largest transfer label in the graph, $22,900.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "address-j",
+      "label": "Transfers around J",
+      "url": "/images/blog/from-forum-to-blockchain/address-j.png",
+      "alt": "Selected graph labels show $6.09K from I to J, $5.43K from J to I, $2.6K from J to K and $22.9K from K to L. The total beside J is $359K.",
+      "caption": "The arrows show direction and rounded dollar values. The export gives no sequence for these links. K after a dollar amount means thousand.",
+      "dimensions": {
+        "width": 1920,
+        "height": 720
+      }
+    },
+    {
+      "_type": "block",
+      "_key": "32",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "31",
+          "text": "Read those arrows from left to right and it looks as if money went through K on its way to L. But what if K paid L first? The export gives no transaction times for those arrows. I couldn’t put them in order.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "address-map",
+      "label": "Transfers only",
+      "url": "/images/blog/from-forum-to-blockchain/address-map.png",
+      "alt": "Twenty-one arrows in six groups. J sits between I and K. G points to H. Both have transfers in each direction with C.",
+      "caption": "I removed the category lines and regrouped the addresses. Coral marks addresses from selected direct chats and turquoise marks automated checkouts.",
+      "dimensions": {
+        "width": 1920,
+        "height": 1211
+      }
+    },
+    {
+      "_type": "block",
+      "_key": "34",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "33",
+          "text": "Here are the same transfers with the category lines removed. Look for G and H, the two addresses from one shop. Both exchanged funds with C, the address from the checkout that offered store credit. H sent about $4,090 to C. In the other direction the label reads $15.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "36",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "35",
+          "text": "Another arrow, from A to B, connects two addresses I saw on bot checkouts. It shows just $2. From the graph alone I couldn’t rule out a transfer of my own.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "payout",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "37",
+          "text": "What did a 3% fee buy?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "39",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "38",
+          "text": "There was one payment I could follow from both ends. I was the person who sent the money and the person who got it back.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "3b",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "3a",
+          "text": "In a separate inquiry into suspected money laundering, I asked a Telegram operator what it would cost to “clean” funds. That word was mine. I found no evidence connecting the service to the suspected vendors.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "3d",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "3c",
+          "text": "When I proposed $1,000, the operator replied “+3 %” and then “1030”.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "fee-quote",
+      "label": "The 3% quote",
+      "url": "/images/blog/from-forum-to-blockchain/fee-quote.png",
+      "alt": "Cropped messages from Telegram. I introduced the word “clean”. The operator replied to my $1,000 proposal with “+3 %” and “1030”, then wrote “готово” after I paid.",
+      "caption": "Three excerpts from the same conversation. The final reply came after I sent the funds.",
+      "dimensions": {
+        "width": 1920,
+        "height": 1001
+      }
+    },
+    {
+      "_type": "block",
+      "_key": "3f",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "3e",
+          "text": "On 7 August, I sent 1,030 USDT and provided a return address. When the operator wrote “готово” (“done”), I asked for the transaction hash, the reference for the transfer.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "3h",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "3g",
+          "text": "Thirty-six minutes later, I got 1,000 USDT back. The address I had paid still held all 1,030.",
+          "marks": [
+            "strong"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "payment-and-return",
+      "label": "Payment and return",
+      "url": "/images/blog/from-forum-to-blockchain/payment-and-return.png",
+      "alt": "My payment of 1,030 USDT went to the quoted address. About 36 minutes later, a different address sent 1,000 USDT to the return address I supplied.",
+      "caption": "Two confirmed transfers on TRON. The payout arrived before the address I paid had sent out any USDT.",
+      "dimensions": {
+        "width": 1920,
+        "height": 912
+      }
+    },
+    {
+      "_type": "block",
+      "_key": "3j",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "3i",
+          "text": "The hash pointed to a different wallet, which TRONSCAN labels as belonging to an exchange. The 30 USDT difference matched the quote. I couldn’t establish who controlled the sending account or where the funds came from.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "later",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "3k",
+          "text": "The three transfers that added up to 1,030",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "3m",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "3l",
+          "text": "Within 27 hours of my deposit, the address I paid sent 300, 475 and 255 USDT to three different destinations. Together those transfers came to exactly 1,030 USDT.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "3o",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "3n",
+          "text": "None went to my return address.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "sequence",
+      "label": "The order of events",
+      "url": "/images/blog/from-forum-to-blockchain/sequence.png",
+      "alt": "My return payment arrived after 36 minutes from a different address. The address I paid sent out 300, 475 and 255 USDT over the next day.",
+      "caption": "The return payment came from a different address. The last three transfers left the address I paid. Times show elapsed whole minutes and spacing shows order.",
+      "dimensions": {
+        "width": 1920,
+        "height": 507
+      }
+    },
+    {
+      "_type": "block",
+      "_key": "3q",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "3p",
+          "text": "More than seven weeks passed without another USDT transfer. On 30 September, activity resumed. By 17 October, ten more transfers had appeared.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "later-activity",
+      "label": "Later transfers",
+      "url": "/images/blog/from-forum-to-blockchain/later-activity.png",
+      "alt": "Thirteen later USDT transfers in order. Six incoming transfers totalled 24,058.06 and seven outgoing transfers totalled 25,088.00. The first three were outgoing.",
+      "caption": "The bars follow transaction order. The time between transfers varied from minutes to weeks. My deposit and the separate payout are excluded.",
+      "dimensions": {
+        "width": 1920,
+        "height": 857
+      }
+    },
+    {
+      "_type": "block",
+      "_key": "3s",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "3r",
+          "text": "Excluding my deposit, six transfers brought in 24,058.06 USDT and seven sent out 25,088.00 USDT. The 49,146.06 USDT in gross activity includes the first three outgoing transfers. I kept this calculation separate from the $10.3 million figure.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "3u",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "3t",
+          "text": "I had no conversations to go with the later transfers. I couldn’t tell who was involved or whether any of it was money laundering.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "3w",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "3v",
+          "text": "If I’d followed only the money leaving the address I paid, I’d have found three transfers that added up to my deposit. I’d have missed the one that paid me back.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "intelligence",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "3x",
+          "text": "Which shop did the customer pay?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "3z",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "3y",
+          "text": "Imagine you work at an exchange. A withdrawal comes up for review. You have the customer’s name, the time, the amount and the destination, J. Which shop goes in your report?",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "41",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "40",
+          "text": "I’d write, “The customer sent funds to an address that two suspected drug vendors supplied in separate payment requests.” I couldn’t say which shop, if either, the customer dealt with or what they bought.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "image",
+      "_key": "comparison",
+      "label": "Two patterns in the payment instructions",
+      "url": "/images/blog/from-forum-to-blockchain/comparison.png",
+      "alt": "Two shops quoted $1,470 and $401. Both supplied J. A third shop supplied G and H in the same conversation.",
+      "caption": "Each line connects a shop to an address it supplied in a message. The letters correspond to the CipherOwl graph.",
+      "dimensions": {
+        "width": 1920,
+        "height": 646
+      }
+    },
+    {
+      "_type": "block",
+      "_key": "43",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "42",
+          "text": "For G and H, I’d ask a colleague to check both addresses. The $105 arrow gives us a lead. The recording shows why those two addresses belong in the same review.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "45",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "44",
+          "text": "At the end of the treasure hunt, officers had a package they could keep as an exhibit. For J, the evidence I’d want another investigator to see is a pair of messages. Take either message away and every figure on the graph stays the same. The connection between the shops disappears.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "47",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "46",
+          "text": "On my graph, J was a single dot. In my inbox, it had two shopfronts.",
+          "marks": [
+            "strong"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "notes",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "48",
+          "text": "Request the intelligence",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "4c",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "49",
+          "href": "https://cipherowl.com/",
+          "sponsored": true
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "4a",
+          "text": "CipherOwl",
+          "marks": [
+            "49"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "4b",
+          "text": " sponsored this investigation and hosts the underlying intelligence. I work with the team as a blockchain intelligence analyst. Compliance and investigations teams at exchanges, banks and payment providers can contact CipherOwl to request access. Mention From Forum to Blockchain and ask to review the payment requests behind any matches in your records.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "4f",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "4d",
+          "href": "https://cipherowl.com/contact",
+          "sponsored": true
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "4e",
+          "text": "Contact CipherOwl   ↗",
+          "marks": [
+            "4d"
+          ]
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "reporting",
+      "style": "h2",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "4g",
+          "text": "Reporting notes",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "4i",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "4h",
+          "text": "I posed as a prospective buyer. I matched the full addresses to the graph and counted duplicate captures once. I sometimes asked for older addresses, which favours longer histories. The graph rounds the amounts. I used the unrounded totals from the index for the $10.3 million calculation. I did not audit each transfer or verify individual wallet owners.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "4k",
+      "style": "normal",
+      "markDefs": [],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "4j",
+          "text": "The recovery is my firsthand account. Some chats show Telegram’s translations. I cropped and annotated the excerpts and withheld identifying details. I checked the separate USDT test and later transfers against TRONSCAN and TronGrid on 24 December 2026. The cover is an AI-generated illustration.",
+          "marks": []
+        }
+      ]
+    },
+    {
+      "_type": "block",
+      "_key": "4p",
+      "style": "normal",
+      "markDefs": [
+        {
+          "_type": "link",
+          "_key": "4m",
+          "href": "https://www.fatf-gafi.org/content/dam/fatf-gafi/reports/Virtual-Assets-Red-Flag-Indicators.pdf#page=7",
+          "sponsored": false
+        }
+      ],
+      "children": [
+        {
+          "_type": "span",
+          "_key": "4l",
+          "text": "For context, see the Financial Action Task Force’s ",
+          "marks": []
+        },
+        {
+          "_type": "span",
+          "_key": "4n",
+          "text": "guidance on virtual asset red flags",
+          "marks": [
+            "4m"
+          ]
+        },
+        {
+          "_type": "span",
+          "_key": "4o",
+          "text": ", page 5.",
+          "marks": []
+        }
+      ]
+    }
+  ]
+}

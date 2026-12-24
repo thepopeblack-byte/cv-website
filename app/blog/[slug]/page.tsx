@@ -17,6 +17,8 @@ import {
 import { siteName, siteUrl } from "@/data/site";
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/sanity";
 import { getSanityImageDimensions, getSanityImageUrl } from "@/sanity/lib/image";
+import { InvestigationBody } from "./InvestigationBody";
+import styles from "./investigation.module.css";
 
 export const revalidate = 60;
 
@@ -65,13 +67,14 @@ export async function generateMetadata({
     };
   }
 
-  const socialImage = getSanityImageUrl(post.coverImage, {
+  const preview = post.socialImage ?? post.coverImage;
+  const socialImage = getSanityImageUrl(preview, {
     width: 1200,
     height: 630,
     quality: 90,
   });
-  const sourceDimensions = post.coverImage?.url
-    ? getSanityImageDimensions(post.coverImage)
+  const sourceDimensions = preview?.url
+    ? getSanityImageDimensions(preview)
     : undefined;
   const canonical =
     post.source?.toLowerCase() === "hacken" && post.externalUrl
@@ -97,7 +100,7 @@ export async function generateMetadata({
           url: socialImage ?? `${siteUrl}/opengraph-image`,
           width: sourceDimensions?.width ?? 1200,
           height: sourceDimensions?.height ?? 630,
-          alt: post.coverImage?.alt || post.title,
+          alt: preview?.alt || post.title,
         },
       ],
     },
@@ -178,7 +181,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <main id="main-content" className="page-layer blog-page pb-10">
         <article className="page-layer py-14 md:py-16 lg:py-14">
           <Container>
-            <div className="article-detail">
+            <div className={`article-detail ${post.format === "investigation" ? styles.feature : ""}`}>
               <Link href="/blog" className="text-link inline-flex gap-2">
                 <ArrowLeft size={13} />
                 All posts
@@ -227,9 +230,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 </figure>
               ) : null}
 
-              <div className="article-body">
-                <PortableArticle body={articleBody} />
-              </div>
+              {post.format === "investigation" && Array.isArray(articleBody) ? (
+                <InvestigationBody body={articleBody} />
+              ) : (
+                <div className="article-body">
+                  <PortableArticle body={articleBody} />
+                </div>
+              )}
 
               {post.contentType === "original" ? (
                 <SubstackSignup

@@ -82,6 +82,8 @@ export type BlogPost = {
   body: BlogPostBody;
   tags: string[];
   coverImage?: BlogImage;
+  socialImage?: BlogImage;
+  format?: "investigation";
   externalUrl?: string;
   readingTime: string;
   featured: boolean;
