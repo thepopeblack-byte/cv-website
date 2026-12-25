@@ -1,11 +1,12 @@
 import { chromium } from "@playwright/test";
 
 const base = process.env.PORTFOLIO_PREVIEW_URL || "http://localhost:3010";
+const investigation = "/blog/from-forum-to-blockchain";
 const courtroom = "/blog/from-blockchain-to-the-courtroom";
 const trainingCase = "/impact#crypto-investigations-training";
 const routes = [
   "/", "/profile", "/impact", "/expertise", "/experience", "/blog",
-  courtroom,
+  investigation, courtroom,
   "/blog/tracing-bybit-billion", "/blog/popeblacks-web3-journey",
   "/blog/your-ai-agent-knows-too-much",
   "/blog/how-to-start-a-career-in-ai-safety-in-30-days",
@@ -33,8 +34,8 @@ for (const width of widths) {
         const stories = await page.locator("#writing .writing-preview-link").evaluateAll(
           (links) => links.map((link) => link.getAttribute("href")),
         );
-        if (stories.length !== 2 || stories[0] !== courtroom || stories[1] !== "/blog/tracing-bybit-billion") {
-          failures.push(`${width}px: expected the courtroom and Bybit stories, got ${stories.join(", ")}`);
+        if (stories.length !== 2 || stories[0] !== investigation || stories[1] !== courtroom) {
+          failures.push(`${width}px: expected the forum investigation and courtroom stories, got ${stories.join(", ")}`);
         }
         const evidence = page.getByRole("navigation", { name: "Public evidence" });
         const sources = await evidence.locator('a[target="_blank"][rel~="noopener"][rel~="noreferrer"]').evaluateAll(
@@ -48,6 +49,10 @@ for (const width of widths) {
         }
       }
       if (route === "/profile" || route === "/impact" || route === "/blog") {
+        const research = route === "/impact" ? "#cipherowl" : "main";
+        if (await page.locator(`${research} a[href="${investigation}"]`).count() !== 1) {
+          failures.push(`${width}px ${route}: expected one forum investigation link`);
+        }
         const section = route === "/impact" ? "#crypto-investigations-training" : "main";
         if (!await page.locator(`${section} a[href="${courtroom}"]`).count()) {
           failures.push(`${width}px ${route}: missing courtroom article link`);

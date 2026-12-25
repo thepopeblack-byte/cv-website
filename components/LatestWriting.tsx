@@ -6,6 +6,7 @@ import { MobileSwipeRegion } from "@/components/MobileSwipeRegion";
 import { SectionReveal } from "@/components/SectionReveal";
 import {
   courtroomArticleSlug,
+  forumArticleSlug,
   getBlogPublicationLabel,
   isKayodeByline,
 } from "@/data/articles";
@@ -13,6 +14,10 @@ import { getBlogPosts } from "@/lib/sanity";
 
 // Keep the homepage curated even when new posts or external coverage arrive.
 const writingPicks = [
+  {
+    slug: forumArticleSlug,
+    label: "Investigation · Sponsored by CipherOwl",
+  },
   {
     slug: courtroomArticleSlug,
     label: "RCMP training · Abuja",
@@ -90,7 +95,7 @@ export async function LatestWriting() {
                       </span>
                       <span>{post.readingTime}</span>
                     </div>
-                    <h3>{post.title}</h3>
+                    <h3 className="text-balance">{post.title}</h3>
                     <p>{pick.summary ?? post.excerpt}</p>
                     <span className="article-read-indicator text-link">
                       Read article

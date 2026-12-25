@@ -2,7 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 import { Container } from "@/components/Container";
-import { courtroomArticleSlug } from "@/data/articles";
+import { courtroomArticleSlug, forumArticleSlug } from "@/data/articles";
 import styles from "./About.module.css";
 
 const proof = [
@@ -15,8 +15,11 @@ const proof = [
   {
     label: "Blockchain intelligence",
     title: "CipherOwl",
-    description: "Transaction research, OSINT, careful attribution and defensible reporting, with confidential case details protected.",
-    links: [{ href: "/impact#cipherowl", action: "View analytical work" }],
+    description: "Two shops sent me the same payment address. Their messages revealed a connection I couldn’t see on the blockchain alone.",
+    links: [
+      { href: `/blog/${forumArticleSlug}`, action: "From Forum to Blockchain" },
+      { href: "/impact#cipherowl", action: "View case" },
+    ],
   },
   {
     label: "Published analysis",
@@ -65,7 +68,7 @@ export function About() {
                     href={link.href}
                     target={"external" in link && link.external ? "_blank" : undefined}
                     rel={"external" in link && link.external ? "noopener noreferrer" : undefined}
-                    className="text-link"
+                    className="text-link inline-flex items-center gap-1"
                   >
                     {link.action} <ArrowUpRight size={14} aria-hidden="true" />
                   </Link>

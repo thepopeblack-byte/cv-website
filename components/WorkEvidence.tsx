@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Container } from "@/components/Container";
-import { courtroomArticleSlug } from "@/data/articles";
+import { courtroomArticleSlug, forumArticleSlug } from "@/data/articles";
 import { logoItems, type LogoItem } from "@/data/logos";
 import styles from "./WorkEvidence.module.css";
 
@@ -265,8 +265,11 @@ export function WorkEvidence() {
               challenge="Investigations require careful tracing and attribution without treating every on-chain connection as proof of identity or wrongdoing."
               role="Blockchain Intelligence Analyst at CipherOwl."
               actions="I research addresses linked to OTC services, marketplaces, escrow services, forums and ATMs; combine transaction analysis with OSINT indicators; and document verifiable links to entities or services with source evidence, taxonomy and confidence limits."
-              outcome="This contributes auditable intelligence datasets for investigations, transaction monitoring, compliance and financial-crime analysis while protecting client confidentiality. My Hacken publications demonstrate public analytical writing, not CipherOwl client outcomes."
+              outcome="In a CipherOwl-sponsored investigation, I matched forum payment requests to on-chain records. Across the wider network, 30,582 transfers totalled $10.3 million. That figure measures money moving in and out of the addresses, not vendor revenue."
             >
+              <Link href={`/blog/${forumArticleSlug}`} className={styles.source}>
+                From Forum to Blockchain <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
               <Link href="#crypto-investigations-training" className={styles.source}>View the law enforcement training case</Link>
               <EvidenceLink href={sources.hacken}>Bybit analysis on Hacken</EvidenceLink>
               <EvidenceLink href={sources.hackenAiSecurity}>Co-authored AI security guide on Hacken</EvidenceLink>
