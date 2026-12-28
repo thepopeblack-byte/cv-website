@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { newsletterConfig, type NewsletterLocation } from "@/data/newsletter";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, useAnalyticsReady } from "@/lib/analytics";
 
 type SubstackSignupProps = {
   variant: "full" | "compact";
@@ -64,11 +64,12 @@ export function SubstackSignup({
   const sectionTrackedRef = useRef(false);
   const [embedFailed, setEmbedFailed] = useState(false);
   const { embedUrl, publicationUrl } = newsletterConfig;
+  const analyticsReady = useAnalyticsReady();
 
   useEffect(() => {
     const section = sectionRef.current;
 
-    if (!section || sectionTrackedRef.current) {
+    if (!analyticsReady || !section || sectionTrackedRef.current) {
       return;
     }
 
@@ -91,7 +92,7 @@ export function SubstackSignup({
 
     observer.observe(section);
     return () => observer.disconnect();
-  }, [location, pathname]);
+  }, [analyticsReady, location, pathname]);
 
   const analyticsContext = () => ({
     page_path: pathname,

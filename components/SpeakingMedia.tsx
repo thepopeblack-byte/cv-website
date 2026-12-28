@@ -12,6 +12,7 @@ import {
   type ControlledSceneItem,
 } from "@/components/ControlledScene";
 import { speakingMediaItems, type PortfolioItem } from "@/data/portfolio";
+import { trackEvent } from "@/lib/analytics";
 
 type ActiveMedia = Pick<PortfolioItem, "title" | "videoEmbedUrl"> | null;
 
@@ -99,6 +100,7 @@ export function SpeakingMedia() {
                 aria-label={`Play video: ${item.title}`}
                 onClick={(event) => {
                   mediaTriggerRef.current = event.currentTarget;
+                    trackEvent("speaking_video_open", { video_title: item.title });
                   setActiveMedia({
                     title: item.title,
                     videoEmbedUrl: item.videoEmbedUrl,

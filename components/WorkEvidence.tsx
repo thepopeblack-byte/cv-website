@@ -144,7 +144,7 @@ function CaseSection({
   children: React.ReactNode;
 }) {
   return (
-    <article id={id} className={styles.case}>
+    <article id={id} data-work-case={id} className={styles.case}>
       <div className={styles.caseHeader}>
         <span className="meta-stack">{relationship}</span>
         <h3>{title}</h3>

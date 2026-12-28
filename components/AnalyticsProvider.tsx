@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 
 import {
   ANALYTICS_CONSENT_STORAGE_KEY,
+  ANALYTICS_READY,
   clearAnalyticsQueue,
   flushAnalyticsQueue,
   normalizeAnalyticsId,
@@ -42,14 +43,26 @@ function saveConsent(consent: AnalyticsConsent) {
   }
 }
 
+function pageContext(path: string, previous?: string | null) {
+  return {
+    page_location: window.location.origin + path,
+    page_path: path,
+    page_title: document.title,
+    page_referrer: previous
+      ? window.location.origin + previous
+      : document.referrer ? new URL(document.referrer).origin : "",
+  };
+}
+
 function initializeGoogleAnalytics() {
   if (!validGaMeasurementId || window.__popeblackGaInitialized) {
     return;
   }
 
   window.dataLayer ??= [];
-  window.gtag ??= (...args: unknown[]) => {
-    window.dataLayer?.push(args);
+  window.gtag ??= function gtag() {
+    // eslint-disable-next-line prefer-rest-params -- gtag expects an Arguments object, not an array.
+    window.dataLayer?.push(arguments);
   };
   window.gtag("consent", "default", {
     ad_storage: "denied",
@@ -60,17 +73,18 @@ function initializeGoogleAnalytics() {
   });
   window.gtag("set", "ads_data_redaction", true);
   window.gtag("js", new Date());
-  window.gtag("config", gaMeasurementId, {
-    send_page_view: false,
-    anonymize_ip: true,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-  });
   window.gtag("consent", "update", {
     ad_storage: "denied",
     analytics_storage: "granted",
     ad_user_data: "denied",
     ad_personalization: "denied",
+  });
+  // Config-level page fields would override later updates on client-side navigation.
+  window.gtag("set", pageContext(document.querySelector(".not-found-page") ? "/404" : window.location.pathname));
+  window.gtag("config", gaMeasurementId, {
+    send_page_view: false,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
   });
 
   if (!document.getElementById("popeblack-ga4-script")) {
@@ -117,6 +131,7 @@ function activateAnalytics() {
   initializeGoogleAnalytics();
   initializeClarity();
   flushAnalyticsQueue();
+  window.dispatchEvent(new Event(ANALYTICS_READY));
 }
 
 function removeAnalyticsCookies() {
@@ -146,10 +161,13 @@ function removeAnalyticsCookies() {
 }
 
 function inferInteractionLocation(element: HTMLElement) {
+  if (element.closest(".mobile-nav-panel")) {
+    return "mobile_menu" as const;
+  }
   if (element.closest(".site-header")) {
     return "desktop_header" as const;
   }
-  if (element.closest("#home, .hero-section")) {
+  if (element.closest("#profile, .hero-section")) {
     return "hero" as const;
   }
   if (element.closest("#contact")) {
@@ -165,10 +183,10 @@ export function AnalyticsProvider() {
   const pathname = usePathname();
   const [consent, setConsent] = useState<AnalyticsConsent | null>(null);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
-  const lastPageViewRef = useRef<string | null>(null);
+  const lastPageViewRef = useRef<{ pathname: string; path: string } | null>(null);
 
   useEffect(() => {
-    if (!analyticsAvailable) {
+    if (!analyticsAvailable || window.location.pathname.startsWith("/studio")) {
       return;
     }
 
@@ -184,22 +202,34 @@ export function AnalyticsProvider() {
       }
     }, 0);
 
-    return () => window.clearTimeout(timer);
+    const onStorage = (event: StorageEvent) => {
+      if ((event.key === ANALYTICS_CONSENT_STORAGE_KEY || event.key === null) &&
+          window.__popeblackAnalyticsConsent === "accepted" && getStoredConsent() !== "accepted") {
+        window.__popeblackAnalyticsConsent = "rejected";
+        removeAnalyticsCookies();
+        window.location.reload();
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("storage", onStorage);
+    };
   }, []);
 
   useEffect(() => {
-    if (consent !== "accepted" || lastPageViewRef.current === pathname) {
+    if (consent !== "accepted" || lastPageViewRef.current?.pathname === pathname) {
       return;
     }
 
-    lastPageViewRef.current = pathname;
-    window.gtag?.("event", "page_view", {
-      page_location: `${window.location.origin}${pathname}`,
-      page_path: pathname,
-      page_title: document.title,
-    });
+    const path = document.querySelector(".not-found-page") ? "/404" : pathname;
+    const context = pageContext(path, lastPageViewRef.current?.path);
+    lastPageViewRef.current = { pathname, path };
+    // Keep interaction events on the current page without forwarding URL parameters.
+    window.gtag?.("set", context);
+    window.gtag?.("event", "page_view", context);
 
-    const blogPostMatch = pathname.match(/^\/blog\/([^/]+)$/);
+    const blogPostMatch = path.match(/^\/blog\/([a-z0-9-]+)$/i);
     if (blogPostMatch?.[1]) {
       trackEvent("blog_post_view", {
         post_slug: normalizeAnalyticsId(blogPostMatch[1]),
@@ -214,7 +244,7 @@ export function AnalyticsProvider() {
 
     const observedSections = Array.from(
       document.querySelectorAll<HTMLElement>(
-        "[data-scene-label], [data-nav-group]",
+        "[data-scene-label], [data-nav-group], article[data-work-case]",
       ),
     );
     const viewedSections = new Set<string>();
@@ -226,6 +256,11 @@ export function AnalyticsProvider() {
           }
 
           const element = entry.target as HTMLElement;
+          if (element.dataset.workCase) {
+            observer.unobserve(element);
+            trackEvent("work_case_view", { case_id: element.dataset.workCase });
+            return;
+          }
           const sectionId = normalizeAnalyticsId(
             element.dataset.sceneLabel ||
               element.dataset.navGroup ||
@@ -271,7 +306,7 @@ export function AnalyticsProvider() {
       thresholds.forEach((threshold) => {
         if (depth >= threshold && !trackedDepths.has(threshold)) {
           trackedDepths.add(threshold);
-          trackEvent("scroll_depth", { percent: threshold, page_path: pathname });
+          trackEvent("scroll_depth", { percent: threshold, page_path: lastPageViewRef.current?.path ?? pathname });
         }
       });
     };
@@ -322,6 +357,22 @@ export function AnalyticsProvider() {
 
       const location = inferInteractionLocation(link);
       const rawHref = link.getAttribute("href") ?? "";
+      const article = link.pathname.match(/^\/blog\/([a-z0-9-]+)$/i);
+      if (link.origin === window.location.origin && article) {
+        trackEvent("blog_post_click", { post_slug: normalizeAnalyticsId(article[1]), location });
+      }
+      if (!navigationId && link.origin === window.location.origin &&
+          /^\/(profile|impact|experience|expertise|blog)$/.test(link.pathname)) {
+        trackEvent("portfolio_click", { destination: link.pathname, location });
+      }
+      if (link.closest(".hero-evidence-links, article[data-work-case]") &&
+          link.protocol === "https:" && link.origin !== window.location.origin) {
+        trackEvent("evidence_click", {
+          evidence_id: normalizeAnalyticsId(link.textContent ?? ""),
+          location,
+        });
+        return;
+      }
       if (rawHref.includes("linkedin.com")) {
         trackEvent("linkedin_click", { location });
       } else if (rawHref.includes("calendly.com")) {

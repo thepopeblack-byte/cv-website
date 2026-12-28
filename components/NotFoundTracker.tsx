@@ -3,14 +3,15 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, useAnalyticsReady } from "@/lib/analytics";
 
 export function NotFoundTracker() {
   const pathname = usePathname();
+  const ready = useAnalyticsReady();
 
   useEffect(() => {
-    trackEvent("not_found_view", { page_path: pathname });
-  }, [pathname]);
+    if (ready) trackEvent("not_found_view", { page_path: "/404" });
+  }, [pathname, ready]);
 
   return null;
 }

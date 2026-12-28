@@ -1,4 +1,7 @@
+import { useSyncExternalStore } from "react";
+
 export const ANALYTICS_CONSENT_STORAGE_KEY = "popeblack-analytics-consent";
+export const ANALYTICS_READY = "popeblack:analytics-ready";
 
 export type AnalyticsConsent = "accepted" | "rejected";
 
@@ -30,6 +33,11 @@ type AnalyticsEventMap = {
   selected_work_view: { item_index: number };
   experience_role_view: { item_index: number };
   blog_post_view: { post_slug: string };
+  blog_post_click: { post_slug: string; location: AnalyticsLocation };
+  portfolio_click: { destination: string; location: AnalyticsLocation };
+  work_case_view: { case_id: string };
+  evidence_click: { evidence_id: string; location: AnalyticsLocation };
+  speaking_video_open: { video_title: string };
   linkedin_click: { location: AnalyticsLocation };
   book_call_click: { location: AnalyticsLocation };
   email_click: { location: AnalyticsLocation };
@@ -62,10 +70,10 @@ type ClarityFunction = ((...args: unknown[]) => void) & {
   q?: unknown[][];
 };
 
-type QueuedAnalyticsEvent = {
+const pendingEvents: Array<{
   name: AnalyticsEventName;
   payload: AnalyticsPayload;
-};
+}> = [];
 
 declare global {
   interface Window {
@@ -73,7 +81,6 @@ declare global {
     gtag?: GtagFunction;
     clarity?: ClarityFunction;
     __popeblackAnalyticsConsent?: AnalyticsConsent;
-    __popeblackAnalyticsQueue?: QueuedAnalyticsEvent[];
     __popeblackGaInitialized?: boolean;
     __popeblackClarityInitialized?: boolean;
   }
@@ -95,6 +102,19 @@ const blockedPayloadKeys = new Set([
 
 function isAnalyticsEnabled() {
   return process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === "true";
+}
+
+function subscribeToAnalytics(callback: () => void) {
+  window.addEventListener(ANALYTICS_READY, callback);
+  return () => window.removeEventListener(ANALYTICS_READY, callback);
+}
+
+function isReady() {
+  return window.__popeblackAnalyticsConsent === "accepted";
+}
+
+export function useAnalyticsReady() {
+  return useSyncExternalStore(subscribeToAnalytics, isReady, () => false);
 }
 
 function hasStoredConsent() {
@@ -134,8 +154,9 @@ export function trackEvent<Name extends AnalyticsEventName>(
     return;
   }
 
-  const consentAccepted =
-    window.__popeblackAnalyticsConsent === "accepted" || hasStoredConsent();
+  const consentAccepted = window.__popeblackAnalyticsConsent === undefined
+    ? hasStoredConsent()
+    : isReady();
 
   if (!consentAccepted) {
     return;
@@ -144,8 +165,7 @@ export function trackEvent<Name extends AnalyticsEventName>(
   const safePayload = sanitizePayload(payload as AnalyticsPayload);
 
   if (!window.gtag && !window.clarity) {
-    window.__popeblackAnalyticsQueue ??= [];
-    window.__popeblackAnalyticsQueue.push({ name, payload: safePayload });
+    pendingEvents.push({ name, payload: safePayload });
     return;
   }
 
@@ -157,15 +177,11 @@ export function flushAnalyticsQueue() {
     return;
   }
 
-  const queuedEvents = window.__popeblackAnalyticsQueue ?? [];
-  window.__popeblackAnalyticsQueue = [];
-  queuedEvents.forEach(({ name, payload }) => dispatchEvent(name, payload));
+  pendingEvents.splice(0).forEach(({ name, payload }) => dispatchEvent(name, payload));
 }
 
 export function clearAnalyticsQueue() {
-  if (typeof window !== "undefined") {
-    window.__popeblackAnalyticsQueue = [];
-  }
+  pendingEvents.length = 0;
 }
 
 export function normalizeAnalyticsId(value: string) {
