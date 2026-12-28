@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 import { Container } from "@/components/Container";
+import { GameInvite } from "@/components/GameInvite";
 import { LiveClock } from "@/components/LiveClock";
 import { profile } from "@/data/profile";
 
@@ -87,6 +88,7 @@ export function Hero() {
                   </div>
                 ))}
               </div>
+              <GameInvite />
             </div>
 
             <div>
