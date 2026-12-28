@@ -141,8 +141,16 @@ function sanitizePayload(payload: AnalyticsPayload) {
   return safePayload;
 }
 
+export function getAnalyticsPath() {
+  return document.querySelector(".not-found-page") ? "/404" : window.location.pathname;
+}
+
 function dispatchEvent(name: AnalyticsEventName, payload: AnalyticsPayload) {
-  window.gtag?.("event", name, payload);
+  // Scope the clean URL to this event so GA's own history events use the new route.
+  window.gtag?.("event", name, {
+    ...payload,
+    page_location: window.location.origin + getAnalyticsPath(),
+  });
   window.clarity?.("event", name);
 }
 

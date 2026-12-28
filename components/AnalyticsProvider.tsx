@@ -10,6 +10,7 @@ import {
   ANALYTICS_READY,
   clearAnalyticsQueue,
   flushAnalyticsQueue,
+  getAnalyticsPath,
   normalizeAnalyticsId,
   trackEvent,
   type AnalyticsConsent,
@@ -43,17 +44,6 @@ function saveConsent(consent: AnalyticsConsent) {
   }
 }
 
-function pageContext(path: string, previous?: string | null) {
-  return {
-    page_location: window.location.origin + path,
-    page_path: path,
-    page_title: document.title,
-    page_referrer: previous
-      ? window.location.origin + previous
-      : document.referrer ? new URL(document.referrer).origin : "",
-  };
-}
-
 function initializeGoogleAnalytics() {
   if (!validGaMeasurementId || window.__popeblackGaInitialized) {
     return;
@@ -79,12 +69,18 @@ function initializeGoogleAnalytics() {
     ad_user_data: "denied",
     ad_personalization: "denied",
   });
-  // Config-level page fields would override later updates on client-side navigation.
-  window.gtag("set", pageContext(document.querySelector(".not-found-page") ? "/404" : window.location.pathname));
   window.gtag("config", gaMeasurementId, {
     send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
+  });
+  // Send only the consented landing view. GA4 Enhanced Measurement owns History API views.
+  const path = getAnalyticsPath();
+  window.gtag("event", "page_view", {
+    page_location: window.location.origin + path,
+    page_path: path,
+    page_title: document.title,
+    page_referrer: document.referrer ? new URL(document.referrer).origin : "",
   });
 
   if (!document.getElementById("popeblack-ga4-script")) {
@@ -183,7 +179,7 @@ export function AnalyticsProvider() {
   const pathname = usePathname();
   const [consent, setConsent] = useState<AnalyticsConsent | null>(null);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
-  const lastPageViewRef = useRef<{ pathname: string; path: string } | null>(null);
+  const lastPathRef = useRef<string | null>(null);
 
   useEffect(() => {
     if (!analyticsAvailable || window.location.pathname.startsWith("/studio")) {
@@ -218,18 +214,12 @@ export function AnalyticsProvider() {
   }, []);
 
   useEffect(() => {
-    if (consent !== "accepted" || lastPageViewRef.current?.pathname === pathname) {
+    if (consent !== "accepted" || lastPathRef.current === pathname) {
       return;
     }
 
-    const path = document.querySelector(".not-found-page") ? "/404" : pathname;
-    const context = pageContext(path, lastPageViewRef.current?.path);
-    lastPageViewRef.current = { pathname, path };
-    // Keep interaction events on the current page without forwarding URL parameters.
-    window.gtag?.("set", context);
-    window.gtag?.("event", "page_view", context);
-
-    const blogPostMatch = path.match(/^\/blog\/([a-z0-9-]+)$/i);
+    lastPathRef.current = pathname;
+    const blogPostMatch = getAnalyticsPath().match(/^\/blog\/([a-z0-9-]+)$/i);
     if (blogPostMatch?.[1]) {
       trackEvent("blog_post_view", {
         post_slug: normalizeAnalyticsId(blogPostMatch[1]),
@@ -275,7 +265,7 @@ export function AnalyticsProvider() {
           viewedSections.add(sectionId);
           trackEvent("section_view", {
             section_id: sectionId,
-            page_path: pathname,
+            page_path: getAnalyticsPath(),
           });
         });
       },
@@ -306,7 +296,7 @@ export function AnalyticsProvider() {
       thresholds.forEach((threshold) => {
         if (depth >= threshold && !trackedDepths.has(threshold)) {
           trackedDepths.add(threshold);
-          trackEvent("scroll_depth", { percent: threshold, page_path: lastPageViewRef.current?.path ?? pathname });
+          trackEvent("scroll_depth", { percent: threshold, page_path: getAnalyticsPath() });
         }
       });
     };

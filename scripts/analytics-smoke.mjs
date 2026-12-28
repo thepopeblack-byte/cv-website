@@ -72,8 +72,11 @@ async function checkConsentAndEvents() {
   await waitForEvent(page, "blog_post_view");
   const journey = await commands(page);
   assert.equal(journey.filter(([, name]) => name === "blog_post_click").length, 1);
-  assert.deepEqual(journey.filter(([, name]) => name === "page_view").map(([, , data]) => data.page_path),
-    ["/", "/impact", "/blog/from-forum-to-blockchain"]);
+  // Google is stubbed here: only the landing view is manual. The live check covers history.
+  assert.deepEqual(journey.filter(([, name]) => name === "page_view").map(([, , data]) => data.page_path), ["/"]);
+  assert.equal(journey.find(([, name]) => name === "work_case_view")[2].page_location, origin + "/impact");
+  assert.equal(journey.find(([, name]) => name === "blog_post_view")[2].page_location,
+    origin + "/blog/from-forum-to-blockchain");
   await consent(page, "Change analytics preferences");
   const previous = scripts.length;
   await Promise.all([
