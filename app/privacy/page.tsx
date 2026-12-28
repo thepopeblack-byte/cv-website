@@ -91,6 +91,16 @@ export default function PrivacyPage() {
               </section>
 
               <section>
+                <h2>Games and offline play</h2>
+                <p>
+                  The games store question and fact history in your browser to avoid
+                  repeats. Opening the offline games page also saves game files on
+                  this device when supported. Clearing this site’s data removes
+                  both the history and the offline copy.
+                </p>
+              </section>
+
+              <section>
                 <h2>Optional analytics</h2>
                 <p>
                   With your consent, this website uses Google Analytics 4 to

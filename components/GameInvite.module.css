@@ -10,6 +10,20 @@
   touch-action: manipulation;
 }
 
+.track[data-standalone] {
+  display: grid;
+  gap: 0.8rem;
+  margin: 2rem auto;
+  width: min(100%, 20rem);
+  height: auto;
+}
+
+.track[data-standalone] .invite {
+  position: static;
+  justify-content: center;
+  animation: none;
+}
+
 .invite {
   position: absolute;
   inset: 0 auto auto 0;
@@ -295,6 +309,7 @@
   margin-block: 1.25rem;
   padding-top: 1rem;
   border-top: 1px solid var(--line);
+  text-align: left;
 }
 
 .fact > div, .fact span, .fact a {
@@ -306,7 +321,8 @@
 .fact > div { justify-content: space-between; }
 .fact span { font-size: 0.88rem; font-weight: 700; }
 .fact span svg { color: var(--bronze); }
-.fact a { font-size: 0.78rem; font-weight: 600; color: var(--accent); min-height: 1.5rem; }
+.fact a, .fact small { font-size: 0.78rem; font-weight: 600; color: var(--accent); min-height: 1.5rem; }
+.fact small { align-content: center; color: var(--muted); }
 .fact a:hover { text-decoration: underline; }
 .fact p { margin-top: 0.35rem; line-height: 1.5; }
 

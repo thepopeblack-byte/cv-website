@@ -1,0 +1,36 @@
+<svg viewBox="0 0 250 145" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <linearGradient id="mail" x2=".25" y2="1">
+      <stop stop-color="#8EC6FF"/>
+      <stop offset="1" stop-color="#416FE8"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".55" y2="1">
+      <stop stop-color="#FFE7A6"/>
+      <stop offset="1" stop-color="#CE8436"/>
+    </linearGradient>
+    <linearGradient id="lens" x2="1" y2="1">
+      <stop stop-color="#3C6499"/>
+      <stop offset=".82" stop-color="#122140"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="123" cy="76" rx="108" ry="43" transform="rotate(-14 123 76)" stroke="#769FE6" opacity=".58" stroke-dasharray="3 6"/>
+  <g fill="#81AEFF">
+    <path d="M42 44q0-9-9-9 9 0 9-9 0 9 9 9-9 0-9 9M211 81q0-7-7-7 7 0 7-7 0 7 7 7-7 0-7 7"/>
+    <circle cx="67" cy="124" r="2.5"/>
+  </g>
+  <path d="M178 32q0-11-11-11 11 0 11-11 0 11 11 11-11 0-11 11M37 94q0-6-6-6 6 0 6-6 0 6 6 6-6 0-6 6" fill="#E9B65F"/>
+  <g transform="rotate(-10 108 70)">
+    <rect x="52" y="33" width="116" height="82" rx="12" fill="#17389F"/>
+    <rect x="52" y="28" width="116" height="82" rx="12" fill="url(#mail)"/>
+    <path d="m54 38 49 41q7 6 14 0l49-41" stroke="#234BAD" stroke-width="5"/>
+    <path d="m55 104 40-36m67 36-37-36" stroke="#A5CAFF" stroke-width="1.5"/>
+    <path d="M53 36q2-8 11-8h92q9 0 11 8l-51 40q-6 5-12 0Z" fill="#93C7FF" stroke="#C6E2FF" stroke-width="1.6"/>
+  </g>
+  <path d="m180 102 26 23" stroke="#152954" stroke-width="17" stroke-linecap="round"/>
+  <path d="m180 100 26 23" stroke="url(#rim)" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="157" cy="83" r="36" fill="#172C58"/>
+  <circle cx="157" cy="80" r="33" fill="url(#lens)" stroke="url(#rim)" stroke-width="7"/>
+  <path d="M134 76q2-12 14-17" stroke="#8DAFDC" stroke-width="3" stroke-linecap="round"/>
+  <path d="M157 66v16" stroke="#FFE4A0" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="157" cy="93" r="3.6" fill="#FFE4A0"/>
+</svg>

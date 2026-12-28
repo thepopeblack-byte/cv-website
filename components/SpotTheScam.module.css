@@ -1,0 +1,192 @@
+.time {
+  font: 600 0.8rem ui-monospace, monospace;
+  color: var(--bronze);
+}
+
+.dialog.dialog {
+  width: min(28rem, 100% - 1.5rem);
+}
+
+.frame {
+  position: relative;
+  padding: clamp(1.1rem, 5.6vw, 2rem);
+  text-align: center;
+}
+
+.frame h2 {
+  font: 600 clamp(1.75rem, 8.5vw, 2.25rem)/1.15 "Sora", sans-serif;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  outline: none;
+}
+
+.frame p {
+  color: var(--muted-strong);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.frame button, .frame a { touch-action: manipulation; }
+.frame > button { z-index: 1; }
+
+.art {
+  height: 9rem;
+  margin: 0 auto 1rem;
+  background:
+    url("/scam-inspector.svg") center / contain no-repeat,
+    radial-gradient(ellipse closest-side, color-mix(in srgb, var(--accent) 19%, transparent), transparent);
+}
+
+.welcome p {
+  margin: 0.7rem auto 0.85rem;
+  max-width: 17rem;
+  text-wrap: balance;
+}
+
+.toggle, .primary, .other, .mast, .choices button,
+.topic, .clue strong, .progress, .progress span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.toggle, .other {
+  margin-inline: auto;
+  width: fit-content;
+  min-height: 2.75rem;
+  cursor: pointer;
+  color: var(--muted-strong);
+  font-size: 0.84rem;
+}
+
+.toggle { margin-bottom: 1rem; }
+.toggle input {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  width: 2.35rem;
+  height: 1.38rem;
+  min-height: 0;
+  border-radius: 2rem;
+  padding: 0.16rem;
+  background: var(--line);
+  cursor: pointer;
+}
+
+.toggle input::after {
+  content: "";
+  border-radius: 50%;
+  background: var(--muted-strong);
+  width: 0.92rem;
+  aspect-ratio: 1;
+}
+.toggle input:checked { background: var(--accent-filled); }
+.toggle input:checked::after { margin-left: auto; background: white; }
+
+.primary, .choices button {
+  width: 100%;
+  min-height: 3.25rem;
+  font-size: 0.95rem;
+  border-radius: 2rem;
+}
+
+.primary { background: var(--accent-filled); color: white; }
+.primary:hover { filter: brightness(1.09); }
+.other { margin-top: 0.6rem; font-weight: 600; color: var(--muted); }
+.other:hover { color: var(--accent); }
+.options { display: flex; justify-content: center; gap: 1rem; }
+.options .other { margin-inline: 0; font-size: clamp(0.74rem, 3.6vw, 0.84rem); }
+.mast { justify-content: start; min-height: 1.5rem; letter-spacing: -0.035em; }
+.mast svg { color: var(--accent); }
+
+.progress {
+  margin-top: 1.65rem;
+  gap: 0.85rem;
+  color: var(--muted-strong);
+  font: 600 0.82rem ui-monospace, monospace;
+}
+.progress div { display: flex; gap: 0.3rem; flex: 1; }
+.progress i { flex: 1; height: 0.26rem; background: var(--line-strong); border-radius: 1rem; }
+.progress [data-state="active"] { background: var(--accent); }
+.progress [data-state="right"] { background: var(--success); }
+.progress [data-state="wrong"] { background: var(--error); }
+.progress [role="timer"] { width: 3rem; gap: 0.3rem; }
+.progress [data-low] { color: var(--error); }
+
+.message {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 16rem;
+  padding-block: 1.35rem;
+}
+.topic {
+  color: var(--accent);
+  font: 600 0.74rem ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+}
+.message h2 {
+  font-size: clamp(1.12rem, 5.3vw, 1.45rem);
+  letter-spacing: -0.038em;
+  line-height: 1.35;
+}
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.choices button {
+  color: var(--success);
+  border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.choices button:last-child { color: var(--error); }
+.choices button:active { transform: scale(0.97); }
+@media (hover: hover) {
+  .choices button:hover { background: color-mix(in srgb, currentColor 19%, transparent); }
+}
+
+.clue { margin-top: 1.15rem; }
+.clue strong { color: var(--error); font-size: 0.92rem; }
+.clue strong[data-correct="true"] { color: var(--success); }
+.clue p { margin-top: 0.38rem; font-size: 0.88rem; text-wrap: balance; }
+.result > svg { margin: 0.25rem auto 1rem; color: var(--bronze); }
+.score { color: var(--accent); font: 600 3.6rem/1 "Sora", sans-serif; margin: 1.2rem auto 0.3rem; }
+.score span { color: var(--muted); font-size: 1.75rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .art, .result > svg { animation: pop 230ms ease-out; }
+  .clue { animation: pop 125ms ease-out; }
+}
+@keyframes pop {
+  from { transform: scale(0.93); opacity: 0.45; }
+  70% { transform: scale(1.02); }
+}
+
+@media (max-width: 360px) {
+  .choices { gap: 0.5rem; }
+  .choices button { font-size: 0.86rem; gap: 0.3rem; }
+  .message { min-height: 17rem; }
+}
+
+@media (max-height: 500px) {
+  .dialog.dialog { width: min(37rem, 100% - 1.5rem); }
+  .frame { padding: 1rem 1.25rem; }
+  .welcome, .result { padding-top: 0.15rem; }
+  .art, .result > svg { display: none; }
+  .frame h2 { font-size: 1.52rem; }
+  .welcome p { margin: 0.35rem auto; max-width: 100%; }
+  .toggle { margin-bottom: 0.5rem; }
+  .other { margin-top: 0.1rem; }
+  .progress { margin-top: 0.65rem; padding-right: 2.3rem; }
+  .message { min-height: 9.4rem; padding-block: 0.55rem; }
+  .message h2 { font-size: 1.05rem; }
+  .topic { margin-bottom: 0.6rem; }
+  .clue { margin-top: 0.5rem; }
+  .clue p { margin-top: 0.1rem; font-size: 0.82rem; }
+  .score { font-size: 2rem; margin: 0.3rem auto 0; }
+  .primary, .choices button { min-height: 2.75rem; }
+}

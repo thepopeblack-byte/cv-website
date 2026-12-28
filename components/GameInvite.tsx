@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowRight, ArrowUpRight, Gamepad2, Lightbulb, RotateCcw, X } from "lucide-react";
+import { Gamepad2, Lightbulb, RotateCcw, X } from "lucide-react";
 import { useRef, useState, type KeyboardEvent } from "react";
-import { gameFacts } from "@/data/gameFacts";
+import { GameFinish } from "./GameFinish";
+import { SpotTheScam } from "./SpotTheScam";
 import { hintFor, replyTo, result, type Board, type Mark } from "@/lib/three-in-a-row";
 import styles from "./GameInvite.module.css";
 
@@ -13,7 +14,7 @@ const positions = [
 ];
 
 const emptyBoard: Board = Array(9).fill(null);
-const initialGame = { board: emptyBoard, scores: { X: 0, O: 0, draw: 0 }, factIndex: -1 };
+const initialGame = { board: emptyBoard, scores: { X: 0, O: 0, draw: 0 } };
 
 function playTurn(game: typeof initialGame, index: number) {
   const board = [...game.board];
@@ -26,9 +27,6 @@ function playTurn(game: typeof initialGame, index: number) {
   return {
     board,
     scores: { ...game.scores, [winner]: game.scores[winner] + 1 },
-    factIndex: game.factIndex < 0
-      ? Math.floor(Math.random() * gameFacts.length)
-      : (game.factIndex + 1) % gameFacts.length,
   };
 }
 
@@ -58,13 +56,12 @@ function navigateBoard(event: KeyboardEvent<HTMLButtonElement>, index: number) {
   event.currentTarget.parentElement?.querySelectorAll("button")[keys[event.key]].focus();
 }
 
-export function GameInvite() {
+export function GameInvite({ standalone = false }: { standalone?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [game, setGame] = useState(initialGame);
   const [hint, setHint] = useState<number>();
   const { board, scores } = game;
   const outcome = result(board);
-  const fact = outcome && gameFacts[game.factIndex];
   const status = outcome
     ? { X: "You won!", O: "Popeblack wins", draw: "It’s a draw" }[outcome.winner]
     : hint !== undefined ? `Try ${positions[hint].toLowerCase()}` : "Your turn";
@@ -82,18 +79,13 @@ export function GameInvite() {
   }
 
   return (
-    <div className={styles.track}>
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        aria-label="Beat Popeblack? Play tic-tac-toe"
-        className={styles.invite}
-        onClick={() => dialog.current?.showModal()}
-      >
-        <Gamepad2 size={21} aria-hidden="true" />
-        Beat Popeblack?
-        <span aria-hidden="true"><Piece mark="X" /><Piece mark="O" /></span>
-      </button>
+    <div className={styles.track} data-standalone={standalone || undefined}>
+      <SpotTheScam standalone={standalone} onClassic={() => dialog.current?.showModal()} />
+      {standalone && (
+        <button className="button-secondary" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">
+          <Gamepad2 size={20} aria-hidden="true" /> Tic-tac-toe
+        </button>
+      )}
 
       <dialog
         className={styles.dialog}
@@ -138,27 +130,8 @@ export function GameInvite() {
             ))}
           </div>
 
-          {fact ? (
-            <>
-              <div className={styles.fact}>
-                <div>
-                  <span><Lightbulb size={16} aria-hidden="true" /> Did you know?</span>
-                  <a href={fact.href} target="_blank" rel="noopener noreferrer"
-                    aria-label={`Source: ${fact.source} (opens in a new tab)`}>
-                    {fact.source} <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                </div>
-                <p>{fact.text}</p>
-              </div>
-              <div className={styles.actions}>
-                <button className={styles.replay} onClick={restart}>
-                  <RotateCcw size={15} aria-hidden="true" /> Play again
-                </button>
-                <a className={styles.hire} href="#contact" onClick={() => dialog.current?.close()}>
-                  Hire me <ArrowRight size={16} aria-hidden="true" />
-                </a>
-              </div>
-            </>
+          {outcome ? (
+            <GameFinish replay={restart} />
           ) : (
             <div className={styles.controls}>
               <div className={styles.status} aria-hidden="true">

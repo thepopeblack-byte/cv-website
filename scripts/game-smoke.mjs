@@ -5,7 +5,8 @@ const browser = await chromium.launch();
 const url = process.env.PORTFOLIO_PREVIEW_URL ?? "http://127.0.0.1:3010";
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  const invite = page.getByRole("button", { name: /Beat Popeblack/ });
+  const invite = page.getByRole("button", { name: /Spot the Scam/ });
+  const classic = page.getByRole("button", { name: /Play tic-tac-toe/ });
   const game = page.getByRole("dialog", { name: "You vs. Popeblack" });
   const squares = game.locator("[data-square]");
   const status = game.getByRole("status");
@@ -18,7 +19,7 @@ try {
   async function checkFinish() {
     await expect(game.getByText("Did you know?")).toBeVisible();
     await expect(source).toHaveAttribute("href", /^https:\/\//);
-    await expect(hire).toHaveAttribute("href", "#contact");
+    await expect(hire).toHaveAttribute("href", "/#contact");
     await expect(hire).toBeInViewport({ ratio: 1 });
     await expect(replay).toBeInViewport({ ratio: 1 });
     const fits = await game.evaluate((el) => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight);
@@ -32,6 +33,7 @@ try {
   await expect.poll(async () => Math.abs((await invite.boundingBox()).x - start.x)).toBeGreaterThan(4);
   await page.mouse.move(start.x + 10, start.y + 10);
   await invite.click();
+  await classic.click();
   await expect(squares).toHaveCount(9);
   await game.getByRole("button", { name: "Show hint" }).click();
   await expect(squares.nth(4)).toHaveAccessibleName(/suggested move/);
@@ -43,6 +45,7 @@ try {
   await page.keyboard.press("Escape");
   await expect(invite).toBeFocused();
   await invite.press("Enter");
+  await classic.press("Enter");
   await expect(status).toHaveText("Your turn");
   await expect(game.locator("[data-square][aria-disabled=true]")).toHaveCount(2);
   await restart.click();
@@ -77,6 +80,7 @@ try {
     await page.setViewportSize({ width, height });
     await expect(invite).toHaveCSS("animation-name", "none");
     await invite.click();
+    await classic.click();
     await expect(squares.last()).toBeInViewport({ ratio: 1 });
     await expect(restart).toBeInViewport({ ratio: 1 });
     assert.ok(await game.evaluate((el) => el.scrollWidth <= el.clientWidth));
@@ -86,15 +90,15 @@ try {
     await game.getByRole("button", { name: "Close game" }).click();
     await expect(game).not.toBeVisible();
   }
-  assert.equal(new Set(facts.slice(0, 8)).size, 8);
-  assert.equal(facts[0], facts[8]);
+  assert.equal(new Set(facts).size, facts.length);
   await invite.click();
+  await classic.click();
   for (const i of [0, 1, 3]) await squares.nth(i).click();
   await hire.click();
   await expect(game).not.toBeVisible();
   await expect(page).toHaveURL(/#contact$/);
   await expect(page.locator("#contact form")).toBeInViewport();
-  console.log("PASS: instant replies, keyboard, scores, win/loss/draw, eight facts, responsive layout and Hire me");
+  console.log("PASS: instant replies, keyboard, scores, win/loss/draw, distinct facts, responsive layout and Hire me");
 } finally {
   await browser.close();
 }
