@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -13,32 +12,18 @@ import {
   isKayodeByline,
   type BlogPost,
 } from "@/data/articles";
-import { siteDescription, siteUrl } from "@/data/site";
 import { getBlogPosts } from "@/lib/sanity";
+import { pageMetadata } from "@/lib/seo";
 import { getSanityImageDimensions, getSanityImageUrl } from "@/sanity/lib/image";
 import styles from "./page.module.css";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Blog | Kayode Popoola",
-  description:
-    "Original writing, published features, and field notes from Kayode Popoola across AI, privacy, Web3 growth, blockchain intelligence, partnerships, and emerging markets.",
-  alternates: {
-    canonical: `${siteUrl}/blog`,
-  },
-  openGraph: {
-    title: "From the Desk of Kayode Popoola",
-    description: siteDescription,
-    url: `${siteUrl}/blog`,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "From the Desk of Kayode Popoola",
-    description: siteDescription,
-  },
-};
+export const metadata = pageMetadata(
+  "/blog",
+  "Crypto Investigations, Financial Crime & AI | Kayode Popoola",
+  "Read Kayode Popoola's work on cryptocurrency tracing, the Bybit theft, blockchain evidence and AI safety, alongside independent coverage of his Web3 work.",
+);
 
 function formatDate(date: string) {
   return new Intl.DateTimeFormat("en", {
@@ -142,10 +127,11 @@ export default async function BlogPage() {
           <header className={styles.masthead}>
             <div className="meta-stack">From the desk of Kayode Popoola</div>
             <div className={styles.introduction}>
-              <h1 className={styles.title}>Writing &amp; public conversation.</h1>
+              <h1 className={styles.title}>Crypto investigations &amp; AI safety.</h1>
               <p className={styles.description}>
-                Analysis on digital trust, blockchain intelligence and commercial
-                technology, alongside independent coverage of my work.
+                I write about tracing cryptocurrency, assessing financial crime
+                risks and building safer AI systems. You’ll also find independent
+                coverage of my work in Web3.
               </p>
             </div>
             <nav className={styles.sectionNav} aria-label="On this page">

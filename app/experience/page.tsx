@@ -1,17 +1,14 @@
-import type { Metadata } from "next";
-
 import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { RouteIntro } from "@/components/RouteIntro";
-import { siteUrl } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Professional Experience | Kayode Popoola",
-  description:
-    "Four selected engagements: Secret Network commercial leadership with a nested Fina project, CipherOwl intelligence analysis, WhisperNode communications and a Cosmos Hub programme.",
-  alternates: { canonical: `${siteUrl}/experience` },
-};
+export const metadata = pageMetadata(
+  "/experience",
+  "Web3 Sales & Business Development | Kayode Popoola",
+  "Kayode Popoola's progression to global sales leadership at Secret Network Foundation, alongside his blockchain intelligence work at CipherOwl.",
+);
 
 export default function ExperiencePage() {
   return (

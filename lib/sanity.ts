@@ -121,16 +121,14 @@ async function sanityFetch<T>(
     return null;
   }
 
-  try {
-    return await sanityClient.fetch<T>(query, params, {
-      next: {
-        revalidate: 60,
-        tags: ["sanity:posts"],
-      },
-    });
-  } catch {
-    return null;
-  }
+  // Let ISR retain the last good page and sitemap on a failed refresh.
+  // A failed request is not an empty collection or a deleted article.
+  return sanityClient.fetch<T>(query, params, {
+    next: {
+      revalidate: 60,
+      tags: ["sanity:posts"],
+    },
+  });
 }
 
 export async function getBlogPosts(): Promise<BlogPost[]> {
@@ -165,7 +163,7 @@ export async function getBlogPostBySlug(
     return normalizedPost;
   }
 
-  // The published index may still be cached when an individual Sanity lookup fails.
+  // The published index may already include a post missing from a cached lookup.
   const publishedPosts = await getBlogPosts();
   return publishedPosts.find((post) => post.slug === slug) ?? null;
 }

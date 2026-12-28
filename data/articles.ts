@@ -68,6 +68,8 @@ export type BlogPostBody = string | Array<PortableTextBlock | BlogBodyImage>;
 export type BlogPost = {
   _id: string;
   title: string;
+  searchTitle?: string;
+  relatedWork?: { href: string; label: string };
   slug: string;
   date: string;
   publishedAt?: string;

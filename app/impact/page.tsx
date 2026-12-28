@@ -1,17 +1,14 @@
-import type { Metadata } from "next";
-
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { RouteIntro } from "@/components/RouteIntro";
 import { WorkEvidence } from "@/components/WorkEvidence";
-import { siteUrl } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Work & Evidence | Kayode Popoola",
-  description:
-    "Kayode Popoola's evidence-led Secret Network and Fina commercial portfolio, Cosmos Hub programme, CipherOwl intelligence methods and clearly labelled engagements.",
-  alternates: { canonical: `${siteUrl}/impact` },
-};
+export const metadata = pageMetadata(
+  "/impact",
+  "Crypto Investigations & Web3 Partnerships | Kayode Popoola",
+  "Explore Kayode Popoola's case studies on wallet attribution, crypto investigation training in Abuja, Secret Network partnerships and Cosmos Hub Nigeria.",
+);
 
 export default function ImpactPage() {
   return (
@@ -20,8 +17,8 @@ export default function ImpactPage() {
       <main id="main-content" className="page-layer route-main pb-8">
         <RouteIntro
           eyebrow="Work & Evidence"
-          title="Work, outcomes, evidence."
-          intro="Secret Network and its Fina ecosystem project lead the commercial story; Cosmos follows as a distinct funded programme. My CipherOwl work and published analysis show the investigative direction."
+          title="Crypto investigations and Web3 partnerships."
+          intro="How I investigate wallet activity, teach officers to assess blockchain evidence and work with partners to bring confidential AI applications to market."
         />
         <WorkEvidence />
       </main>

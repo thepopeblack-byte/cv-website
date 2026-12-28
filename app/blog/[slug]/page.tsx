@@ -7,15 +7,18 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/Container";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
 import { PortableArticle } from "@/components/PortableArticle";
 import { SubstackSignup } from "@/components/SubstackSignup";
 import {
   getBlogPublicationLabel,
+  isKayodeByline,
   type BlogBodyImage,
   type BlogPostBody,
 } from "@/data/articles";
 import { siteName, siteUrl } from "@/data/site";
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/sanity";
+import { articleCanonical, author } from "@/lib/seo";
 import { getSanityImageDimensions, getSanityImageUrl } from "@/sanity/lib/image";
 import { InvestigationBody } from "./InvestigationBody";
 import styles from "./investigation.module.css";
@@ -76,21 +79,20 @@ export async function generateMetadata({
   const sourceDimensions = preview?.url
     ? getSanityImageDimensions(preview)
     : undefined;
-  const canonical =
-    post.source?.toLowerCase() === "hacken" && post.externalUrl
-      ? post.externalUrl
-      : `${siteUrl}/blog/${post.slug}`;
+  const canonical = articleCanonical(post);
 
   return {
-    title: `${post.title} | Kayode Popoola`,
+    title: post.searchTitle ?? `${post.title} | ${isKayodeByline(post) ? author.name : post.source || siteName}`,
     description: post.excerpt,
+    ...(post.visibility !== "public" && { robots: { index: false } }),
     alternates: {
       canonical,
     },
     openGraph: {
       title: post.title,
       description: post.excerpt,
-      url: `${siteUrl}/blog/${post.slug}`,
+      url: canonical,
+      siteName,
       type: "article",
       publishedTime: post.date,
       authors: post.authors ?? [post.author],
@@ -136,44 +138,39 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       post.coverImage?.asset?._ref,
   );
 
-  const isIndependentCoverage =
-    post.contentType === "external" && !/\b(kayode|popoola)\b/i.test(post.author);
-  const isHackenRepost = post.source?.toLowerCase() === "hacken" && post.externalUrl;
-  const articleJsonLd = JSON.stringify(isIndependentCoverage ? {
-    "@context": "https://schema.org",
+  const canonical = articleCanonical(post);
+  const isHackenRepost = canonical === post.externalUrl;
+  const articleJsonLd = post.contentType === "external" && !isKayodeByline(post) ? {
     "@type": "WebPage",
     name: post.title,
     description: post.excerpt,
-    url: `${siteUrl}/blog/${post.slug}`,
-    about: { "@type": "Person", name: "Kayode Popoola", url: siteUrl },
-    citation: post.externalUrl,
-    publisher: { "@type": "Person", name: "Kayode Popoola", url: siteUrl },
+    url: canonical,
+    about: author,
+    citation: {
+      "@type": "Article",
+      headline: post.title,
+      url: post.externalUrl,
+      author: { "@type": "Person", name: post.author },
+      publisher: { "@type": "Organization", name: post.source },
+      datePublished: post.date,
+    },
+    publisher: author,
   } : {
-    "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    author: (post.authors ?? [post.author]).map((name) => ({
-      "@type": "Person",
-      name,
-      ...(name === "Kayode Popoola" ? { url: siteUrl } : {}),
-    })),
-    publisher: {
-      "@type": isHackenRepost ? "Organization" : "Person",
-      name: isHackenRepost ? "Hacken" : "Kayode Popoola",
-      url: isHackenRepost ? "https://hacken.io/" : siteUrl,
-    },
-    mainEntityOfPage: isHackenRepost ? post.externalUrl : `${siteUrl}/blog/${post.slug}`,
-    isPartOf: {
-      "@type": "WebSite",
-      name: siteName,
-      url: siteUrl,
-    },
-    image: coverImageUrl ?? `${siteUrl}/opengraph-image`,
+    author: (post.authors ?? [post.author]).map((name) =>
+      name === author.name ? author : { "@type": "Person", name },
+    ),
+    publisher: isHackenRepost
+      ? { "@type": "Organization", name: "Hacken", url: "https://hacken.io/" }
+      : author,
+    mainEntityOfPage: canonical,
+    articleSection: post.category,
+    image: coverImageUrl ? new URL(coverImageUrl, siteUrl).href : undefined,
     keywords: post.tags.join(", "),
-    ...(post.externalUrl ? { isBasedOn: post.externalUrl } : {}),
-  }).replace(/</g, "\\u003c");
+  };
 
   return (
     <>
@@ -190,10 +187,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               <div className="article-eyebrow mt-8">
                 <span>{getBlogPublicationLabel(post)}</span>
                 {post.category ? <span>{post.category}</span> : null}
-                <span>By {post.author}</span>
                 <span>
-                  {formatDate(post.date)}
+                  By {post.author === author.name ? (
+                    <Link href="/profile" rel="author">{post.author}</Link>
+                  ) : post.author}
                 </span>
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
                 <span>{post.readingTime}</span>
               </div>
 
@@ -261,6 +260,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <Link href="/blog" className="button-secondary">
                   More writing
                 </Link>
+                {post.relatedWork ? (
+                  <Link href={post.relatedWork.href} className="text-link">
+                    {post.relatedWork.label}
+                  </Link>
+                ) : null}
                 {post.tags.includes("Newsletter") ? (
                   <Link href="/newsletter" className="text-link">
                     The Popeblack Brief archive
@@ -271,10 +275,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </Container>
         </article>
       </main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: articleJsonLd }}
-      />
+      <JsonLd data={articleJsonLd} />
       <Footer />
     </>
   );

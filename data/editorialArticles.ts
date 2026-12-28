@@ -39,6 +39,8 @@ const hackerNoonBybitCoverage: BlogPost = {
   _id: "local.the-bybit-hack-tracing-is-only-half-the-battle",
   title: "The Bybit $1.46 Billion Hack Shows Why Tracing Stolen Crypto Is Only Half the Battle",
   slug: "the-bybit-hack-tracing-is-only-half-the-battle",
+  searchTitle: "Can a Bybit Wallet Be Traced? | HackerNoon Coverage",
+  relatedWork: { href: "/blog/tracing-bybit-billion", label: "My Bybit theft analysis for Hacken" },
   date: "2026-10-13T00:00:00.000Z",
   publishedAt: "2026-10-13T00:00:00.000Z",
   _createdAt: "2026-10-13T00:00:00.000Z",
@@ -50,8 +52,26 @@ const hackerNoonBybitCoverage: BlogPost = {
   author: "Harry Hood",
   excerpt:
     "Harry Hood draws on my Hacken analysis of the Bybit theft to examine why tracing stolen funds is different from establishing attribution or recovering assets.",
-  body:
-    "In this HackerNoon article, Harry Hood discusses my published analysis for Hacken alongside reporting from blockchain-investigation firms. The piece examines the gap between following stolen value across services and building evidence strong enough to support attribution or intervention. This is independent coverage of my work, not an article I wrote for HackerNoon. Read the full story at the original publication.",
+  body: [
+    {
+      _type: "block", _key: "coverage", style: "normal",
+      children: [{
+        _type: "span", _key: "summary",
+        text: "In HackerNoon, Harry Hood draws on my analysis for Hacken and reporting from blockchain investigation firms to explain why stolen funds can be difficult to recover even when their movements are visible.",
+      }],
+    },
+    {
+      _type: "block", _key: "question", style: "h2",
+      children: [{ _type: "span", _key: "title", text: "Can a Bybit wallet be traced?" }],
+    },
+    {
+      _type: "block", _key: "perspective", style: "normal",
+      children: [{
+        _type: "span", _key: "answer",
+        text: "Yes, if you have an address or transaction hash, you can follow transfers recorded on a public blockchain. But a transfer to an exchange address does not tell you which customer received the funds. In my analysis of the Bybit theft, I distinguish tracing, which shows where funds moved, from attribution, which requires evidence of who controlled an address.",
+      }],
+    },
+  ],
   tags: ["Blockchain Intelligence", "Financial Crime", "Bybit", "Crypto Investigations"],
   coverImage: {
     url: "/images/blog/hackernoon-bybit-coverage.svg",
@@ -67,6 +87,8 @@ const blockleadersCommercialFeature: BlogPost = {
   _id: "local.kayode-popoola-commercial-achievements-and-international-partnerships",
   title: "Kayode Popoola: Commercial Achievements and International Partnerships",
   slug: "kayode-popoola-commercial-achievements-and-international-partnerships",
+  searchTitle: "Secret Network Partnerships: Kayode Popoola in Blockleaders",
+  relatedWork: { href: "/impact#secret-foundation", label: "Secret Network partnerships case study" },
   date: "2026-10-08T06:24:00.000Z",
   publishedAt: "2026-10-08T06:24:00.000Z",
   _createdAt: "2026-10-08T06:24:00.000Z",
@@ -122,7 +144,11 @@ const blockleadersFeature: BlogPost = {
 
 // Locally authored editorial entries are merged with published Sanity posts.
 export const editorialBlogPosts = [
-  forumArticle as BlogPost,
+  {
+    ...forumArticle as BlogPost,
+    searchTitle: "From Forum to Blockchain: Tracing Crypto Payments | Kayode Popoola",
+    relatedWork: { href: "/impact#cipherowl", label: "How I assess wallet attribution" },
+  },
   hackenAiAgentSecurity,
   aiSafetyArticle as BlogPost,
   hackerNoonBybitCoverage,

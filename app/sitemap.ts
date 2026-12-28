@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { siteUrl } from "@/data/site";
 import { getBlogPosts } from "@/lib/sanity";
+import { articleCanonical } from "@/lib/seo";
 
 export const revalidate = 60;
 
@@ -34,12 +35,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.72,
     },
-    ...posts.map((post) => ({
-      url: `${siteUrl}/blog/${post.slug}`,
-      lastModified: new Date(post.date),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
+    ...posts
+      .filter((post) => articleCanonical(post) === `${siteUrl}/blog/${post.slug}`)
+      .map((post) => ({
+        url: articleCanonical(post),
+        lastModified: new Date(post.date),
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
     {
       url: `${siteUrl}/privacy`,
       changeFrequency: "yearly",

@@ -9,83 +9,22 @@ import "@fontsource/sora/700.css";
 import "./globals.css";
 
 import { AnalyticsProvider } from "@/components/AnalyticsProvider";
-import { profile } from "@/data/profile";
-import { siteDescription, siteName, siteUrl } from "@/data/site";
-
-const metadataTitle =
-  "Kayode Popoola | Blockchain Intelligence & Commercial Leadership";
-const metadataDescription = siteDescription;
-const socialImageUrl = "/opengraph-image?v=20260930";
+import { siteName, siteUrl } from "@/data/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: metadataTitle,
-  description: metadataDescription,
-  keywords: [
-    "Kayode Popoola",
-    "Popeblack",
-    "Web3 Business Development Leader",
-    "Head of Sales and Business Development",
-    "Strategic Partnerships Leader",
-    "Blockchain Partnerships",
-    "Web3 Partnerships",
-    "Ecosystem Growth",
-    "Revenue Growth",
-    "Go-to-Market Strategy",
-    "Enterprise Sales",
-    "Blockchain Infrastructure",
-    "Confidential Computing",
-    "Privacy-Preserving AI",
-    "AI Infrastructure Partnerships",
-    "DeFi Partnerships",
-    "EVM and Layer-2 Partnerships",
-    "Blockchain Intelligence Analyst",
-    "Crypto Investigations",
-    "AML/CFT",
-    "OSINT",
-    "Africa Web3 Ecosystem",
-    "Emerging Markets Growth",
-    "Public-Sector Programmes",
-    "Capacity Building",
-    "Transaction Monitoring",
-    "Digital-Asset Risk",
-  ],
-  openGraph: {
-    title: metadataTitle,
-    description: metadataDescription,
-    url: siteUrl,
-    siteName,
-    images: [
-      {
-        url: socialImageUrl,
-        width: 1200,
-        height: 630,
-        alt: "Kayode Popoola. Blockchain intelligence. Commercial leadership. CipherOwl and Secret Network Foundation.",
-      },
+  title: siteName,
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
-    locale: "en_US",
-    type: "website",
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
-  twitter: {
-  card: "summary_large_image",
-  title: metadataTitle,
-  description: metadataDescription,
-  images: [socialImageUrl],
-},
-icons: {
-  icon: [
-    { url: "/favicon.ico" },
-    { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-    { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
-  ],
-  apple: [
-    { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-  ],
-},
-manifest: "/site.webmanifest",
-alternates: {
-  canonical: siteUrl,
-},
+  manifest: "/site.webmanifest",
 };
 
 export const viewport: Viewport = {
@@ -118,77 +57,6 @@ export default function RootLayout({
           {children}
         </div>
         <AnalyticsProvider />
-        <script
-          type="application/ld+json"
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@graph": [
-                {
-                  "@type": "Person",
-                  "@id": `${siteUrl}/#person`,
-                  name: profile.name,
-                  alternateName: profile.brandName,
-                  url: siteUrl,
-                  email: `mailto:${profile.email}`,
-                  jobTitle: profile.headline,
-                  description: `${profile.executiveSummary} ${profile.currentFocus}`,
-                  sameAs: [profile.linkedin, profile.twitter, profile.telegram],
-                  worksFor: [
-                    {
-                      "@type": "Organization",
-                      name: "Secret Network Foundation",
-                    },
-                    {
-                      "@type": "Organization",
-                      name: "CipherOwl Inc.",
-                    },
-                  ],
-                  knowsAbout: [
-                    "Web3 Business Development",
-                    "Strategic Partnerships",
-                    "Revenue Growth",
-                    "Go-to-Market Strategy",
-                    "Enterprise Sales",
-                    "Blockchain Infrastructure",
-                    "Confidential Computing",
-                    "Privacy-Preserving AI",
-                    "AI Infrastructure Partnerships",
-                    "DeFi Partnerships",
-                    "EVM and Layer-2 Partnerships",
-                    "Blockchain Intelligence",
-                    "Crypto Investigations",
-                    "AML/CFT",
-                    "OSINT",
-                    "Africa Web3 Ecosystem",
-                    "Emerging Markets Growth",
-                  ],
-                },
-                {
-                  "@type": "WebSite",
-                  "@id": `${siteUrl}/#website`,
-                  url: siteUrl,
-                  name: siteName,
-                  description: metadataDescription,
-                  publisher: {
-                    "@id": `${siteUrl}/#person`,
-                  },
-                },
-                {
-                  "@type": "ProfilePage",
-                  "@id": `${siteUrl}/#profile-page`,
-                  url: siteUrl,
-                  name: metadataTitle,
-                  description: metadataDescription,
-                  mainEntity: {
-                    "@id": `${siteUrl}/#person`,
-                  },
-                },
-              ],
-            }),
-          }}
-        />
       </body>
     </html>
   );
