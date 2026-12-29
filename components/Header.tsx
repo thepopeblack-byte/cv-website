@@ -240,6 +240,7 @@ export function Header() {
             </nav>
 
             <div className="nav-actions hidden items-center gap-2 lg:flex">
+              <span id="desktop-game-slot" className="empty:hidden" />
               <Link
                 href={profile.linkedin}
                 target="_blank"
@@ -261,7 +262,7 @@ export function Header() {
             </div>
 
             <div className="mobile-nav-actions flex items-center gap-2 lg:hidden">
-              {pathname === "/" && <span id="mobile-game-slot" hidden={open} className="empty:hidden" />}
+              <span id="mobile-game-slot" hidden={open} className="empty:hidden" />
               <ThemeToggle />
               <button
                 ref={menuButtonRef}

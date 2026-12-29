@@ -82,7 +82,9 @@ function GameChoices({ choose }: { choose: (game: Game) => void }) {
   );
 }
 
-export function GameInvite({ standalone = false }: { standalone?: boolean }) {
+export function GameInvite({ placement = "hero" }: { placement?: "hero" | "floating" | "standalone" }) {
+  const standalone = placement === "standalone";
+  const floating = placement === "floating";
   const track = useRef<HTMLDivElement>(null);
   const [dock, setDock] = useState<HTMLElement | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -97,32 +99,32 @@ export function GameInvite({ standalone = false }: { standalone?: boolean }) {
     : hint !== undefined ? `Try ${positions[hint].toLowerCase()}` : "Your turn";
 
   useEffect(() => {
-    if (standalone) return;
-    const slot = document.getElementById("mobile-game-slot");
     const home = track.current;
-    if (!slot || !home) return;
+    if (standalone || !home) return;
+
+    const mobile = window.matchMedia("(max-width: 1023px)");
+    let inView = !floating;
+    const update = () => {
+      const slot = mobile.matches ? "mobile-game-slot" : "desktop-game-slot";
+      setDock(inView ? null : document.getElementById(slot));
+    };
 
     // Observe the reserved space, not the moving button, so docking never shifts the page.
-    const mobile = window.matchMedia("(max-width: 1023px)");
     const observer = new IntersectionObserver(
-      (entries) => setDock(mobile.matches && entries[entries.length - 1].intersectionRatio < 0.99 ? slot : null),
-      // Leave room for the fixed mobile header and its section progress row.
+      (entries) => {
+        inView = entries[entries.length - 1].intersectionRatio >= 0.99;
+        update();
+      },
       { rootMargin: "-110px 0px 0px", threshold: 0.99 },
     );
-    const watch = () => {
-      if (mobile.matches) observer.observe(home);
-      else {
-        observer.disconnect();
-        setDock(null);
-      }
-    };
-    watch();
-    mobile.addEventListener("change", watch);
+    if (floating) update();
+    else observer.observe(home);
+    mobile.addEventListener("change", update);
     return () => {
       observer.disconnect();
-      mobile.removeEventListener("change", watch);
+      mobile.removeEventListener("change", update);
     };
-  }, [standalone]);
+  }, [standalone, floating]);
 
   useLayoutEffect(() => {
     const modal = dialog.current;
@@ -155,7 +157,7 @@ export function GameInvite({ standalone = false }: { standalone?: boolean }) {
   }
 
   return (
-    <div className={styles.track} ref={track} data-standalone={standalone || undefined}>
+    <div className={styles.track} ref={track} data-placement={placement}>
       {standalone ? (
         <GameChoices choose={setScreen} />
       ) : dock ? (
@@ -169,10 +171,11 @@ export function GameInvite({ standalone = false }: { standalone?: boolean }) {
             onClick={() => setScreen("menu")}
           >
             <Gamepad2 size={23} aria-hidden="true" />
+            <span>Play</span>
           </button>,
           dock,
         )
-      ) : (
+      ) : !floating && (
         <button className={styles.invite} onClick={() => setScreen("menu")} aria-haspopup="dialog" type="button">
           <Gamepad2 size={21} aria-hidden="true" /> Play a game <ChevronRight size={16} aria-hidden="true" />
         </button>

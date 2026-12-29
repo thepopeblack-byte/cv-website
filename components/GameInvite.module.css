@@ -10,10 +10,16 @@
   touch-action: manipulation;
 }
 
-.track[data-standalone] {
+.track[data-placement="standalone"] {
   margin: 2rem auto;
   width: min(100%, 26rem);
   height: auto;
+}
+
+.track[data-placement="floating"] {
+  position: absolute;
+  width: 0;
+  height: 0;
 }
 
 .invite {
@@ -47,6 +53,45 @@
   border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
   background: color-mix(in srgb, var(--accent) 13%, var(--background-soft));
   color: var(--accent);
+}
+
+.docked span { display: none; }
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .docked { width: 2.35rem; height: 2.35rem; }
+  :global(.site-header-panel):has(.docked) :global(.site-brand) { flex: 1 1 0; }
+  :global(.site-header-panel):has(.docked) :global(.site-brand-subtitle) { max-width: 100%; }
+  :global(.site-header-panel):has(.docked) :global(.desktop-nav-link) {
+    padding-inline: 0.45rem;
+    white-space: nowrap;
+  }
+  :global(.site-header-panel):has(.docked) :global(.desktop-nav-cta) { white-space: nowrap; }
+}
+
+/* The sticky header is the anchor. Use the gutter only when it fits outside the 1120px column. */
+@media (min-width: 1280px) {
+  .docked {
+    position: absolute;
+    top: 0;
+    right: calc(100% + clamp(0.6rem, (100vw - 1120px) / 4 - 1.75rem, 5rem));
+    transform: translateY(56dvh);
+    width: 3.5rem;
+    height: 4.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.24rem;
+    border-radius: 1.75rem;
+    box-shadow: 0 6px 25px color-mix(in srgb, var(--accent-filled) 15%, transparent);
+  }
+
+  .docked span {
+    display: block;
+    color: var(--foreground);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
 }
 
 .invite:is(:hover, :focus-visible), .docked:is(:hover, :focus-visible) {
@@ -90,7 +135,20 @@
   .docked svg {
     animation: tilt 4s ease-in-out infinite;
   }
-  .docked:is(:active, :focus-visible) svg { animation-play-state: paused; }
+  .docked:is(:hover, :active, :focus-visible) svg { animation-play-state: paused; }
+
+  @media (min-width: 1280px) {
+    .docked { animation: hoverDrift 4s ease-in-out infinite alternate; }
+    .docked:is(:hover, :focus-visible) { animation-play-state: paused; }
+
+    @supports (animation-timeline: scroll(root block)) {
+      .docked {
+        animation: hoverDrift 4s ease-in-out infinite alternate, followPage linear both;
+        animation-timeline: auto, scroll(root block);
+      }
+      .docked:is(:hover, :focus-visible) { animation-play-state: paused, running; }
+    }
+  }
 
   .dialog[open], .fact {
     animation: appear 140ms ease-out;
@@ -101,6 +159,16 @@
   }
 
   .board button > .O { animation-delay: 65ms; }
+}
+
+@keyframes hoverDrift {
+  from { translate: 0 -5px; }
+  to { translate: min(0.65rem, (100vw - 1250px) / 10) 5px; }
+}
+
+@keyframes followPage {
+  from { transform: translateY(26dvh); }
+  to { transform: translateY(min(76dvh, 100dvh - 7rem)); }
 }
 
 @keyframes tilt {

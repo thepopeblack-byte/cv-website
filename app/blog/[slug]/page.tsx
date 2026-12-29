@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 
 import { Container } from "@/components/Container";
 import { Footer } from "@/components/Footer";
+import { GameInvite } from "@/components/GameInvite";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { PortableArticle } from "@/components/PortableArticle";
@@ -175,6 +176,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <>
       <Header />
+      <GameInvite placement="floating" />
       <main id="main-content" className="page-layer blog-page pb-10">
         <article className="page-layer py-14 md:py-16 lg:py-14">
           <Container>

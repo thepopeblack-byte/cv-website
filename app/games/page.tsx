@@ -13,7 +13,7 @@ export default function GamesPage() {
       <div className="w-full max-w-md">
         <p className="meta-stack">Popeblack</p>
         <h1 className="mt-4 font-['Sora'] text-4xl tracking-tight">Pick a game</h1>
-        <GameInvite standalone />
+        <GameInvite placement="standalone" />
         <OfflineStatus />
       </div>
     </main>

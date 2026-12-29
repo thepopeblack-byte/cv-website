@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { Container } from "@/components/Container";
 import { Footer } from "@/components/Footer";
+import { GameInvite } from "@/components/GameInvite";
 import { Header } from "@/components/Header";
 import { SubstackSignup } from "@/components/SubstackSignup";
 import {
@@ -122,6 +123,7 @@ export default async function BlogPage() {
   return (
     <>
       <Header />
+      <GameInvite placement="floating" />
       <main id="main-content" className={`page-layer ${styles.page}`}>
         <Container className={styles.container}>
           <header className={styles.masthead}>
