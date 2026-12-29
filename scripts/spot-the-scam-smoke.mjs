@@ -9,7 +9,8 @@ try {
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(process.env.PORTFOLIO_PREVIEW_URL ?? "http://127.0.0.1:3010", { timeout: 90000 });
   await page.getByRole("button", { name: "Reject analytics" }).click();
-  const invite = page.getByRole("button", { name: /Spot the Scam/ });
+  const launcher = page.getByRole("button", { name: "Play a game" });
+  const invite = page.getByRole("button", { name: "Spot the Scam", exact: true });
   const game = page.getByRole("dialog", { name: "Spot the Scam" });
   const button = (name) => game.getByRole("button", { name, exact: true });
   const clock = game.getByRole("timer");
@@ -19,6 +20,7 @@ try {
     assert.ok(fitsScreen, `Game overflow at ${JSON.stringify(page.viewportSize())}`);
   };
   await page.clock.install();
+  await launcher.press("Enter");
   await invite.press("Enter");
   await expect(game).toBeVisible();
   await expect(clock).toHaveCount(0);
@@ -36,10 +38,11 @@ try {
   await button("Play again").click();
   await expect(clock).toHaveText("30s");
   await page.keyboard.press("Escape");
-  await expect(invite).toBeFocused();
+  await expect(launcher).toBeFocused();
 
   for (const [width, height, correct] of [[320, 568, true], [568, 320, false], [1440, 900, true]]) {
     await page.setViewportSize({ width, height });
+    await launcher.click();
     await invite.click();
     await fits();
     await game.getByRole("switch").click();

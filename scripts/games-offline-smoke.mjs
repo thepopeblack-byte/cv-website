@@ -10,7 +10,7 @@ try {
   const online = await context.newPage();
   await online.goto(url);
   await online.getByRole("button", { name: "Reject analytics" }).click();
-  await online.getByRole("button", { name: /Spot the Scam/ }).click();
+  await online.getByRole("button", { name: "Play a game" }).click();
   await online.getByRole("link", { name: "Play offline" }).click();
   await expect(online.getByText("Ready offline")).toBeVisible({ timeout: 25000 });
   const cache = await online.evaluate(async () => {
@@ -34,7 +34,7 @@ try {
       await click(i === 4 ? "See score" : "Next");
     }
     const facts = [await game.locator("div:has(> div > span) > p").last().innerText()];
-    await click("Close game");
+    await click("Games");
     await page.getByRole("button", { name: "Tic-tac-toe", exact: true }).click();
     await page.evaluate(() => { Math.random = () => 0.95; });
     for (const i of [0, 1, 2]) await game.locator("[data-square]").nth(i).click();

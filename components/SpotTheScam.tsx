@@ -1,14 +1,13 @@
 "use client";
 
 import {
-  ArrowRight, BriefcaseBusiness, Check, CircleCheck, CircleX, Coins, Download, Flag, Gamepad2,
-  Landmark, ReceiptText, ScanSearch, ShoppingBag, Timer, Trophy, X,
+  ArrowRight, BriefcaseBusiness, Check, CircleCheck, CircleX, Coins, Flag,
+  Landmark, ReceiptText, ShoppingBag, Timer, Trophy,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { ScamCase } from "@/data/scamCases";
 import { nextRound } from "@/lib/gameDeck";
 import { GameFinish } from "./GameFinish";
-import shared from "./GameInvite.module.css";
 import styles from "./SpotTheScam.module.css";
 
 const icons = {
@@ -45,9 +44,7 @@ function Countdown({ deadline, remaining }: Pick<Round, "deadline" | "remaining"
   );
 }
 
-type GameProps = { onClassic: () => void; standalone: boolean };
-
-function Challenge({ onClassic, standalone }: GameProps) {
+function Challenge() {
   const starting = useRef(false);
   const [round, setRound] = useState<Round | null>(null);
   const [timed, setTimed] = useState(true);
@@ -90,10 +87,6 @@ function Challenge({ onClassic, standalone }: GameProps) {
           <input type="checkbox" role="switch" checked={timed} onChange={() => setTimed(!timed)} />
         </label>
         <button className={styles.primary} onClick={start}>Start game <ArrowRight size={18} /></button>
-        <div className={styles.options}>
-          <button className={styles.other} onClick={onClassic}><Gamepad2 size={17} /> Play tic-tac-toe</button>
-          {!standalone && <a className={styles.other} href="/games"><Download size={15} /> Play offline</a>}
-        </div>
       </div>
     );
   }
@@ -142,7 +135,6 @@ function Challenge({ onClassic, standalone }: GameProps) {
   const verdict = current.redFlag ? "Red flag" : "Looks OK";
   return (
     <div className={styles.play}>
-      <div className={styles.mast}><ScanSearch size={19} aria-hidden="true" /> Spot the Scam</div>
       <div className={styles.progress}>
         <span>{index + 1} / {cases.length}</span>
         <div aria-hidden="true">
@@ -182,39 +174,10 @@ function Challenge({ onClassic, standalone }: GameProps) {
   );
 }
 
-export function SpotTheScam({ onClassic, standalone }: GameProps) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState(false);
+export function SpotTheScam() {
   return (
-    <>
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        className={shared.invite}
-        onClick={() => {
-          dialog.current?.showModal();
-          setOpen(true);
-        }}
-      >
-        <ScanSearch size={21} aria-hidden="true" /> Spot the Scam <span className={styles.time}>30s</span>
-      </button>
-      <dialog
-        className={`${shared.dialog} ${styles.dialog}`}
-        ref={dialog}
-        aria-label="Spot the Scam"
-        onClose={(event) => { if (!event.currentTarget.open) setOpen(false); }}
-        onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
-      >
-        <div className={styles.frame}>
-          <button className={shared.close} aria-label="Close game" onClick={() => dialog.current?.close()}>
-            <X size={19} aria-hidden="true" />
-          </button>
-          {open && <Challenge standalone={standalone} onClassic={() => {
-            dialog.current?.close();
-            onClassic();
-          }} />}
-        </div>
-      </dialog>
-    </>
+    <div className={styles.frame}>
+      <Challenge />
+    </div>
   );
 }

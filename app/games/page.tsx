@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function GamesPage() {
   return (
     <main id="main-content" className="page-layer grid min-h-dvh place-items-center px-5 py-12 text-center">
-      <div className="max-w-sm">
+      <div className="w-full max-w-md">
         <p className="meta-stack">Popeblack</p>
         <h1 className="mt-4 font-['Sora'] text-4xl tracking-tight">Pick a game</h1>
         <GameInvite standalone />

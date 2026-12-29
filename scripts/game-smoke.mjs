@@ -5,8 +5,10 @@ const browser = await chromium.launch();
 const url = process.env.PORTFOLIO_PREVIEW_URL ?? "http://127.0.0.1:3010";
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-  const invite = page.getByRole("button", { name: /Spot the Scam/ });
-  const classic = page.getByRole("button", { name: /Play tic-tac-toe/ });
+  const invite = page.getByRole("button", { name: "Play a game" });
+  const picker = page.getByRole("dialog", { name: "Pick a game" });
+  const classic = picker.getByRole("button", { name: "Tic-tac-toe", exact: true });
+  const scam = picker.getByRole("button", { name: "Spot the Scam", exact: true });
   const game = page.getByRole("dialog", { name: "You vs. Popeblack" });
   const squares = game.locator("[data-square]");
   const status = game.getByRole("status");
@@ -33,6 +35,7 @@ try {
   await expect.poll(async () => Math.abs((await invite.boundingBox()).x - start.x)).toBeGreaterThan(4);
   await page.mouse.move(start.x + 10, start.y + 10);
   await invite.click();
+  await expect(scam).toBeFocused();
   await classic.click();
   await expect(squares).toHaveCount(9);
   await game.getByRole("button", { name: "Show hint" }).click();
@@ -42,6 +45,13 @@ try {
   await expect(squares.nth(3)).toBeFocused();
   await squares.nth(3).press("Enter");
   assert.equal(await game.locator("[data-square][aria-disabled=true]").count(), 2, "Immediate reply");
+  await game.getByRole("button", { name: "Games" }).click();
+  await expect(classic).toBeFocused();
+  await scam.click();
+  await page.getByRole("dialog", { name: "Spot the Scam" }).getByRole("button", { name: "Games" }).click();
+  await expect(scam).toBeFocused();
+  await classic.click();
+  await expect(game.locator("[data-square][aria-disabled=true]")).toHaveCount(2);
   await page.keyboard.press("Escape");
   await expect(invite).toBeFocused();
   await invite.press("Enter");
@@ -80,6 +90,14 @@ try {
     await page.setViewportSize({ width, height });
     await expect(invite).toHaveCSS("animation-name", "none");
     await invite.click();
+    await expect(scam).toBeInViewport({ ratio: 1 });
+    await expect(classic).toBeInViewport({ ratio: 1 });
+    await expect(picker.getByRole("link", { name: "Play offline" })).toBeInViewport({ ratio: 1 });
+    for (const choice of [classic, scam]) {
+      const art = await choice.locator("span:empty, span > span").first().boundingBox();
+      const title = await choice.locator("strong").boundingBox();
+      assert.ok(art.y + art.height < title.y, `Game illustration overlaps its title at ${width}x${height}`);
+    }
     await classic.click();
     await expect(squares.last()).toBeInViewport({ ratio: 1 });
     await expect(restart).toBeInViewport({ ratio: 1 });
@@ -99,6 +117,40 @@ try {
   await expect(page).toHaveURL(/#contact$/);
   await expect(page.locator("#contact form")).toBeInViewport();
   console.log("PASS: instant replies, keyboard, scores, win/loss/draw, distinct facts, responsive layout and Hire me");
+
+  const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await mobile.goto(url, { timeout: 90000 });
+  await mobile.getByRole("button", { name: "Reject analytics" }).tap();
+  const play = mobile.getByRole("button", { name: "Play a game" });
+  const dock = mobile.locator("header").getByRole("button", { name: "Play a game" });
+  const scrollTo = (top) => mobile.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), top);
+  await expect(play).toHaveText("Play a game");
+  await scrollTo(1300);
+  await expect(dock).toBeInViewport({ ratio: 1 });
+  await expect(play).toHaveCount(1);
+  await expect(dock.locator("svg")).not.toHaveCSS("animation-name", "none");
+  const position = await mobile.evaluate(() => window.scrollY);
+  await dock.tap();
+  const choices = mobile.getByRole("dialog", { name: "Pick a game" });
+  await expect(choices.getByRole("button", { name: "Spot the Scam" })).toBeVisible();
+  await expect(choices.getByRole("button", { name: "Tic-tac-toe" })).toBeVisible();
+  await choices.getByRole("button", { name: "Close game" }).tap();
+  await expect(dock).toBeInViewport({ ratio: 1 });
+  assert.equal(await mobile.evaluate(() => window.scrollY), position);
+  await mobile.setViewportSize({ width: 320, height: 568 });
+  await mobile.emulateMedia({ reducedMotion: "reduce" });
+  await scrollTo(await mobile.evaluate(() => document.body.scrollHeight));
+  await expect(dock).toBeInViewport({ ratio: 1 });
+  await expect(dock.locator("svg")).toHaveCSS("animation-name", "none");
+  await mobile.getByRole("button", { name: "Open navigation" }).tap();
+  await expect(dock).toBeHidden();
+  await mobile.getByRole("button", { name: "Close navigation" }).tap();
+  await expect(dock).toBeVisible();
+  await scrollTo(0);
+  await expect(play).toHaveText("Play a game");
+  await expect(play).toBeInViewport({ ratio: 1 });
+  await expect(dock).toHaveCount(0);
+  console.log("PASS: mobile game docking, touch, scroll position, navigation, reduced motion and return to hero");
 } finally {
   await browser.close();
 }
