@@ -36,8 +36,8 @@ try {
     const facts = [await game.locator("div:has(> div > span) > p").last().innerText()];
     await click("Games");
     await page.getByRole("button", { name: "Tic-tac-toe", exact: true }).click();
-    await page.evaluate(() => { Math.random = () => 0.95; });
-    for (const i of [0, 1, 2]) await game.locator("[data-square]").nth(i).click();
+    const open = game.locator("[data-square][aria-disabled=false]");
+    for (let i = 0; i < 5 && await open.count(); i++) await open.first().click();
     await expect(game.getByText("Did you know?")).toBeVisible();
     facts.push(await game.locator("p").innerText());
     await click("Close game");

@@ -15,18 +15,30 @@ const positions = [
 ];
 
 const emptyBoard: Board = Array(9).fill(null);
-const initialGame = { board: emptyBoard, scores: { X: 0, O: 0, draw: 0 } };
+const initialGame = {
+  board: emptyBoard,
+  scores: { X: 0, O: 0, draw: 0 },
+  openings: {} as Record<number, number[]>,
+};
 
 function playTurn(game: typeof initialGame, index: number) {
   const board = [...game.board];
   board[index] = "X";
+  let openings = game.openings;
   // Resolve both moves together so the next tap never waits on an animation.
-  if (!result(board)) board[replyTo(board)] = "O";
+  if (!result(board)) {
+    const firstTurn = !game.board.includes("X");
+    const recent = firstTurn ? openings[index] ?? [] : [];
+    const reply = replyTo(board, recent);
+    board[reply] = "O";
+    if (firstTurn) openings = { ...openings, [index]: [reply, ...recent].slice(0, 2) };
+  }
   const winner = result(board)?.winner;
-  if (!winner) return { ...game, board };
+  if (!winner) return { ...game, board, openings };
 
   return {
     board,
+    openings,
     scores: { ...game.scores, [winner]: game.scores[winner] + 1 },
   };
 }

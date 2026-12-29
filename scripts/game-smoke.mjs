@@ -63,12 +63,12 @@ try {
   await restart.click();
   await expect(game.locator("[data-square][aria-disabled=false]")).toHaveCount(9);
 
-  // Make the casual opponent take the last open square unless it can win.
+  // Use fresh openings for reproducible wins, losses and draws.
   await page.evaluate(() => { Math.random = () => 0.95; });
   for (const [moves, message] of [
-    [[0, 1, 2], "You won!"],
-    [[0, 1, 3], "Popeblack wins"],
-    [[4, 6, 5, 1, 0], "It’s a draw"],
+    [[1, 2, 4, 7], "You won!"],
+    [[5, 0, 1], "Popeblack wins"],
+    [[4, 0, 6, 5, 1], "It’s a draw"],
   ]) {
     for (const i of moves) {
       await expect(status).toHaveText("Your turn");
@@ -86,6 +86,15 @@ try {
   await expect(game).not.toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.evaluate(() => { document.documentElement.dataset.theme = "light"; });
+  const openings = [];
+  async function finishRound() {
+    await squares.first().click();
+    const reply = await game.locator('[data-square][aria-label$=", O"]').getAttribute("data-square");
+    assert.ok(!openings.slice(-2).includes(reply), "Repeated a recent opening reply");
+    openings.push(reply);
+    const available = game.locator("[data-square][aria-disabled=false]");
+    for (let i = 0; i < 4 && await available.count(); i++) await available.first().click();
+  }
   for (const [width, height] of [[320, 568], [390, 844], [844, 390], [568, 320], [768, 1024], [1024, 640]]) {
     await page.setViewportSize({ width, height });
     await expect(invite).toHaveCSS("animation-name", "none");
@@ -102,7 +111,7 @@ try {
     await expect(squares.last()).toBeInViewport({ ratio: 1 });
     await expect(restart).toBeInViewport({ ratio: 1 });
     assert.ok(await game.evaluate((el) => el.scrollWidth <= el.clientWidth));
-    for (const i of [0, 1, 2]) await squares.nth(i).click();
+    await finishRound();
     await checkFinish();
     await replay.click();
     await game.getByRole("button", { name: "Close game" }).click();
@@ -111,7 +120,7 @@ try {
   assert.equal(new Set(facts).size, facts.length);
   await invite.click();
   await classic.click();
-  for (const i of [0, 1, 3]) await squares.nth(i).click();
+  await finishRound();
   await hire.click();
   await expect(game).not.toBeVisible();
   await expect(page).toHaveURL(/#contact$/);
