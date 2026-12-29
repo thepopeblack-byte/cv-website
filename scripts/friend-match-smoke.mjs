@@ -8,7 +8,8 @@ async function start(t, game) {
   let now = Date.now();
   t.mock.method(Date, "now", () => now);
   const tick = (ms) => { now += ms; };
-  const request = createLobby();
+  const played = [];
+  const request = createLobby(game => played.push(game));
   await assert.rejects(request({ action: "create", game, name: "  " }), /nickname/);
   const host = await request({ action: "create", name: "Kay", game });
   const { id } = host.view;
@@ -34,11 +35,11 @@ async function start(t, game) {
   assert.equal(countdown.phase, "countdown");
   assert.equal(countdown.question, null);
   tick(3000);
-  return { x, o, tick, view: await x(countdown) };
+  return { x, o, tick, played, view: await x(countdown) };
 }
 
 test("private seats, live updates, legal turns, scores, rematches and expiry", async t => {
-  const { x, o, tick, view } = await start(t, "classic");
+  const { x, o, tick, played, view } = await start(t, "classic");
   const move = (fn, state, square) => fn(state, "move", { square });
   assert.equal((await move(o, view, 0)).step, 0);
   assert.equal((await move(x, view, -1)).step, 0);
@@ -53,6 +54,9 @@ test("private seats, live updates, legal turns, scores, rematches and expiry", a
   const win = await move(x, fourth, 2);
   assert.equal(win.winner, "X");
   assert.equal(win.me.wins, 1);
+  await o(win);
+  await x(win);
+  assert.deepEqual(played, ["classic"]);
   assert.equal((await x(win, "ready")).phase, "result");
   const rematch = await o(win, "ready");
   assert.equal(rematch.turn, "O");
@@ -63,6 +67,7 @@ test("private seats, live updates, legal turns, scores, rematches and expiry", a
   const timeout = await o(rematch);
   assert.equal(timeout.winner, "X");
   assert.equal(timeout.peer.wins, 2);
+  assert.deepEqual(played, ["classic"]); // Nobody moved in the second round.
   await x(timeout, "leave");
   assert.equal((await o(timeout)).phase, "left");
   tick(31_000);
@@ -70,7 +75,7 @@ test("private seats, live updates, legal turns, scores, rematches and expiry", a
 });
 
 test("synchronised quiz hides the verdict, locks answers, applies a speed bonus and rotates cases", async t => {
-  const { x, o, tick, view } = await start(t, "scam");
+  const { x, o, tick, played, view } = await start(t, "scam");
   const seen = new Set();
   let state = view;
   for (let i = 0; i < 5; i++) {
@@ -99,6 +104,7 @@ test("synchronised quiz hides the verdict, locks answers, applies a speed bonus 
   }
   assert.equal(seen.size, 5);
   assert.equal(state.winner, "X");
+  assert.deepEqual(played, ["scam"]);
   await x(state, "ready");
   await o(state, "ready");
   tick(3000);
@@ -111,4 +117,5 @@ test("synchronised quiz hides the verdict, locks answers, applies a speed bonus 
   assert.equal(late.answer, null);
   tick(100_000);
   assert.equal((await x(late)).winner, "draw");
+  assert.deepEqual(played, ["scam"]);
 });

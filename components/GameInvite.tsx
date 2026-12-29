@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { GameBoard, Piece, positions } from "./GameBoard";
 import { FriendMatch } from "./FriendMatch";
 import { readInvite, type Invite } from "./useFriendMatch";
+import { finishedSolo, useGameStats } from "./useGameStats";
 import type { Game } from "@/lib/gameRooms";
 import { GameFinish } from "./GameFinish";
 import { SpotTheScam } from "./SpotTheScam";
@@ -41,8 +42,19 @@ function playTurn(game: typeof initialGame, index: number) {
   };
 }
 
-function GameChoices({ choose, challenge }: { choose: (game: Game) => void; challenge: (game: Game) => void }) {
+function GameChoices({ choose, challenge, active = true }: {
+  choose: (game: Game) => void; challenge: (game: Game) => void; active?: boolean;
+}) {
   const [friends, setFriends] = useState(false);
+  const stats = useGameStats(active);
+  const solo = stats ? stats.scam.solo + stats.classic.solo : 0;
+  const challenges = stats ? stats.scam.challenge + stats.classic.challenge : 0;
+  function played(game: Game) {
+    if (!stats) return null;
+    const count = friends ? stats[game].challenge : stats[game].solo;
+    const unit = friends ? "challenge" : "solo game";
+    return <small className={styles.played}>{count.toLocaleString("en-GB")} {unit}{count === 1 ? "" : "s"}</small>;
+  }
   const select = friends ? challenge : choose;
   return (
     <>
@@ -58,7 +70,7 @@ function GameChoices({ choose, challenge }: { choose: (game: Game) => void; chal
         <button type="button" data-game="scam" aria-label="Spot the Scam" onClick={() => select("scam")}>
           <span className={styles.envelope} aria-hidden="true" />
           <strong>Spot the Scam</strong>
-          <small>{friends ? "Race to spot the scam" : "Find the red flags"}</small>
+          {played("scam") ?? <small>{friends ? "Race to spot the scam" : "Find the red flags"}</small>}
         </button>
         <button type="button" data-game="classic" aria-label="Tic-tac-toe" onClick={() => select("classic")}>
           <span className={styles.miniBoard} aria-hidden="true">
@@ -69,9 +81,21 @@ function GameChoices({ choose, challenge }: { choose: (game: Game) => void; chal
             </span>
           </span>
           <strong>Tic-tac-toe</strong>
-          <small>{friends ? "Take turns live" : "Beat Popeblack"}</small>
+          {played("classic") ?? <small>{friends ? "Take turns live" : "Beat Popeblack"}</small>}
         </button>
       </div>
+      {stats && (
+        <div className={styles.tally} role="group" aria-label="Completed games across the site">
+          <dl>
+            <div><dt>Games played</dt><dd>{(solo + challenges).toLocaleString("en-GB")}</dd></div>
+            <div><dt>Solo</dt><dd>{solo.toLocaleString("en-GB")}</dd></div>
+            <div><dt>Challenges</dt><dd>{challenges.toLocaleString("en-GB")}</dd></div>
+          </dl>
+          <small>Since <time dateTime={stats.since}>{new Date(stats.since).toLocaleDateString("en-GB", {
+            day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+          })}</time></small>
+        </div>
+      )}
     </>
   );
 }
@@ -165,7 +189,9 @@ export function GameInvite({ placement = "hero" }: { placement?: "hero" | "float
   function play(index: number) {
     if (outcome || board[index]) return;
     setHint(undefined);
-    setGame(playTurn(game, index));
+    const next = playTurn(game, index);
+    setGame(next);
+    if (result(next.board)) finishedSolo("classic");
   }
 
   function restart() {
@@ -177,7 +203,7 @@ export function GameInvite({ placement = "hero" }: { placement?: "hero" | "float
   return (
     <div className={styles.track} ref={track} data-placement={placement}>
       {standalone ? (
-        <GameChoices choose={setScreen} challenge={challenge} />
+        <GameChoices choose={setScreen} challenge={challenge} active={!screen} />
       ) : dock ? (
         createPortal(
           <button

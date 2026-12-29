@@ -123,6 +123,17 @@ export default function PrivacyPage() {
               </section>
 
               <section>
+                <h2>Game counts</h2>
+                <p>
+                  The games show how many solo rounds and friend challenges
+                  have been completed. The counter keeps totals and random
+                  single-round receipts to avoid counting a solo game twice.
+                  It does not store player names, scores or answers. Offline
+                  solo receipts stay on your device until they can sync.
+                </p>
+              </section>
+
+              <section>
                 <h2>Your information</h2>
                 <p>
                   You may request access to, correction of, or deletion of the

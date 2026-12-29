@@ -44,10 +44,11 @@ class Room {
   private round = 0;
   private step = 0;
   private version = 1;
+  private played = false;
   private listeners = new Set<() => void>();
   expires = Date.now() + idleLimit;
 
-  constructor(readonly game: Game, host: Player) {
+  constructor(readonly game: Game, host: Player, private readonly onFinish: (game: Game) => void) {
     this.seats = { X: host };
   }
 
@@ -68,6 +69,7 @@ class Room {
     if (winner !== "draw") this.seats[winner]!.wins++;
     this.phase = "result";
     this.deadline = 0;
+    if (this.played) this.onFinish(this.game);
   }
 
   private reveal(now: number) {
@@ -113,6 +115,7 @@ class Room {
       X.points = O.points = 0;
       this.turn = this.round++ % 2 ? "O" : "X";
       this.step = 0;
+      this.played = false;
       this.winner = null;
       this.board.fill(null);
       if (this.game === "scam") this.questions = this.draw();
@@ -163,6 +166,7 @@ class Room {
         const i = input.square;
         if (seat === this.turn && typeof i === "number" && Number.isInteger(i) && this.board[i] === null) {
           this.board[i] = seat;
+          this.played = true;
           this.step++;
           this.turn = other(seat);
           this.deadline = now + turnTime;
@@ -173,6 +177,7 @@ class Room {
       } else if (this.phase === "play" && this.game === "scam" && input.action === "answer") {
         if (me.answer === null && typeof input.flag === "boolean") {
           me.answer = input.flag;
+          this.played = true;
           me.bonus = Math.min(10, Math.ceil((this.deadline - now) / 1500));
           if (X.answer !== null && O!.answer !== null) this.reveal(now);
           this.changed();
@@ -204,7 +209,7 @@ export type MatchView = ReturnType<Room["view"]>;
 const expired = () => new MatchError("This challenge has expired. Start a new one to play.", 410);
 
 // The standalone site runs in one Node process. Rooms are intentionally ephemeral.
-export function createLobby() {
+export function createLobby(onFinish: (game: Game) => void = () => {}) {
   const rooms = new Map<string, Room>();
   const cleanup = setInterval(() => {
     for (const [id, room] of rooms) if (room.expires <= Date.now()) rooms.delete(id);
@@ -217,7 +222,7 @@ export function createLobby() {
       if (game !== "classic" && game !== "scam") throw new MatchError("Choose a game.");
       if (rooms.size >= 500) throw new MatchError("All games are busy. Try again shortly.", 503);
       const host = player(name);
-      const room = new Room(game, host);
+      const room = new Room(game, host, onFinish);
       rooms.set(room.id, room);
       return { view: room.view("X"), token: host.token };
     }

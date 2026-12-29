@@ -41,6 +41,10 @@ ENV HOSTNAME=0.0.0.0
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 
+# Seed the named volume with a writable directory for the unprivileged server.
+ENV GAME_DATA_DIR=/app/game-data/stats
+RUN mkdir -p "$GAME_DATA_DIR" && chown nextjs:nodejs "$GAME_DATA_DIR"
+
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static

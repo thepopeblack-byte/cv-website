@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ScamCase } from "@/data/scamCases";
 import { nextRound } from "@/lib/gameDeck";
 import { GameFinish } from "./GameFinish";
+import { finishedSolo } from "./useGameStats";
 import styles from "./SpotTheScam.module.css";
 
 const icons = {
@@ -46,6 +47,7 @@ function Countdown({ deadline, remaining }: Pick<Round, "deadline" | "remaining"
 
 function Challenge() {
   const starting = useRef(false);
+  const counted = useRef(false);
   const [round, setRound] = useState<Round | null>(null);
   const [timed, setTimed] = useState(true);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -63,6 +65,10 @@ function Challenge() {
 
   useEffect(() => {
     heading.current?.focus({ preventScroll: true });
+    if (round?.phase === "result" && round.answers.length && !counted.current) {
+      counted.current = true;
+      finishedSolo("scam");
+    }
   }, [round]);
 
   async function start() {
@@ -70,6 +76,7 @@ function Challenge() {
     starting.current = true;
     const cases = await nextRound();
     starting.current = false;
+    counted.current = false;
     setRound({
       cases, answers: [], phase: "question", remaining: duration,
       deadline: timed ? performance.now() + duration : null,

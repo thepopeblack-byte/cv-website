@@ -1,6 +1,7 @@
 import { createLobby, MatchError } from "@/lib/gameRooms";
+import { recordChallenge } from "@/lib/gameStats";
 
-const handle = createLobby();
+const handle = createLobby(recordChallenge);
 const headers = { "Cache-Control": "private, no-store" };
 const creates = new Map<string, { count: number; until: number }>();
 
