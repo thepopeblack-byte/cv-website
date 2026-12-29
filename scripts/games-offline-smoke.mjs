@@ -23,6 +23,8 @@ try {
   async function play(page) {
     const game = page.locator("dialog[open]");
     const click = async (name) => game.getByRole("button", { name, exact: true }).click();
+    // The score appears before the asynchronous fact draw completes.
+    const readFact = () => game.locator("div:has(> div > span:text-is('Did you know?')) > p").innerText();
     await page.getByRole("button", { name: /Spot the Scam/ }).click();
     await game.getByRole("switch").click();
     await click("Start game");
@@ -33,13 +35,12 @@ try {
       await click("Looks OK");
       await click(i === 4 ? "See score" : "Next");
     }
-    const facts = [await game.locator("div:has(> div > span) > p").last().innerText()];
+    const facts = [await readFact()];
     await click("Games");
     await page.getByRole("button", { name: "Tic-tac-toe", exact: true }).click();
     const open = game.locator("[data-square][aria-disabled=false]");
     for (let i = 0; i < 5 && await open.count(); i++) await open.first().click();
-    await expect(game.getByText("Did you know?")).toBeVisible();
-    facts.push(await game.locator("p").innerText());
+    facts.push(await readFact());
     await click("Close game");
     return { questions, facts };
   }
@@ -54,7 +55,8 @@ try {
     return play(page);
   }
   const [b, c] = await Promise.all([reopen(), reopen()]);
-  assert.equal(new Set([...a.facts, ...b.facts, ...c.facts]).size, 6);
+  const facts = [...a.facts, ...b.facts, ...c.facts];
+  assert.deepEqual(facts.filter((fact, i) => facts.indexOf(fact) !== i), []);
   const questions = [...a.questions, ...b.questions, ...c.questions];
   assert.deepEqual(questions.filter((q, i) => questions.indexOf(q) !== i), []);
   assert.deepEqual(errors, []);

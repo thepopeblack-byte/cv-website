@@ -3,6 +3,15 @@ import { gameFacts, type GameFact } from "@/data/gameFacts";
 import { scamCases, type ScamCase } from "@/data/scamCases";
 
 const storageKey = "popeblack:game-deck:1";
+const pools = [...new Set(scamCases.map((item) => item.topic))].map((topic) => ({
+  topic,
+  questions: scamCases.filter((item) => item.topic === topic),
+  patterns: Object.keys(checks).filter((key) => checks[key].topic === topic),
+}));
+const allExercises = new Set([
+  ...Object.keys(checks).map((key) => "case:" + key),
+  ...Object.keys(examples).map((key) => "example:" + key),
+]);
 type History = {
   seen: string[];
   series: Record<string, { offset: number; used: number }>;
@@ -25,11 +34,11 @@ function restoreHistory(raw: string | null): History {
     restored.seen = stored.seen.filter((item) => typeof item === "string");
   }
   if (Array.isArray(stored?.recent)) {
-    restored.recent = stored.recent.filter((item) => typeof item === "string").slice(-16);
+    restored.recent = stored.recent.filter((item) => allExercises.has(item)).slice(-allExercises.size);
   }
   if (stored?.series && typeof stored.series === "object") {
     for (const [key, entry] of Object.entries(stored.series)) {
-      if (!/^(case|example):/.test(key) || !entry) continue;
+      if (!allExercises.has(key) || !entry) continue;
       const { offset, used } = entry;
       if (Number.isInteger(offset) && offset >= 0 && offset < combinations &&
           Number.isInteger(used) && used >= 0 && used <= combinations) {
@@ -82,7 +91,7 @@ function shuffle<T>(items: T[]) {
   return copy;
 }
 
-function variant(history: History, group: string, keys: string[]) {
+function variant(history: History, group: "example:" | "case:", keys: string[]) {
   const used = (key: string) => history.series[group + key]?.used ?? 0;
   const available = keys.filter((key) => used(key) < combinations);
   if (!available.length) return null;
@@ -94,7 +103,14 @@ function variant(history: History, group: string, keys: string[]) {
   const series = history.series[id] ??= { offset: Math.floor(Math.random() * combinations), used: 0 };
   // A stride coprime to 1,000,000 visits every pair once, with constant storage.
   const n = (series.offset + 618033 * series.used++) % combinations;
-  history.recent = [...history.recent.filter((name) => name !== id), id].slice(-16);
+  // Each topic has its own cooldown. Facts and other topics never evict it.
+  const pool = new Set(keys.map((key) => group + key));
+  const recent = history.recent.filter((name) => name !== id && pool.has(name));
+  const cooldown = group === "case:" ? Math.max(1, keys.length - 3) : 16;
+  history.recent = [
+    ...history.recent.filter((name) => !pool.has(name)),
+    ...[...recent, id].slice(-cooldown),
+  ];
   return { key, a: 10 + n % 1000, b: 1100 + Math.floor(n / 1000) };
 }
 
@@ -113,29 +129,36 @@ export function nextFact(): Promise<GameFact | null> {
   });
 }
 
-const topics = [...new Set(scamCases.map((item) => item.topic))];
-
 export function nextRound(): Promise<ScamCase[]> {
   return draw((history) => {
-    const flags = shuffle([true, true, false, false, Math.random() < 0.5]);
+    const seen = new Set(history.seen);
+    // Prioritise topics with only one verdict left, randomising ties.
+    const remaining = shuffle(pools).map(({ topic, questions, patterns }) => {
+      const fresh = questions.filter((item) => !seen.has(item.prompt));
+      const flags = fresh.filter((item) => item.redFlag);
+      const normal = fresh.filter((item) => !item.redFlag);
+      return {
+        topic, patterns, flags, normal,
+        priority: Number(flags.length > 0) - Number(normal.length > 0),
+      };
+    }).sort((a, b) => b.priority - a.priority);
     const cases: ScamCase[] = [];
-    for (const [i, topic] of shuffle(topics).entries()) {
-      const redFlag = flags[i];
-      const fresh = scamCases.filter((item) => item.topic === topic && item.redFlag === redFlag
-        && !history.seen.includes(item.prompt));
+    // Two of each verdict, with a flexible fifth. Shuffle again before play.
+    for (const [i, { topic, patterns, flags, normal, priority }] of remaining.entries()) {
+      const redFlag = i < 2 || (i === 2 && (priority > 0 || (priority === 0 && Math.random() < 0.5)));
+      const fresh = redFlag ? flags : normal;
       if (fresh.length) {
         const item = pick(fresh);
         history.seen.push(item.prompt);
         cases.push(item);
         continue;
       }
-      const keys = Object.keys(checks).filter((key) => checks[key].topic === topic);
-      const exercise = variant(history, "case:", keys);
+      const exercise = variant(history, "case:", patterns);
       if (!exercise) continue;
       const { key, a, b } = exercise;
       const check = checks[key];
       cases.push({ topic, redFlag, prompt: check.prompt(a, b, redFlag), clue: redFlag ? check.flag : check.ok });
     }
-    return cases;
+    return shuffle(cases);
   });
 }

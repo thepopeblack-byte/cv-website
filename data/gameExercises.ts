@@ -36,7 +36,192 @@ type Check = {
   flag: string;
 };
 
+function time(minutes: number) {
+  return [Math.floor(minutes / 60), minutes % 60].map(n => String(n).padStart(2, "0")).join(":");
+}
+
+// Keys are saved in existing browsers. Keep them stable as the pool grows.
 export const checks: Record<string, Check> = {
+  loginContext: {
+    topic: "Banking",
+    prompt: (a,b,f) => `A login alert for account ${b} shows ${time(a)}. You ${f ? "were asleep then" : "signed in then on that device"}.`,
+    flag: "The sign-in time doesn’t match your activity. Check the account through the bank app.",
+    ok: "The time and device match a sign-in you started.",
+  },
+  cardHold: {
+    topic: "Banking",
+    prompt: (a,b,f) => `A hotel bills $${a} to card ${b}. A second $${a} entry is ${f ? "also settled for that stay" : "a hold marked released"}.`,
+    flag: "Two settled charges for one bill deserve a check with the hotel and bank.",
+    ok: "A released hold is not another settled charge.",
+  },
+  deviceApproval: {
+    topic: "Banking",
+    prompt: (a,b,f) => `You open case ${b} about a $${a} charge. The app asks you to confirm ${f ? "a new payee" : "which charge you dispute"}.`,
+    flag: "Adding a payee is a different action from reporting a charge.",
+    ok: "The app is identifying the specific transaction under review.",
+  },
+  recurringDebit: {
+    topic: "Banking",
+    prompt: (a,b,f) => `Mandate ${b} allows $${a} per quarter. The next debit is set for ${f ? "one month" : "three months"} after the first.`,
+    flag: "The amount is right but the next debit is two months early.",
+    ok: "The scheduled payments are one quarter apart.",
+  },
+  alertScope: {
+    topic: "Banking",
+    prompt: (a,b,f) => `You set alerts above $${a} on card ${b}. A purchase of $${a + 5} ${f ? "leaves alerts switched off" : "triggers one notification"}.`,
+    flag: "Your alerts are off despite the rule. Check the account.",
+    ok: "The purchase crossed your threshold and the alert behaved as expected.",
+  },
+  cashBack: {
+    topic: "Banking",
+    prompt: (a,b,f) => `Receipt ${b}: $${a} in goods plus $20 cash back. You got the cash. The debit is $${a + (f ? 40 : 20)}.`,
+    flag: "The debit includes $20 more than the purchase and cash combined.",
+    ok: "Your debit covers the purchase and the cash you received.",
+  },
+  accessScope: {
+    topic: "Work",
+    prompt: (a,b,f) => `For project ${b}, a reviewer needs to read ${a} reports. The invite grants ${f ? "workspace admin access" : "view access to those reports"}.`,
+    flag: "An admin can do much more than read reports. Check the role before inviting.",
+    ok: "Read access to the requested reports fits the assignment.",
+  },
+  expenseEdit: {
+    topic: "Work",
+    prompt: (a,b,f) => `Claim ${b} was edited at ${time(a)}. Your policy requires approval after edits. The sign-off was ${f ? "earlier" : "later"}.`,
+    flag: "The approval covers an older version of the claim.",
+    ok: "The reviewer signed off after the final change.",
+  },
+  tender: {
+    topic: "Work",
+    prompt: (a,b,f) => `Bid ${b} has a $${a} filing fee. It’s listed ${f ? "only in a judge’s private note" : "in the published tender terms"}.`,
+    flag: "Check the fee with the office independently before paying an individual.",
+    ok: "The amount is part of the published tender. Still check the payment destination.",
+  },
+  equipment: {
+    topic: "Work",
+    prompt: (a,b,f) => `Your team budgets $${b} for a laptop. A $${a} deposit goes ${f ? "from you to the recruiter" : "from the company to its supplier"}.`,
+    flag: "The recruiter is collecting your money for a company purchase.",
+    ok: "The employer handles its purchase without asking you for funds.",
+  },
+  mileage: {
+    topic: "Work",
+    prompt: (a,b,f) => `Trip ${b} is ${a} miles each way. The round-trip claim lists ${a * (f ? 3 : 2)} miles, with no other stops.`,
+    flag: "The claim includes a third leg that isn’t in the trip record.",
+    ok: "The distance accounts for both the outward and return journeys.",
+  },
+  voucher: {
+    topic: "Work",
+    prompt: (a,b,f) => `Your boss approves $${a} for gift cards at event ${b}. They ask for ${f ? "the codes in a personal chat" : "the shop receipt for finance"}.`,
+    flag: "Codes let someone spend the balance. Verify the request outside the chat.",
+    ok: "Finance needs the purchase record, not the codes.",
+  },
+  cryptoProof: {
+    topic: "Crypto",
+    prompt: (a,b,f) => `Sale ${b} was agreed today. The receipt shows ${a} USDC sent to you ${f ? "last year" : "today with the agreed reference"}.`,
+    flag: "The transfer predates the sale. An earlier payment can be presented twice.",
+    ok: "The timing and reference fit. Check the actual credit in your own wallet.",
+  },
+  confirmationCount: {
+    topic: "Crypto",
+    prompt: (a,b,f) => `Deposit ${b}: ${a} USDC, 4 of 6 confirmations. The exchange ${f ? "asks for a second deposit to count the rest" : "keeps the first deposit pending"}.`,
+    flag: "Sending more funds won’t add confirmations to an earlier transaction.",
+    ok: "The deposit hasn’t reached the required count yet.",
+  },
+  contractId: {
+    topic: "Crypto",
+    prompt: (a,b,f) => `You expect ${a} tokens from contract ending ${b}. Same symbol. The contract ${f ? "ends in " + (b + 10) : "matches in full"}.`,
+    flag: "The same token symbol can appear on different contracts. Verify the full address.",
+    ok: "You matched the contract itself rather than relying on a symbol.",
+  },
+  walletAction: {
+    topic: "Crypto",
+    prompt: (a,b,f) => `You open wallet report ${b} for ${a} transfers. The export asks for ${f ? "permission to move funds" : "a date range and file type"}.`,
+    flag: "A transaction report doesn’t require control of funds.",
+    ok: "These options specify what to include in the export.",
+  },
+  bridgeQuote: {
+    topic: "Crypto",
+    prompt: (a,b,f) => `Transfer ${b}: you send ${a} tokens with a disclosed fee of 2. The recipient gets ${a - (f ? 4 : 2)} tokens.`,
+    flag: "The preview deducts twice the listed fee. Check the breakdown.",
+    ok: "The difference is exactly the disclosed fee.",
+  },
+  transactionStatus: {
+    topic: "Crypto",
+    prompt: (a,b,f) => `Buyer says order ${b} is paid. Your wallet shows ${a} USDC ${f ? "failed to arrive" : "confirmed at your verified address"}.`,
+    flag: "A failed attempt isn’t a completed payment. Check for a separate credit.",
+    ok: "Your own record shows the expected amount at the intended destination.",
+  },
+  invoiceCallback: {
+    topic: "Payments",
+    prompt: (a,b,f) => `A $${a} invoice changes the payee. You call ${f ? "the number on that invoice" : "your usual supplier contact"} ending ${b}.`,
+    flag: "The request and the callback number came from the same source.",
+    ok: "You checked the change with a contact you knew before the request.",
+  },
+  paymentTerms: {
+    topic: "Payments",
+    prompt: (a,b,f) => `Invoice ${b} lists $${a} for each of two milestones. The first payout alone is $${f ? 2 * a : a}.`,
+    flag: "The first payment covers both milestones. Check the release terms.",
+    ok: "The first payout covers just one milestone.",
+  },
+  beneficiary: {
+    topic: "Payments",
+    prompt: (a,b,f) => `You’re about to send $${a} to account ${b}. The bank’s name check says ${f ? "no match" : "exact match with the agreed payee"}.`,
+    flag: "Don’t override a name mismatch without confirming the account independently.",
+    ok: "The bank’s check supports the named payee. It doesn’t establish the merits of the deal.",
+  },
+  cancelledPayment: {
+    topic: "Payments",
+    prompt: (a,b,f) => `A customer wants a $${a} refund retried on sale ${b}. The first attempt shows ${f ? "completed" : "failed and reversed"}.`,
+    flag: "The first refund went through. Check for a duplicate before paying again.",
+    ok: "The first attempt was reversed. Retry only through the original payment method.",
+  },
+  receipts: {
+    topic: "Payments",
+    prompt: (a,b,f) => `Two bills, $${a} each. The client says transfer ${b} covers ${f ? "both in full" : "one bill"}. They sent $${a}.`,
+    flag: "One bill’s worth of money can’t settle two equal bills.",
+    ok: "The transfer covers one bill. The other remains outstanding.",
+  },
+  payoutRoute: {
+    topic: "Payments",
+    prompt: (a,b,f) => `Policy ${b} pays out $${a}. The insurer ${f ? "requests an activation fee by gift card" : "asks you to check your claim in its app"}.`,
+    flag: "A gift card fee to release a payment is a warning sign.",
+    ok: "You can check the claim independently in the app you already use.",
+  },
+  collectionCode: {
+    topic: "Shopping",
+    prompt: (a,b,f) => `Order ${b} costs $${a}. The courier asks for a handover code ${f ? "before leaving the depot" : "as you receive the parcel"}.`,
+    flag: "A handover code could mark the order delivered before you see it.",
+    ok: "The handover code is used at delivery. Never share a login code.",
+  },
+  buyerProtection: {
+    topic: "Shopping",
+    prompt: (a,b,f) => `A $${a} item arrives broken. The seller requests photos ${f ? "only after you close" : "inside"} marketplace dispute ${b}.`,
+    flag: "Keep the case open until the platform confirms the resolution.",
+    ok: "Photos of the damage support the existing case.",
+  },
+  trial: {
+    topic: "Shopping",
+    prompt: (a,b,f) => `You chose one $${a} box. Order ${b} says the next delivery is ${f ? "automatic next month" : "only on request"}.`,
+    flag: "The seller has turned a single purchase into a subscription.",
+    ok: "Another box requires a new order.",
+  },
+  orderTime: {
+    topic: "Shopping",
+    prompt: (a,b,f) => `Parcel ${b} shows delivery at ${time(a)} today. You ordered it ${f ? "an hour later" : "yesterday"}.`,
+    flag: "Delivery before the purchase suggests the record belongs to a different order.",
+    ok: "The dates follow a plausible sequence. Check the delivery location too.",
+  },
+  storeCredit: {
+    topic: "Shopping",
+    prompt: (a,b,f) => `Your $${b} refund: $${a} in shop credit, the rest to ${f ? "the seller’s personal wallet" : "your original card"}.`,
+    flag: "The cash portion is going to the seller rather than back to you.",
+    ok: "The remaining amount returns to the card you used.",
+  },
+  listing: {
+    topic: "Shopping",
+    prompt: (a,b,f) => `Listing ${b} is for a $${a} camera. The ${f ? "reviews describe a coffee maker" : "seller lists a scratch visible in the photos"}.`,
+    flag: "Reviews for a different product don’t establish the quality of this one.",
+    ok: "The photo supports the stated condition. Check the return terms as well.",
+  },
   card: {
     topic: "Banking",
     prompt: (a,b,f) => `You used card ${b} for $${a}. The alert shows $${a} on card ${f ? b + 10 : b}.`,
