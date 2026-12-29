@@ -65,7 +65,7 @@ export function OfflineStatus() {
             <strong className="mb-1 flex items-center justify-center gap-2 text-[var(--success)]">
               <CircleCheck size={17} aria-hidden="true" /> Ready offline
             </strong>
-            Bookmark this page to play without a connection on this device.
+            Bookmark this page to play solo offline. Friend challenges need a connection.
           </>
         ) : status === "saving" ? "Saving games for offline play…" :
           "Offline storage unavailable. You can still play while this page stays open."}

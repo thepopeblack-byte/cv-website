@@ -1,18 +1,16 @@
 "use client";
 
-import { ArrowLeft, ChevronRight, Download, Gamepad2, Lightbulb, RotateCcw, X } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { ArrowLeft, ChevronRight, Download, Gamepad2, Lightbulb, RotateCcw, UserRound, UsersRound, X } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { GameBoard, Piece, positions } from "./GameBoard";
+import { FriendMatch } from "./FriendMatch";
+import { readInvite, type Invite } from "./useFriendMatch";
+import type { Game } from "@/lib/gameRooms";
 import { GameFinish } from "./GameFinish";
 import { SpotTheScam } from "./SpotTheScam";
-import { hintFor, replyTo, result, type Board, type Mark } from "@/lib/three-in-a-row";
+import { hintFor, replyTo, result, type Board } from "@/lib/three-in-a-row";
 import styles from "./GameInvite.module.css";
-
-const positions = [
-  "Top left", "Top middle", "Top right",
-  "Middle left", "Centre", "Middle right",
-  "Bottom left", "Bottom middle", "Bottom right",
-];
 
 const emptyBoard: Board = Array(9).fill(null);
 const initialGame = {
@@ -43,54 +41,38 @@ function playTurn(game: typeof initialGame, index: number) {
   };
 }
 
-function Piece({ mark }: { mark: Mark }) {
+function GameChoices({ choose, challenge }: { choose: (game: Game) => void; challenge: (game: Game) => void }) {
+  const [friends, setFriends] = useState(false);
+  const select = friends ? challenge : choose;
   return (
-    <svg viewBox="0 0 60 60" aria-hidden="true" className={styles[mark]}>
-      {mark === "X" ? (
-        <path d="M10 10 50 50 M50 10 10 50" />
-      ) : (
-        <circle cx="30" cy="30" r="22" />
-      )}
-    </svg>
-  );
-}
-
-function navigateBoard(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-  const row = Math.floor(index / 3);
-  const col = index % 3;
-  const keys: Record<string, number> = {
-    ArrowLeft: row * 3 + (col + 2) % 3,
-    ArrowRight: row * 3 + (col + 1) % 3,
-    ArrowUp: (index + 6) % 9,
-    ArrowDown: (index + 3) % 9,
-  };
-  if (!(event.key in keys)) return;
-  event.preventDefault();
-  event.currentTarget.parentElement?.querySelectorAll("button")[keys[event.key]].focus();
-}
-
-type Game = "scam" | "classic";
-
-function GameChoices({ choose }: { choose: (game: Game) => void }) {
-  return (
-    <div className={styles.choices}>
-      <button type="button" data-game="scam" aria-label="Spot the Scam" onClick={() => choose("scam")}>
-        <span className={styles.envelope} aria-hidden="true" />
-        <strong>Spot the Scam</strong>
-        <small>Find the red flags</small>
-      </button>
-      <button type="button" data-game="classic" aria-label="Tic-tac-toe" onClick={() => choose("classic")}>
-        <span className={styles.miniBoard} aria-hidden="true">
-          <span>
-            <Piece mark="X" /><Piece mark="O" /><i />
-            <i /><Piece mark="X" /><Piece mark="O" />
-            <Piece mark="O" /><i /><Piece mark="X" />
+    <>
+      <div className={styles.modes} role="group" aria-label="Play mode">
+        <button type="button" aria-pressed={!friends} onClick={() => setFriends(false)}>
+          <UserRound size={15} aria-hidden="true" /> Play solo
+        </button>
+        <button type="button" aria-pressed={friends} onClick={() => setFriends(true)}>
+          <UsersRound size={16} aria-hidden="true" /> Challenge a friend
+        </button>
+      </div>
+      <div className={styles.choices}>
+        <button type="button" data-game="scam" aria-label="Spot the Scam" onClick={() => select("scam")}>
+          <span className={styles.envelope} aria-hidden="true" />
+          <strong>Spot the Scam</strong>
+          <small>{friends ? "Race to spot the scam" : "Find the red flags"}</small>
+        </button>
+        <button type="button" data-game="classic" aria-label="Tic-tac-toe" onClick={() => select("classic")}>
+          <span className={styles.miniBoard} aria-hidden="true">
+            <span>
+              <Piece mark="X" /><Piece mark="O" /><i />
+              <i /><Piece mark="X" /><Piece mark="O" />
+              <Piece mark="O" /><i /><Piece mark="X" />
+            </span>
           </span>
-        </span>
-        <strong>Tic-tac-toe</strong>
-        <small>Beat Popeblack</small>
-      </button>
-    </div>
+          <strong>Tic-tac-toe</strong>
+          <small>{friends ? "Take turns live" : "Beat Popeblack"}</small>
+        </button>
+      </div>
+    </>
   );
 }
 
@@ -100,7 +82,9 @@ export function GameInvite({ placement = "hero" }: { placement?: "hero" | "float
   const track = useRef<HTMLDivElement>(null);
   const [dock, setDock] = useState<HTMLElement | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const [screen, setScreen] = useState<Game | "menu" | null>(null);
+  const [screen, setScreen] = useState<Game | "menu" | "friends" | null>(null);
+  const [invite, setInvite] = useState<Invite>({ game: "classic" });
+  const leave = useRef<(() => void) | null>(null);
   const previous = useRef<Game>("scam");
   const [game, setGame] = useState(initialGame);
   const [hint, setHint] = useState<number>();
@@ -109,6 +93,27 @@ export function GameInvite({ placement = "hero" }: { placement?: "hero" | "float
   const status = outcome
     ? { X: "You won!", O: "Popeblack wins", draw: "It’s a draw" }[outcome.winner]
     : hint !== undefined ? `Try ${positions[hint].toLowerCase()}` : "Your turn";
+
+  useEffect(() => {
+    const open = () => {
+      const incoming = readInvite();
+      if (incoming) {
+        setInvite(incoming);
+        setScreen("friends");
+      }
+    };
+    const frame = requestAnimationFrame(open);
+    window.addEventListener("hashchange", open);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", open);
+    };
+  }, []);
+
+  function challenge(game: Game) {
+    setInvite({ game });
+    setScreen("friends");
+  }
 
   useEffect(() => {
     const home = track.current;
@@ -146,12 +151,13 @@ export function GameInvite({ placement = "hero" }: { placement?: "hero" | "float
     if (screen === "menu") {
       modal.querySelector<HTMLButtonElement>(`[data-game="${previous.current}"]`)?.focus();
     } else {
-      previous.current = screen;
+      previous.current = screen === "friends" ? invite.game : screen;
       if (screen === "classic") modal.querySelector<HTMLHeadingElement>("h2")?.focus();
     }
-  }, [screen]);
+  }, [screen, invite]);
 
   function back() {
+    if (screen === "friends") leave.current?.();
     if (standalone) dialog.current?.close();
     else setScreen("menu");
   }
@@ -171,7 +177,7 @@ export function GameInvite({ placement = "hero" }: { placement?: "hero" | "float
   return (
     <div className={styles.track} ref={track} data-placement={placement}>
       {standalone ? (
-        <GameChoices choose={setScreen} />
+        <GameChoices choose={setScreen} challenge={challenge} />
       ) : dock ? (
         createPortal(
           <button
@@ -197,9 +203,14 @@ export function GameInvite({ placement = "hero" }: { placement?: "hero" | "float
         className={styles.dialog}
         ref={dialog}
         data-screen={screen}
-        aria-label={screen === "classic" ? "You vs. Popeblack" : screen === "scam" ? "Spot the Scam" : "Pick a game"}
+        aria-label={screen === "friends" ? "Private challenge" : screen === "classic" ? "You vs. Popeblack" : screen === "scam" ? "Spot the Scam" : "Pick a game"}
         aria-describedby={screen === "classic" && !outcome ? "match-rules" : undefined}
-        onClose={(event) => { if (!event.currentTarget.open) setScreen(null); }}
+        onClose={(event) => {
+          if (!event.currentTarget.open) {
+            if (screen === "friends") leave.current?.();
+            setScreen(null);
+          }
+        }}
         onClick={(event) => {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
@@ -210,17 +221,18 @@ export function GameInvite({ placement = "hero" }: { placement?: "hero" | "float
         {screen === "menu" && (
           <div className={styles.menu}>
             <h2>Pick a game</h2>
-            <GameChoices choose={setScreen} />
+            <GameChoices choose={setScreen} challenge={challenge} />
             <a href="/games" className={styles.offline}><Download size={16} aria-hidden="true" /> Play offline</a>
           </div>
         )}
-        {(screen === "scam" || screen === "classic") && (
+        {screen && screen !== "menu" && (
           <button type="button" className={styles.back} onClick={back}>
-            <ArrowLeft size={16} aria-hidden="true" /> Games
+            <ArrowLeft size={16} aria-hidden="true" /> {screen === "friends" ? "Exit" : "Games"}
           </button>
         )}
+        {screen === "friends" && <FriendMatch key={invite.id || invite.game} invite={invite} leave={leave} />}
         {screen === "scam" && <SpotTheScam />}
-        <div className={styles.match} data-finished={outcome ? true : undefined} hidden={screen !== "classic"}>
+        {screen === "classic" && <div className={styles.match} data-finished={outcome ? true : undefined}>
           <h2 tabIndex={-1}>{outcome ? status : "You vs. Popeblack"}</h2>
           {!outcome && <p id="match-rules">You’re X. Get three in a row to win.</p>}
           <span className="sr-only" role="status" aria-atomic="true">{status}</span>
@@ -231,24 +243,7 @@ export function GameInvite({ placement = "hero" }: { placement?: "hero" | "float
             <div><Piece mark="O" /> Popeblack <strong>{scores.O}</strong></div>
           </div>
 
-          <div className={styles.board} role="group" aria-label="Tic-tac-toe board">
-            {board.map((mark, i) => (
-              <button
-                type="button"
-                key={i}
-                data-square={i}
-                data-win={outcome?.line.includes(i) || undefined}
-                data-hint={hint === i || undefined}
-                aria-label={`${positions[i]}, ${mark || "empty"}${hint === i ? ", suggested move" : ""}`}
-                aria-disabled={Boolean(mark || outcome)}
-                tabIndex={outcome ? -1 : 0}
-                onClick={() => play(i)}
-                onKeyDown={(event) => navigateBoard(event, i)}
-              >
-                {mark ? <Piece mark={mark} /> : <span className={styles.guide}><Piece mark="X" /></span>}
-              </button>
-            ))}
-          </div>
+          <GameBoard board={board} play={play} line={outcome?.line} hint={hint} locked={!!outcome} />
 
           {outcome ? (
             <GameFinish replay={restart} />
@@ -272,7 +267,7 @@ export function GameInvite({ placement = "hero" }: { placement?: "hero" | "float
               </div>
             </div>
           )}
-        </div>
+        </div>}
       </dialog>
     </div>
   );

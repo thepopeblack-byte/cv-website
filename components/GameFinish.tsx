@@ -5,7 +5,9 @@ import { profile } from "@/data/profile";
 import { nextFact } from "@/lib/gameDeck";
 import styles from "./GameInvite.module.css";
 
-export function GameFinish({ replay }: { replay: () => void }) {
+export function GameFinish({ replay, label = "Play again", disabled }: {
+  replay: () => void; label?: string; disabled?: boolean;
+}) {
   const [fact, setFact] = useState<GameFact | null>(null);
   const request = useRef<Promise<GameFact | null> | null>(null);
   const [online, setOnline] = useState(() => navigator.onLine);
@@ -37,8 +39,8 @@ export function GameFinish({ replay }: { replay: () => void }) {
       </div>
       )}
       <div className={styles.actions}>
-        <button className={styles.replay} onClick={replay}>
-          <RotateCcw size={15} aria-hidden="true" /> Play again
+        <button className={styles.replay} onClick={replay} disabled={disabled}>
+          <RotateCcw size={15} aria-hidden="true" /> {label}
         </button>
         <a className={styles.hire} href={online ? "/#contact" : `mailto:${profile.email}`} onClick={(event) => event.currentTarget.closest("dialog")?.close()}>
           Hire me <ArrowRight size={16} aria-hidden="true" />

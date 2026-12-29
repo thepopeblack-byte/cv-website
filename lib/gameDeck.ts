@@ -130,35 +130,43 @@ export function nextFact(): Promise<GameFact | null> {
 }
 
 export function nextRound(): Promise<ScamCase[]> {
-  return draw((history) => {
-    const seen = new Set(history.seen);
-    // Prioritise topics with only one verdict left, randomising ties.
-    const remaining = shuffle(pools).map(({ topic, questions, patterns }) => {
-      const fresh = questions.filter((item) => !seen.has(item.prompt));
-      const flags = fresh.filter((item) => item.redFlag);
-      const normal = fresh.filter((item) => !item.redFlag);
-      return {
-        topic, patterns, flags, normal,
-        priority: Number(flags.length > 0) - Number(normal.length > 0),
-      };
-    }).sort((a, b) => b.priority - a.priority);
-    const cases: ScamCase[] = [];
-    // Two of each verdict, with a flexible fifth. Shuffle again before play.
-    for (const [i, { topic, patterns, flags, normal, priority }] of remaining.entries()) {
-      const redFlag = i < 2 || (i === 2 && (priority > 0 || (priority === 0 && Math.random() < 0.5)));
-      const fresh = redFlag ? flags : normal;
-      if (fresh.length) {
-        const item = pick(fresh);
-        history.seen.push(item.prompt);
-        cases.push(item);
-        continue;
-      }
-      const exercise = variant(history, "case:", patterns);
-      if (!exercise) continue;
-      const { key, a, b } = exercise;
-      const check = checks[key];
-      cases.push({ topic, redFlag, prompt: check.prompt(a, b, redFlag), clue: redFlag ? check.flag : check.ok });
+  return draw(selectRound);
+}
+
+// Private matches share a deck, not the contents of either player's browser.
+export function matchDeck() {
+  const history = restoreHistory(null);
+  return () => selectRound(history);
+}
+
+function selectRound(history: History): ScamCase[] {
+  const seen = new Set(history.seen);
+  // Prioritise topics with only one verdict left, randomising ties.
+  const remaining = shuffle(pools).map(({ topic, questions, patterns }) => {
+    const fresh = questions.filter((item) => !seen.has(item.prompt));
+    const flags = fresh.filter((item) => item.redFlag);
+    const normal = fresh.filter((item) => !item.redFlag);
+    return {
+      topic, patterns, flags, normal,
+      priority: Number(flags.length > 0) - Number(normal.length > 0),
+    };
+  }).sort((a, b) => b.priority - a.priority);
+  const cases: ScamCase[] = [];
+  // Two of each verdict, with a flexible fifth. Shuffle again before play.
+  for (const [i, { topic, patterns, flags, normal, priority }] of remaining.entries()) {
+    const redFlag = i < 2 || (i === 2 && (priority > 0 || (priority === 0 && Math.random() < 0.5)));
+    const fresh = redFlag ? flags : normal;
+    if (fresh.length) {
+      const item = pick(fresh);
+      history.seen.push(item.prompt);
+      cases.push(item);
+      continue;
     }
-    return shuffle(cases);
-  });
+    const exercise = variant(history, "case:", patterns);
+    if (!exercise) continue;
+    const { key, a, b } = exercise;
+    const check = checks[key];
+    cases.push({ topic, redFlag, prompt: check.prompt(a, b, redFlag), clue: redFlag ? check.flag : check.ok });
+  }
+  return shuffle(cases);
 }

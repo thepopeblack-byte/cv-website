@@ -1,0 +1,137 @@
+.room {
+  padding: 1.7rem clamp(1rem, 5vw, 2rem) 1.7rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.eyebrow {
+  margin: 0 3.4rem 2.15rem;
+  color: var(--accent);
+  font: 600 0.69rem/1.4 ui-monospace, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.room h2 {
+  font: 600 clamp(1.45rem, 7.3vw, 1.98rem)/1.2 "Sora", sans-serif;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+  outline: none;
+}
+.room em { color: var(--accent); font-size: 0.78em; }
+.room p { line-height: 1.55; color: var(--muted-strong); font-size: 0.92rem; }
+.room h2 + p { margin: 0.75rem auto 1.35rem; }
+.room .note { margin: 1rem 0; font-size: 0.85rem; }
+.room .note:last-child { margin-bottom: 0; }
+.room .error { color: var(--error); margin-top: 1rem; }
+.symbol, .clock, .row, .scores, .scores div, .buttons, .primary, .secondary, .start {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55rem;
+}
+.symbol {
+  width: 4rem;
+  aspect-ratio: 1;
+  margin: 0 auto 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  color: var(--accent);
+  border-radius: 50%;
+}
+.symbol svg, .trophy { width: 1.8rem; height: 1.8rem; }
+.trophy { color: var(--bronze); margin: 0 auto 0.8rem; }
+.name {
+  display: block;
+  font-weight: 700;
+  font-size: 0.86rem;
+  text-align: left;
+}
+.room input {
+  margin: 0.45rem 0 1rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--line-strong);
+  background: var(--field);
+  color: var(--foreground);
+  font-size: 1rem;
+}
+.room input[readonly] { text-overflow: ellipsis; font: 0.85rem ui-monospace, monospace; }
+.primary, .secondary {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 3rem;
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+.primary { background: var(--accent-filled); color: white; }
+.primary:enabled:hover { filter: brightness(1.1); }
+.secondary { border: 1px solid var(--line-strong); }
+.secondary:hover { border-color: var(--accent); }
+.room button:disabled { cursor: default; opacity: 0.68; }
+.start { color: var(--accent); font-weight: 700; }
+.scores {
+  padding: 0.84rem 0;
+  margin: 1.1rem auto;
+  border-block: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.scores div { min-width: 0; }
+.scores div:first-child { justify-content: start; }
+.scores div:last-child { justify-content: end; }
+.scores div span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scores svg { flex-shrink: 0; }
+.scores small { color: var(--muted-strong); }
+.scores b { font: 600 1.15rem "Sora", sans-serif; font-variant-numeric: tabular-nums; }
+.scores div:first-child b { color: var(--accent); margin-left: auto; }
+.scores div:last-child b { color: var(--bronze); margin-right: auto; }
+.scores[data-mark="O"] div:first-child b { color: var(--bronze); }
+.scores[data-mark="O"] div:last-child b { color: var(--accent); }
+.row {
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+.row h2 { font-size: 1.4rem; }
+.clock { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.room .prompt {
+  margin: 1.4rem auto;
+  line-height: 1.4;
+  letter-spacing: -0.035em;
+  font-size: clamp(1.08rem, 5.3vw, 1.35rem);
+}
+.room[data-phase="result"] [role="group"][aria-label="Tic-tac-toe board"] {
+  width: min(100%, clamp(8rem, 100dvh - 30rem, 13rem));
+  gap: 0.32rem;
+}
+
+@media (max-height: 695px) {
+  .room { padding-block: 1.3rem 1rem; }
+  .eyebrow { margin-bottom: 1.5rem; }
+  .scores { padding-block: 0.5rem; margin-block: 0.6rem; }
+  .symbol, .trophy { display: none; }
+  .room .note { margin-block: 0.55rem; }
+  .room[data-phase="result"] h2 { font-size: 1.4rem; }
+}
+
+@media (max-height: 480px) and (min-width: 560px) {
+  .room:has([aria-label="Tic-tac-toe board"]) {
+    padding-right: calc(100dvh - 2rem);
+    position: relative;
+  }
+  .room [role="group"][aria-label="Tic-tac-toe board"] {
+    position: absolute;
+    top: 3.6rem;
+    right: 1rem;
+    width: min(100dvh - 7rem, 46%);
+  }
+  .room .prompt { margin: 0.5rem auto; font-size: 1rem; }
+  .row { margin-bottom: 0; }
+  .room[data-phase="play"]:has([aria-label="Tic-tac-toe board"]) { min-height: calc(100dvh - 2rem); }
+}

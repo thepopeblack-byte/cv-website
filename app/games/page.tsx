@@ -3,7 +3,8 @@ import { GameInvite } from "@/components/GameInvite";
 import { OfflineStatus } from "@/components/OfflineStatus";
 
 export const metadata: Metadata = {
-  title: "Play offline | Popeblack",
+  title: "Play solo or challenge a friend | Popeblack",
+  description: "Play Tic-tac-toe or Spot the Scam solo, or invite a friend to a private match in real time.",
   robots: { index: false, follow: true },
 };
 
