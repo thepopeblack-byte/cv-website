@@ -3,9 +3,10 @@
 .git
 .github
 .env
-.env.local
-.env.production
-.env.development
+.env.*
+.npmrc
+.sanity
+docs/portfolio-review
 runtime-logs
 tmp-media
 *.log

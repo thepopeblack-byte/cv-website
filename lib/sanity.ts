@@ -4,6 +4,7 @@ import type {
   BlogPostVisibility,
 } from "@/data/articles";
 import { editorialBlogPosts } from "@/data/editorialArticles";
+import { isPostSlug, isWebUrl, normalizeBody, optionalText } from "@/lib/postInput";
 import { sanityClient } from "@/sanity/lib/client";
 
 const publishedPostFilter = `
@@ -62,8 +63,12 @@ const postProjection = `{
   featured
 }`;
 
-function normalizePost(post: Partial<BlogPost>): BlogPost | null {
-  if (!post._id || !post.title || !post.slug || !post.excerpt || !post.date) {
+export function normalizePost(post: Partial<BlogPost>): BlogPost | null {
+  const id = optionalText(post?._id);
+  const title = optionalText(post?.title);
+  const excerpt = optionalText(post?.excerpt);
+  const date = optionalText(post?.date);
+  if (!id || !title || !excerpt || !date || !Number.isFinite(Date.parse(date)) || !isPostSlug(post.slug)) {
     return null;
   }
 
@@ -77,30 +82,39 @@ function normalizePost(post: Partial<BlogPost>): BlogPost | null {
       ? post.visibility
       : "public";
 
+  const source = optionalText(post.source);
+  const externalUrl = isWebUrl(post.externalUrl) ? post.externalUrl : undefined;
+  if (contentType === "external" && !externalUrl) return null;
+
   return {
-    _id: post._id,
-    title: post.title,
+    _id: id,
+    title,
     slug: post.slug,
-    date: post.date,
-    publishedAt: post.publishedAt || undefined,
-    _createdAt: post._createdAt || undefined,
+    date,
+    publishedAt: optionalText(post.publishedAt),
+    _createdAt: optionalText(post._createdAt),
     type: contentType === "external" ? "Featured" : "Original",
     contentType,
     visibility,
-    category: post.category || undefined,
-    source: post.source || undefined,
+    category: optionalText(post.category),
+    source,
     author:
-      post.author ||
+      optionalText(post.author) ||
       (contentType === "external"
-        ? post.source || "External publication"
+        ? source || "External publication"
         : "Kayode Popoola"),
-    excerpt: post.excerpt,
-    body: post.body ?? post.excerpt,
-    tags: (post.tags || []).map((tag) => tag.trim()).filter(Boolean),
-    coverImage: post.coverImage,
-    externalUrl: post.externalUrl,
-    readingTime: post.readingTime || "3 min read",
-    featured: Boolean(post.featured),
+    excerpt,
+    body: normalizeBody(post.body, excerpt),
+    tags: Array.isArray(post.tags)
+      ? post.tags.map(optionalText).filter((tag): tag is string => Boolean(tag))
+      : [],
+    // CMS covers use the projected asset, never an arbitrary document URL.
+    coverImage: post.coverImage?.asset
+      ? { ...post.coverImage, url: undefined, alt: optionalText(post.coverImage.alt) }
+      : undefined,
+    externalUrl,
+    readingTime: optionalText(post.readingTime) || "3 min read",
+    featured: post.featured === true,
   };
 }
 
@@ -152,6 +166,7 @@ export async function getBlogPostBySlug(
   if (editorialPost) {
     return editorialPost;
   }
+  if (!isPostSlug(slug)) return null;
 
   const sanityPost = await sanityFetch<Partial<BlogPost>>(
     `*[${publishedPostFilter} && slug.current == $slug][0] ${postProjection}`,

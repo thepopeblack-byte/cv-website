@@ -39,8 +39,18 @@ function getStoredConsent(): AnalyticsConsent | null {
 function saveConsent(consent: AnalyticsConsent) {
   try {
     window.localStorage.setItem(ANALYTICS_CONSENT_STORAGE_KEY, consent);
+    return true;
   } catch {
-    // Consent remains effective for the current page if storage is unavailable.
+    // If a quota blocks overwriting an old opt-in, remove it before reloading.
+    if (consent === "rejected") {
+      try {
+        window.localStorage.removeItem(ANALYTICS_CONSENT_STORAGE_KEY);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+    return false;
   }
 }
 
@@ -123,11 +133,33 @@ function initializeClarity() {
 }
 
 function activateAnalytics() {
+  if (window.__popeblackAnalyticsConsent === "accepted") return;
+  if (window.__popeblackGaInitialized || window.__popeblackClarityInitialized) {
+    // A previous withdrawal couldn't reload because storage was blocked.
+    window.gtag?.("consent", "update", { analytics_storage: "granted" });
+    window.clarity?.("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+  }
   window.__popeblackAnalyticsConsent = "accepted";
   initializeGoogleAnalytics();
   initializeClarity();
   flushAnalyticsQueue();
   window.dispatchEvent(new Event(ANALYTICS_READY));
+}
+
+function deactivateAnalytics() {
+  window.__popeblackAnalyticsConsent = "rejected";
+  clearAnalyticsQueue();
+  window.gtag?.("consent", "update", {
+    ad_storage: "denied",
+    analytics_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  });
+  window.clarity?.("consentv2", {
+    ad_Storage: "denied",
+    analytics_Storage: "denied",
+  });
+  removeAnalyticsCookies();
 }
 
 function removeAnalyticsCookies() {
@@ -177,41 +209,52 @@ function inferInteractionLocation(element: HTMLElement) {
 
 export function AnalyticsProvider() {
   const pathname = usePathname();
+  const inStudio = pathname === "/studio" || pathname.startsWith("/studio/");
   const [consent, setConsent] = useState<AnalyticsConsent | null>(null);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
   const lastPathRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (!analyticsAvailable || window.location.pathname.startsWith("/studio")) {
+    if (!analyticsAvailable) {
+      return;
+    }
+    if (inStudio) {
+      // Leave no active recording scripts on a client-side transition into Studio.
+      if (window.__popeblackAnalyticsConsent === "accepted") window.location.reload();
       return;
     }
 
-    const timer = window.setTimeout(() => {
+    const syncConsent = () => {
       const storedConsent = getStoredConsent();
       setConsent(storedConsent);
       setPreferencesOpen(storedConsent === null);
 
       if (storedConsent === "accepted") {
         activateAnalytics();
-      } else if (storedConsent === "rejected") {
-        window.__popeblackAnalyticsConsent = "rejected";
-      }
-    }, 0);
-
-    const onStorage = (event: StorageEvent) => {
-      if ((event.key === ANALYTICS_CONSENT_STORAGE_KEY || event.key === null) &&
-          window.__popeblackAnalyticsConsent === "accepted" && getStoredConsent() !== "accepted") {
-        window.__popeblackAnalyticsConsent = "rejected";
-        removeAnalyticsCookies();
+      } else if (window.__popeblackAnalyticsConsent === "accepted") {
+        deactivateAnalytics();
         window.location.reload();
+      } else {
+        window.__popeblackAnalyticsConsent = "rejected";
+        clearAnalyticsQueue();
       }
     };
+    const timer = window.setTimeout(syncConsent, 0);
+
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === ANALYTICS_CONSENT_STORAGE_KEY || event.key === null) syncConsent();
+    };
+    const onPageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) syncConsent();
+    };
     window.addEventListener("storage", onStorage);
+    window.addEventListener("pageshow", onPageShow);
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("storage", onStorage);
+      window.removeEventListener("pageshow", onPageShow);
     };
-  }, []);
+  }, [inStudio]);
 
   useEffect(() => {
     if (consent !== "accepted" || lastPathRef.current === pathname) {
@@ -370,8 +413,8 @@ export function AnalyticsProvider() {
       } else if (rawHref.startsWith("mailto:")) {
         trackEvent("email_click", { location });
       } else if (
-        link.hasAttribute("download") ||
-        /kayode-popoola-(?:cv|executive-profile)\.pdf$/i.test(rawHref)
+        link.origin === window.location.origin &&
+        /\/kayode-popoola-(?:cv|executive-profile)\.pdf$/i.test(link.pathname)
       ) {
         trackEvent("cv_download", { location });
       }
@@ -386,7 +429,7 @@ export function AnalyticsProvider() {
       nextConsent === "rejected" &&
       (consent === "accepted" || window.__popeblackAnalyticsConsent === "accepted");
 
-    saveConsent(nextConsent);
+    const saved = saveConsent(nextConsent);
     setConsent(nextConsent);
     setPreferencesOpen(false);
 
@@ -395,26 +438,13 @@ export function AnalyticsProvider() {
       return;
     }
 
-    window.__popeblackAnalyticsConsent = "rejected";
-    clearAnalyticsQueue();
-    window.gtag?.("consent", "update", {
-      ad_storage: "denied",
-      analytics_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-    });
-    window.clarity?.("consentv2", {
-      ad_Storage: "denied",
-      analytics_Storage: "denied",
-    });
-    removeAnalyticsCookies();
-
-    if (withdrawingConsent) {
+    deactivateAnalytics();
+    if (withdrawingConsent && saved) {
       window.location.reload();
     }
   };
 
-  if (!analyticsAvailable) {
+  if (!analyticsAvailable || inStudio) {
     return null;
   }
 

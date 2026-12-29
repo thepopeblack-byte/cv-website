@@ -23,9 +23,10 @@ SANITY_REVALIDATE_SECRET="generate-a-long-random-value"
 5. Restart the Next.js server and open <http://localhost:3010/studio>.
 6. Sign in with the Sanity account that owns or has editor access to the project.
 
-Until the project ID is set, the public blog shows a clean empty state and the
-`/studio` route shows a safe setup screen. The blog index is sourced only from
-published Sanity posts. There is no hardcoded or legacy article fallback.
+Without a project ID, the blog still shows the articles in
+`data/editorialArticles.ts` and `/studio` shows a setup screen. When configured,
+the site merges eligible Sanity posts with those articles. If two posts share a
+slug, the code-based article takes precedence.
 
 ## Publishing webhook
 
@@ -38,7 +39,12 @@ Create a Sanity webhook after production is deployed:
 - Projection: `{ "_type": coalesce(after()._type, before()._type), "slug": after().slug.current, "previousSlug": before().slug.current }`
 - Secret: the same value used for `SANITY_REVALIDATE_SECRET`
 
-The webhook is signature-checked. It refreshes the homepage, blog index,
+Use the projection above rather than sending the whole document. The webhook
+accepts a signed payload of at most 16 KiB. A post needs at least one current
+or previous slug, each a single URL segment. Keep `previousSlug` in the
+projection so that renames and deletions refresh the old URL.
+
+The webhook refreshes the homepage, blog index,
 affected article routes, newsletter archive and sitemap without exposing the
 secret to browser JavaScript. Public queries also revalidate every 60 seconds
 as a fallback if webhook delivery is delayed.
@@ -58,6 +64,8 @@ as a fallback if webhook delivery is delayed.
 
 Leave publication date and time empty only when the document creation time is
 the intended public date. Future-dated posts remain hidden until that time.
+Hidden and archived posts are unlisted, not private: a direct link can still
+open a published post. Do not publish confidential material to the public dataset.
 
 For externally published work, select **External or featured coverage** and add
 the publication name and source URL. Set visibility to **Public** and enable

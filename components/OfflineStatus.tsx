@@ -4,32 +4,55 @@ import { useEffect, useState } from "react";
 import { CircleCheck } from "lucide-react";
 import Link from "next/link";
 
-async function saveGames() {
+async function saveGames(signal: AbortSignal) {
   if (!("serviceWorker" in navigator) || process.env.NODE_ENV !== "production") return false;
   await navigator.serviceWorker.register("/games-sw.js", { scope: "/games", updateViaCache: "none" });
+  if (signal.aborted) return false;
   const registration = await navigator.serviceWorker.ready;
-  if (!registration.active) return false;
+  if (signal.aborted || !registration.active) return false;
   const channel = new MessageChannel();
-  const saved = new Promise<boolean>((resolve) => {
-    channel.port1.onmessage = (event) => resolve(event.data === "saved");
-  });
-  registration.active.postMessage("save-games", [channel.port2]);
-  return saved;
+  try {
+    const saved = new Promise<boolean>((resolve) => {
+      signal.addEventListener("abort", () => resolve(false), { once: true });
+      channel.port1.onmessage = (event) => resolve(event.data === "saved");
+    });
+    registration.active.postMessage("save-games", [channel.port2]);
+    return await saved;
+  } finally {
+    channel.port1.close();
+  }
 }
 
 export function OfflineStatus() {
   const [status, setStatus] = useState<"saving" | "ready" | "unavailable">("saving");
   const [online, setOnline] = useState(true);
   useEffect(() => {
+    let active: AbortController | undefined;
+    let timeout: number | undefined;
+    const cancel = () => {
+      window.clearTimeout(timeout);
+      active?.abort();
+    };
     const update = () => {
+      cancel();
+      const attempt = new AbortController();
+      active = attempt;
       setOnline(navigator.onLine);
-      void saveGames().then((ok) => setStatus(ok ? "ready" : "unavailable"))
-        .catch(() => setStatus("unavailable"));
+      timeout = window.setTimeout(() => {
+        attempt.abort();
+        setStatus("unavailable");
+      }, 20000);
+      void saveGames(attempt.signal).catch(() => false).then((ok) => {
+        if (attempt.signal.aborted) return;
+        window.clearTimeout(timeout);
+        setStatus(ok ? "ready" : "unavailable");
+      });
     };
     update();
     window.addEventListener("online", update);
     window.addEventListener("offline", update);
     return () => {
+      cancel();
       window.removeEventListener("online", update);
       window.removeEventListener("offline", update);
     };

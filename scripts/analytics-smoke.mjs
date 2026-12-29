@@ -90,6 +90,36 @@ async function checkConsentAndEvents() {
   console.log("PASS: consent, withdrawal, navigation, article, case, newsletter and private form tests.");
 }
 
+async function checkSharedConsent() {
+  const context = await browser.newContext({ reducedMotion: "reduce" });
+  await context.route("**/*", route => {
+    const url = new URL(route.request().url());
+    if (url.origin === origin) return route.continue();
+    return route.fulfill({ body: "", contentType: "text/javascript" });
+  });
+  const first = await context.newPage();
+  const second = await context.newPage();
+  for (const page of [first, second]) {
+    await page.goto(origin + "/privacy", { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Accept analytics" }).waitFor();
+  }
+  await consent(first, "Reject analytics");
+  const change = second.getByRole("button", { name: "Change analytics preferences" });
+  await change.waitFor();
+  assert.deepEqual(await commands(second), []);
+  await consent(first, "Change analytics preferences");
+  await consent(first, "Accept analytics");
+  await waitForEvent(second, "page_view");
+  await consent(first, "Change analytics preferences");
+  await Promise.all([
+    second.waitForEvent("domcontentloaded"),
+    consent(first, "Reject analytics"),
+  ]);
+  await change.waitFor();
+  assert.deepEqual(await commands(second), []);
+  await context.close();
+}
+
 async function checkGoogleTag() {
   const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   assert.match(id ?? "", /^G-[A-Z0-9]+$/);
@@ -149,7 +179,10 @@ async function checkGoogleTag() {
 
 try {
   if (live) await checkGoogleTag();
-  else await checkConsentAndEvents();
+  else {
+    await checkConsentAndEvents();
+    await checkSharedConsent();
+  }
 } finally {
   await browser.close();
 }

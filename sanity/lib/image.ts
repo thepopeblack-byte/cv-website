@@ -32,14 +32,19 @@ export function getSanityImageUrl(
     return null;
   }
 
-  return imageBuilder
-    .image(image as SanityImageSource)
-    .width(width)
-    .height(height)
-    .fit("crop")
-    .auto("format")
-    .quality(quality)
-    .url();
+  try {
+    return imageBuilder
+      .image(image as SanityImageSource)
+      .width(width)
+      .height(height)
+      .fit("crop")
+      .auto("format")
+      .quality(quality)
+      .url();
+  } catch {
+    // An incomplete CMS asset should use the article's usual fallback.
+    return null;
+  }
 }
 
 export function getSanityImageDimensions(image: BlogImage | undefined) {

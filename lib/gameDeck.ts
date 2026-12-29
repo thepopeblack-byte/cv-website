@@ -11,13 +11,41 @@ type History = {
 let memory: History = { seen: [], series: {}, recent: [] };
 let memoryOnly = false;
 
+function restoreHistory(raw: string | null): History {
+  const restored: History = { seen: [], series: {}, recent: [] };
+  if (!raw) return restored;
+  let stored: Partial<History> | null;
+  try {
+    stored = JSON.parse(raw);
+  } catch {
+    // A corrupt snapshot is repairable; a storage permission error is not.
+    return restored;
+  }
+  if (Array.isArray(stored?.seen)) {
+    restored.seen = stored.seen.filter((item) => typeof item === "string");
+  }
+  if (Array.isArray(stored?.recent)) {
+    restored.recent = stored.recent.filter((item) => typeof item === "string").slice(-16);
+  }
+  if (stored?.series && typeof stored.series === "object") {
+    for (const [key, entry] of Object.entries(stored.series)) {
+      if (!/^(case|example):/.test(key) || !entry) continue;
+      const { offset, used } = entry;
+      if (Number.isInteger(offset) && offset >= 0 && offset < combinations &&
+          Number.isInteger(used) && used >= 0 && used <= combinations) {
+        restored.series[key] = { offset, used };
+      }
+    }
+  }
+  return restored;
+}
+
 // Serialize draws from the portfolio and offline page without a visitor ID.
 async function draw<T>(select: (history: History) => T): Promise<T> {
   const reserve = () => {
     if (memoryOnly) return select(memory);
     try {
-      const stored = JSON.parse(localStorage.getItem(storageKey) || "null");
-      if (Array.isArray(stored?.seen) && Array.isArray(stored.recent) && stored.series) memory = stored;
+      memory = restoreHistory(localStorage.getItem(storageKey));
     } catch {
       memoryOnly = true;
       return select(memory);
