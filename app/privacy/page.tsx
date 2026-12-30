@@ -34,8 +34,8 @@ export default function PrivacyPage() {
               <div className="meta-stack">Privacy</div>
               <h1>Privacy notice.</h1>
               <p className="legal-intro">
-                This notice explains how information submitted through the
-                contact form on this website is handled.
+                This notice explains how this website handles information you share
+                and the choices you can make.
               </p>
 
               <section>
@@ -87,6 +87,21 @@ export default function PrivacyPage() {
                   form serve different purposes: Substack handles newsletter
                   subscriptions, while Formspree processes professional
                   enquiries submitted through the contact form.
+                </p>
+              </section>
+
+              <section>
+                <h2>Ask Popeblack AI and Investigation Lab</h2>
+                <p>
+                  When AI is enabled, Ask sends your question and the previous
+                  answer’s source identifiers to OpenAI. The lab scores decisions
+                  in your browser. Only if you request AI feedback does it send
+                  your case choices and optional note to OpenAI.
+                </p>
+                <p>
+                  These features do not save a conversation history on the site’s
+                  server. Please leave out personal or confidential information
+                  and use only the fictional case details in the lab.
                 </p>
               </section>
 

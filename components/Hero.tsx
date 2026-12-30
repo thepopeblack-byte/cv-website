@@ -1,12 +1,13 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Fingerprint, MessageCircleQuestion } from "lucide-react";
 import Link from "next/link";
 
 import { Container } from "@/components/Container";
 import { GameInvite } from "@/components/GameInvite";
 import { LiveClock } from "@/components/LiveClock";
 import { profile } from "@/data/profile";
+import interactive from "./Interactive.module.css";
 
 type HeroAction = {
   label: string;
@@ -88,6 +89,10 @@ export function Hero() {
                   </div>
                 ))}
               </div>
+              <nav aria-label="Interactive portfolio" className={interactive.entry}>
+                <Link href="/ask"><MessageCircleQuestion size={17} aria-hidden="true" />Ask Popeblack AI</Link>
+                <Link href="/lab"><Fingerprint size={18} aria-hidden="true" />Investigation Lab</Link>
+              </nav>
               <GameInvite />
             </div>
 
